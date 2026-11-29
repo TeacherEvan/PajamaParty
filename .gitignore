@@ -1,0 +1,9 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local scratch files (screenshot sources live outside the repo)
+.scratch/
+*.log
