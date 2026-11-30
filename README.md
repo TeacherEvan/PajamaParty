@@ -1,8 +1,10 @@
-# Prince Parody
+# Pajama Party
 
-A funny **real-time** parody strategy game. Phase 1 (data + codex) is delivered; a Phase 2 playable hex-map slice is now the main scene.
+A funny **real-time** parody strategy game (the codebase was originally titled *Prince Parody*). Phase 1 (data + codex) is delivered; a Phase 2 playable hex-map slice is now the main scene.
 
 Satire targets bureaucracy, corporate culture, and strategy-game tropes. All factions are original fictional bureaucracies — no real peoples are depicted.
+
+The original concept pitch and art-direction screenshots are preserved in [`README.concept.md`](README.concept.md) and `docs/screenshots/`.
 
 ## Start here
 

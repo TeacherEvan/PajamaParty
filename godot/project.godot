@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 
-config/name="Prince Parody - Phase 1 Codex"
+config/name="Pajama Party - Phase 1 Codex"
 config/description="Phase 1 deliverable: data + codex only. Real-time parody strategy game; no simulation yet."
 run/main_scene="res://scenes/map.tscn"
 config/features=PackedStringArray("4.2")

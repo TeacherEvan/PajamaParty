@@ -5,7 +5,7 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root"
-user_dir="$HOME/snap/godot-4/40/.local/share/godot/app_userdata/Prince Parody - Phase 1 Codex"
+user_dir="$HOME/snap/godot-4/40/.local/share/godot/app_userdata/Pajama Party - Phase 1 Codex"
 mkdir -p /tmp/opencode
 
 fail() { echo "FINAL GATES: FAIL — $1"; exit 1; }
