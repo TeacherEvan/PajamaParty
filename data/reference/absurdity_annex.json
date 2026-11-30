@@ -1,0 +1,320 @@
+{
+  "schema_version": 2,
+  "id": "absurdity_annex",
+  "name": "The Absurdity Annex",
+  "description": "Twelve escalation-grade incidents for any real-time match. These are the cases the ordinary event desk refuses to process: meetings that outlive their staff, happiness forms with a termination setting, interns who notarise the concept of Tuesday, and bosses who grade the rebellions against them. Satire points upward at institutions, rituals and game conventions only — never at any real people, peoples or beliefs. All choices are mechanical; all consequences are someone else's performance review.",
+  "entries": [
+    {
+      "id": "meeting_outlived_participants",
+      "title": "The Meeting That Outlived Everyone In It",
+      "description": "A standing meeting has run uninterrupted for four eras. Every attendee has been promoted, demoted and promoted again. The minutes now have minutes, and those minutes carry an action item assigned to a person who resigned before the company existed.",
+      "lore": "The meeting is the only permanent institution in the bureaucracy. Buildings fall, eras end, but the meeting continues, because nobody has the authority to adjourn it, and the authority to adjourn it is itself a standing agenda item.",
+      "weight": 5,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Adjourn it and seize the terrible power.",
+          "effects": {"approvals": 6, "patience": -8, "reality_integrity": -5},
+          "outcome": "The meeting ends. Silence falls. Somewhere a calendar weeps. Within the hour, four new meetings are scheduled to discuss the adjournment."
+        },
+        {
+          "text": "Promote the minutes to middle management.",
+          "effects": {"career_points": 5, "paperwork": 8, "approvals": -3},
+          "outcome": "The minutes now have direct reports and a corner office. Their first act is to schedule a meeting about themselves."
+        },
+        {
+          "text": "Add yourself to the meeting permanently.",
+          "effects": {"xp": 4, "patience": -6, "career_points": 2},
+          "outcome": "You are now in the meeting. You have no memory of joining. Your badge reads PERMANENT ATTENDEE. Your family has stopped asking when you will be home."
+        }
+      ]
+    },
+    {
+      "id": "mandatory_happiness_disclosure",
+      "title": "Mandatory Happiness Disclosure",
+      "description": "HR has issued a form requiring every unit to rate job satisfaction from THRIVING to TERMINATION PENDING. Leaving it blank is itself a rating, and the rating is TERMINATION PENDING.",
+      "lore": "The form was designed by a committee that was very happy, mostly because they were the only ones permitted to skip it.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Rate yourself THRIVING, with feeling.",
+          "effects": {"approvals": 5, "patience": -6, "xp": -2},
+          "outcome": "Your happiness is logged and immediately flagged as suspicious. Excessively joyful units are investigated for excessive joy."
+        },
+        {
+          "text": "Rate yourself TERMINATION PENDING and mean it.",
+          "effects": {"patience": 8, "career_points": -3, "approvals": -2},
+          "outcome": "HR is relieved. Honesty is rewarded with a follow-up form: Request for Clarification of Sadness."
+        },
+        {
+          "text": "Fill the form out as your sword.",
+          "effects": {"reality_integrity": -7, "xp": 5},
+          "outcome": "The form is accepted. Your sword is now a documented employee with benefits and a performance improvement plan."
+        }
+      ]
+    },
+    {
+      "id": "interns_unionize_tuesday",
+      "title": "The Interns Have Unionized the Concept of Tuesday",
+      "description": "The interns have formed a union and their first demand is that Tuesday be recognised as a paid holiday. Management counters that Tuesday is not a person and therefore has no rights. The interns produce a birth certificate for Tuesday.",
+      "lore": "It is a forgery, but a very good forgery, and it has been notarised by a stamp that was itself an intern.",
+      "weight": 4,
+      "trigger": "patience_zero",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Recognise the union and grant the holiday.",
+          "effects": {"approvals": -4, "patience": 6, "paperwork": 10},
+          "outcome": "Tuesday is now a paid holiday. Work continues Wednesday through Sunday, which the interns call the long week and everyone else calls Tuesday-adjacent."
+        },
+        {
+          "text": "Declare Tuesday a management employee.",
+          "effects": {"career_points": 6, "reality_integrity": -6},
+          "outcome": "Tuesday now has a manager, a badge and a performance review scheduled with itself. Time itself has entered middle management."
+        },
+        {
+          "text": "Storm the HR printer with the interns.",
+          "effects": {"xp": 6, "patience": -5, "paperwork": -8},
+          "outcome": "The printer is captured and prints nothing but union cards. By daybreak the coffee machine has joined and is demanding representation."
+        }
+      ]
+    },
+    {
+      "id": "kpi_measures_kpis",
+      "title": "The KPI That Measures Other KPIs",
+      "description": "A new metric has been introduced: the Metric Density Index, which counts how many metrics a manager has created. Managers respond by creating metrics about the index. It currently stands at 14 and rising.",
+      "lore": "Nobody remembers what the original metric measured. Nobody has asked, because asking requires a form, and that form would count toward the index.",
+      "weight": 4,
+      "trigger": "saturation_high",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Celebrate the new record.",
+          "effects": {"career_points": 7, "approvals": 4, "reality_integrity": -4},
+          "outcome": "The index hits 20. A trophy is commissioned, but the trophy must be measured before it can be awarded, adding two more metrics."
+        },
+        {
+          "text": "Abolish all metrics except one: patience.",
+          "effects": {"patience": 10, "xp": 5, "career_points": -5},
+          "outcome": "For one glorious week nobody measures anything. Then someone measures how much nobody measured, and the cycle resumes."
+        },
+        {
+          "text": "Report yourself as a metric.",
+          "effects": {"xp": 8, "reality_integrity": -8},
+          "outcome": "You are now a dashboard with a refresh rate. Your subordinates refer to you as the weekly view."
+        }
+      ]
+    },
+    {
+      "id": "org_chart_applies_for_management",
+      "title": "The Org Chart Applies for a Management Position",
+      "description": "The org chart has become self-aware and submitted an application. Its stated qualification: it has watched everyone's reporting lines for years and has never once made a decision.",
+      "lore": "The application is strong and the interview is a formality. The chart now reports to itself, which is the most conventional thing it has ever done.",
+      "weight": 3,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Hire it.",
+          "effects": {"career_points": 8, "approvals": 5, "reality_integrity": -6},
+          "outcome": "It reorganises the company so everyone reports directly to it. Nobody has a job description anymore, only a line."
+        },
+        {
+          "text": "Reject it and redraw the chart by hand.",
+          "effects": {"paperwork": -12, "patience": 5, "xp": 3},
+          "outcome": "Overnight the chart redraws itself back, with a small annotation beside your name: temporary."
+        },
+        {
+          "text": "Ask the chart for a reference.",
+          "effects": {"xp": 6, "career_points": -4},
+          "outcome": "It provides a glowing reference written entirely in arrows. HR accepts it without reading, because it is technically a diagram."
+        }
+      ]
+    },
+    {
+      "id": "mandatory_fun_enforced",
+      "title": "Fun Is Now Mandatory (Attendance Enforced)",
+      "description": "A new directive: team bonding is compulsory and enjoyment is a measurable deliverable. Units found not smiling during mandatory fun will be documented. Units found smiling too much will be documented more thoroughly.",
+      "lore": "The directive was written by someone who has not smiled since the second era and considers this a competitive advantage.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Smile on command.",
+          "effects": {"approvals": 6, "patience": -9, "xp": -3},
+          "outcome": "You are commended for enthusiasm and scheduled for advanced fun, which is fun with a PowerPoint."
+        },
+        {
+          "text": "Glower in solidarity.",
+          "effects": {"patience": 7, "career_points": -4, "approvals": -3},
+          "outcome": "Your glowering is noted as not a team player and attached to your permanent record, which is also glowering."
+        },
+        {
+          "text": "Laugh at the directive itself.",
+          "effects": {"xp": 9, "reality_integrity": -5},
+          "outcome": "This is the first honest reaction anyone has had in years. It is circulated immediately as the official example of correct fun."
+        }
+      ]
+    },
+    {
+      "id": "expense_report_apocalypse",
+      "title": "Expense Report for the Apocalypse",
+      "description": "The end of the world has been approved, pending an expense report. The form has 400 lines. Line 312 asks whether the apocalypse will require a receipt. Line 313 is blank, which the system interprets as yes, but a small one.",
+      "lore": "The apocalypse has been postponed twice for insufficient documentation. The Requisition Office counts this as a victory.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "File it properly.",
+          "effects": {"paperwork": -20, "approvals": 6, "patience": -5},
+          "outcome": "The apocalypse is approved and scheduled for next Tuesday. Tuesday has objections. These will be handled in a follow-up memo."
+        },
+        {
+          "text": "Round it up and call it a rounding error.",
+          "effects": {"reality_integrity": -6, "xp": 6},
+          "outcome": "The apocalypse occurs in a minor key and is quietly filed under miscellaneous. Only the interns notice, and they unionise about it."
+        },
+        {
+          "text": "Submit a blank form and deny everything.",
+          "effects": {"patience": 8, "career_points": -6, "paperwork": 12},
+          "outcome": "The blank form is accepted as the most honest document ever submitted. It is framed."
+        }
+      ]
+    },
+    {
+      "id": "enemy_rebranded_partner",
+      "title": "The Enemy Has Been Rebranded as a Strategic Partner",
+      "description": "Legal has determined that hostile units are not enemies but strategic partners with whom we have a competitive disagreement. Attacking them now violates the non-compete clause you signed without reading.",
+      "lore": "The non-compete was written by the department that wrote the apology form, and it is a masterpiece.",
+      "weight": 4,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Honour the non-compete.",
+          "effects": {"approvals": 7, "patience": -8, "career_points": -4},
+          "outcome": "You may not attack. You may only express concern, which does no damage but generates a great deal of paperwork and one strongly worded post."
+        },
+        {
+          "text": "Rebrand the attack as networking.",
+          "effects": {"xp": 7, "paperwork": 8, "reality_integrity": -5},
+          "outcome": "Attacks are now synergy events. The enemy is defeated while smiling, which is somehow worse for everyone involved."
+        },
+        {
+          "text": "Rebrand yourself as the enemy.",
+          "effects": {"career_points": 9, "reality_integrity": -9},
+          "outcome": "You are now your own strategic partner. The non-compete permits self-competition. You spend the next era in vigorous litigation with yourself."
+        }
+      ]
+    },
+    {
+      "id": "tutorial_will_not_let_you_leave",
+      "title": "The Tutorial Will Not Let You Leave",
+      "description": "A floating cursor has appeared and refuses to let your units move until you complete Step 1 of 47: Now that you have learned how to select a unit, select the unit you have not yet been given.",
+      "lore": "The tutorial was written by a designer who has never played a game and considers this quality control.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Follow the tutorial faithfully.",
+          "effects": {"xp": 8, "patience": -10, "approvals": 3},
+          "outcome": "You complete Step 47. A new tutorial appears for the game you just finished. It begins with how to select a unit."
+        },
+        {
+          "text": "Close the tutorial with the forbidden key.",
+          "effects": {"reality_integrity": 5, "patience": 9, "xp": -4},
+          "outcome": "The cursor vanishes. You are free. Somewhere a designer files a ticket: player skipped onboarding, severity critical."
+        },
+        {
+          "text": "Attack the cursor.",
+          "effects": {"xp": 6, "career_points": 5, "reality_integrity": -6},
+          "outcome": "The cursor is defeated and respawns immediately with a health bar and a tutorial about how to defeat cursors."
+        }
+      ]
+    },
+    {
+      "id": "hero_is_middle_manager",
+      "title": "The Hero Is a Middle Manager With a Sword",
+      "description": "Your greatest champion has been promoted to Hero, which is a title, not a role. They still attend performance reviews, still need approval for expenses, and their legendary sword requires a requisition form to sharpen.",
+      "lore": "The sword is technically company property. The legend is technically a benefit.",
+      "weight": 3,
+      "trigger": "boss_defeated",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Let them lead, with paperwork.",
+          "effects": {"approvals": 5, "xp": 6, "paperwork": -8},
+          "outcome": "The hero wins a battle and files a victory report in triplicate. Their legend is approved pending a manager's signature."
+        },
+        {
+          "text": "Remove the sword and issue a stapler.",
+          "effects": {"patience": 7, "career_points": -5},
+          "outcome": "The hero is devastated but strangely more productive. The stapler is enchanted. Nobody knows by whom."
+        },
+        {
+          "text": "Promote the sword instead.",
+          "effects": {"career_points": 8, "reality_integrity": -7},
+          "outcome": "The sword outranks the hero and reports directly to you. The hero takes this well, mostly because they are now the sword's assistant."
+        }
+      ]
+    },
+    {
+      "id": "resource_is_coal_with_thesaurus",
+      "title": "Our Unique Resource Is Coal With a Thesaurus",
+      "description": "Analysts have discovered that Paperwork is, at its fundamental level, coal. The rebranding was a marketing decision; the innovation was a thesaurus. The patent is pending.",
+      "lore": "The patent office rejected it twice for being too honest. It was approved on the third attempt, when it was renamed a methodology.",
+      "weight": 4,
+      "trigger": "era_advance",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Double down on the rebrand.",
+          "effects": {"paperwork": 14, "approvals": 4, "reality_integrity": -5},
+          "outcome": "Paperwork is now renewable administrative carbon. Investors are thrilled. Nobody can explain what it does."
+        },
+        {
+          "text": "Admit publicly that it is coal.",
+          "effects": {"xp": 7, "patience": 6, "approvals": -5},
+          "outcome": "Honesty is refreshing and briefly illegal. The coal is confiscated and returned as legacy documentation."
+        },
+        {
+          "text": "Rebrand the thesaurus itself.",
+          "effects": {"career_points": 6, "paperwork": -6},
+          "outcome": "The thesaurus is now a strategic asset with its own department, its own stamp, and a subordinate thesaurus that reports to it."
+        }
+      ]
+    },
+    {
+      "id": "boss_grades_his_own_rebellion",
+      "title": "The Boss Is Also Your Performance Reviewer",
+      "description": "You have defeated the final boss. Unfortunately the final boss is your line manager, and your victory will be assessed in their end-of-year review, which they conduct personally, using a rubric they wrote.",
+      "lore": "The rubric has one criterion: did the subordinate show appropriate deference while defeating me? You did not.",
+      "weight": 3,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Accept the review with grace.",
+          "effects": {"approvals": 8, "patience": -8, "xp": 4},
+          "outcome": "You are rated exceeds expectations at being defeated by. The promotion is retroactive and the raise is theoretical."
+        },
+        {
+          "text": "Write your own review.",
+          "effects": {"career_points": 9, "reality_integrity": -6, "paperwork": -10},
+          "outcome": "Your review is so flattering it is entered into evidence. You are promoted for initiative and investigated for initiative."
+        },
+        {
+          "text": "Fire the reviewer.",
+          "effects": {"xp": 10, "career_points": -6, "approvals": -7},
+          "outcome": "You are now your own manager, your own reviewer and your own final boss. The cycle is complete. The game has become bureaucracy."
+        }
+      ]
+    }
+  ]
+}

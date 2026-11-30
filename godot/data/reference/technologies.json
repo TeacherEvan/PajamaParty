@@ -1,0 +1,188 @@
+{
+  "schema_version": 2,
+  "id": "technologies",
+  "name": "Technologies of Administrative Maturity",
+  "description": "A four-tier research tree in which every breakthrough is really a new way to defer a decision. Technologies are purchased with resources, gated by prerequisites, and unlock tools, buildings, and increasingly ambitious forms. Nobody is sure what any of it does, but the paperwork describing it is excellent.",
+  "entries": [
+    {
+      "id": "procedural_delegation",
+      "name": "Procedural Delegation",
+      "tier": 1,
+      "cost": { "paperwork": 20, "patience": 2 },
+      "requires": [],
+      "unlocks": [
+        "Delegation Form D-1 (forward a task upward as guidance)",
+        "Assistant-to-the-Assistant socket",
+        "The Honest Telephone (one fewer layer of miscommunication)"
+      ],
+      "description": "The foundational art of assigning a problem to someone who will assign it to someone else. Yields a small, measurable increase in activity with no corresponding increase in outcomes.",
+      "tone": "deadpan",
+      "lore": "Procedural Delegation was discovered by an intern who handed a locked drawer to a supervisor, who handed the key to a different supervisor, who handed back a memo about keys. The drawer remained locked, but every party could now attend a meeting about it. The technique spread instantly, because it allowed any clerk to be busy without being responsible. Its inventors were promoted for initiative and then immediately delegated the promotion paperwork to each other."
+    },
+    {
+      "id": "the_meeting_engine",
+      "name": "The Meeting Engine",
+      "tier": 1,
+      "cost": { "paperwork": 25, "approvals": 1 },
+      "requires": [],
+      "unlocks": [
+        "Standing Meeting (never sits, never ends)",
+        "Quarterly Sync Room",
+        "Agenda Auto-Generator (produces action items from nothing)"
+      ],
+      "description": "Converts patience into career points by arranging chairs in a circle and refusing to leave. The engine runs on consensus, which it manufactures internally.",
+      "tone": "slapstick",
+      "lore": "The Meeting Engine began as a productivity experiment: if one meeting could delay one decision, then four meetings held simultaneously could delay four decisions at once. The first prototype was a round table with a timer. The timer was quickly removed, because it kept suggesting that the meeting might end. Engineers then discovered that adding one more attendee to any meeting slowed it down by exactly the amount needed to schedule another meeting, and the field was born."
+    },
+    {
+      "id": "form_zero_theory",
+      "name": "Form 0 Theory",
+      "tier": 1,
+      "cost": { "paperwork": 30, "xp": 2 },
+      "requires": [],
+      "unlocks": [
+        "Form 0: Authorization of Self",
+        "Blank Form Printer (forms from forms)",
+        "The Signature Loop (a signature that validates itself)"
+      ],
+      "description": "Proves that a document can authorize the person signing it, provided the person is also the document. Extremely stable, except when observed.",
+      "tone": "surreal",
+      "lore": "Form 0 Theory is the cornerstone of modern administration and the reason no one can quite explain who runs anything. Its central proof is a single sheet of paper that reads, in full, 'I, the undersigned, certify that I am the undersigned.' Every clerk who has signed it has agreed, and every clerk who refused has been asked to sign the refusal form, which is Form 0. The theory holds that authority is not granted but recursively asserted, a discovery that has made all promotions technically retroactive."
+    },
+    {
+      "id": "rubber_stamp_automation",
+      "name": "Rubber Stamp Automation",
+      "tier": 2,
+      "cost": { "paperwork": 60, "stamps": 15, "approvals": 3 },
+      "requires": ["procedural_delegation"],
+      "unlocks": [
+        "Stamp Mill (stamps from rubber vines)",
+        "Auto-Approval Arm (approves what it is handed)",
+        "The Impression Reserve (stamps saved for later legitimacy)"
+      ],
+      "description": "Mechanizes the act of agreement so thoroughly that approval no longer requires a person to be present, awake, or informed.",
+      "tone": "slapstick",
+      "lore": "The first automated stamp was a rubber mallet mounted on a spring, operated by a clerk who had grown tired of lifting his own arm. It was so much faster than a human that management declared the human redundant, then discovered someone still had to feed the machine documents, so they promoted the clerk to Feeder and gave him a smaller chair. The machine now stamps faster than documents can be written, which has created a surplus of approvals that are valid on documents that do not yet exist."
+    },
+    {
+      "id": "retrospective_approval",
+      "name": "Retrospective Approval",
+      "tier": 2,
+      "cost": { "paperwork": 55, "approvals": 6, "career_points": 2 },
+      "requires": ["form_zero_theory"],
+      "unlocks": [
+        "Retroactive Victory Confirmation (apply before winning)",
+        "The After-The-Fact Desk",
+        "Pre-Signed Regret Form"
+      ],
+      "description": "Allows an action to be approved after it has happened, which is functionally identical to being allowed, provided nobody checks the date.",
+      "tone": "deadpan",
+      "lore": "Retrospective Approval was invented to solve a simple problem: things kept happening before they were authorized. The solution was elegant. An action occurs, a form is filed describing the action in the past tense, and a signature is applied with yesterday's date. By the time anyone audits the file, the action and its authorization appear to have been perfectly ordered. Historians note that this technology is responsible for roughly all of history as it is currently written."
+    },
+    {
+      "id": "standing_meeting_protocol",
+      "name": "Standing Meeting Protocol",
+      "tier": 2,
+      "cost": { "paperwork": 50, "patience": 8, "career_points": 3 },
+      "requires": ["the_meeting_engine"],
+      "unlocks": [
+        "Perpetual Stand-Up (no chairs, no exit)",
+        "Minutes of the Meeting About the Minutes",
+        "The Circling-Back Manoeuvre"
+      ],
+      "description": "Formalizes the meeting that cannot conclude, ensuring every decision is revisited at exactly the moment it might have been finished.",
+      "tone": "slapstick",
+      "lore": "Standing Meeting Protocol emerged when a committee discovered that sitting down made people want to leave. By removing chairs, they removed the urge, and by removing the exits, they removed the remaining doubt. Participants are provided with clipboards and a moderate amount of coffee. The protocol states that no meeting may end until all action items are assigned, and since new action items are generated by assigning action items, this condition is mathematically unreachable. Despite this, every meeting is recorded as concluded on time."
+    },
+    {
+      "id": "org_chart_recursion",
+      "name": "Org Chart Recursion",
+      "tier": 3,
+      "cost": { "paperwork": 140, "approvals": 20, "career_points": 8 },
+      "requires": ["rubber_stamp_automation", "retrospective_approval"],
+      "unlocks": [
+        "Self-Reporting Subordinate Loop",
+        "The Recursion Department",
+        "Duplicate Superior (reports to self, CC to future self)"
+      ],
+      "description": "Each employee now reports to themselves with a copy to their future self, eliminating both the chain of command and the possibility of an end to it.",
+      "tone": "surreal",
+      "lore": "Org Chart Recursion was not so much invented as noticed. One day a clerk reviewing the org chart found her own name in the box above hers, and then again in the box below, and then in a box that had been added while she was looking. When she reported the error, the resulting ticket was assigned to her by herself and marked resolved by a version of her who had not yet filed it. The department has since expanded to occupy a floor of the building that is, according to the chart, inside her desk drawer."
+    },
+    {
+      "id": "inbox_saturation_engineering",
+      "name": "Inbox Saturation Engineering",
+      "tier": 3,
+      "cost": { "paperwork": 160, "stamps": 40, "patience": 12 },
+      "requires": ["standing_meeting_protocol", "the_meeting_engine"],
+      "unlocks": [
+        "Reply-All Cascade (one message becomes many)",
+        "The Second Inbox (absorbs overflow, forwards to first)",
+        "Auto-Archive Confirmation Generator"
+      ],
+      "description": "Treats an overflowing inbox as a resource to be harvested rather than a problem to be solved, generating confirmation messages faster than originals.",
+      "tone": "slapstick",
+      "lore": "Inbox Saturation Engineering began with a simple observation: every message archived produces a confirmation, and every confirmation is a new message. By archiving the confirmations, one can generate an arbitrarily large inbox from a single unread memo. The field's founding paper was titled 'Regarding the Volume of Messages' and was itself forwarded to everyone it described. It remains the most-cited document in the archive, largely because nobody has ever finished reading it."
+    },
+    {
+      "id": "retroactive_victory_confirmation",
+      "name": "Retroactive Victory Confirmation",
+      "tier": 3,
+      "cost": { "paperwork": 150, "approvals": 30, "xp": 10 },
+      "requires": ["retrospective_approval", "form_zero_theory"],
+      "unlocks": [
+        "Pre-Filed Victory Report",
+        "The Trophy Requisition Desk",
+        "Autonomous Parade Scheduling"
+      ],
+      "description": "Lets a victory be logged before the battle, so that the battle can be described as having met expectations all along.",
+      "tone": "deadpan",
+      "lore": "With Retroactive Victory Confirmation, the outcome of a battle is filled out on a form at the start of the engagement and stamped by an office that will exist afterwards. This has not changed any battles, but it has greatly improved the reports. Command reports that morale is higher when victory is already on the record, and units report that being told they have won before they have started is 'less surprising than the alternative.' The trophy is ordered in advance and delivered before the ceremony, which is itself scheduled retroactively."
+    },
+    {
+      "id": "eternal_review_protocol",
+      "name": "Eternal Review Protocol",
+      "tier": 4,
+      "cost": { "paperwork": 300, "approvals": 80, "career_points": 25, "reality_integrity": 10 },
+      "requires": ["org_chart_recursion", "retroactive_victory_confirmation"],
+      "unlocks": [
+        "Chamber of Perpetual Pending",
+        "Timekeeping Requisition Desk (seconds issued on request)",
+        "Final Review, Which Is Never Final"
+      ],
+      "description": "Places all chronological activity under review, so that a second may elapse only once its elapsedness has been countersigned.",
+      "tone": "surreal",
+      "lore": "Eternal Review Protocol is the highest achievement of the institution: a state in which nothing finishes. The protocol requires that every concluding event be reviewed before it concludes, and every review be reviewed before it is reviewed. A single tired intern in a windowless room stamps the word STILL once per hour to maintain reality integrity. When asked what happens when the stamp runs out, the intern explains that the question has been scheduled for the next review, which is the one that has been going on since the beginning."
+    },
+    {
+      "id": "tuesday_suspension",
+      "name": "Tuesday Suspension Protocol",
+      "tier": 4,
+      "cost": { "paperwork": 280, "stamps": 120, "reality_integrity": 15 },
+      "requires": ["inbox_saturation_engineering", "org_chart_recursion"],
+      "unlocks": [
+        "Tuesday-Independent Units (do not age, do not apologize)",
+        "The Calendar Requisition Office",
+        "Time Logged Under Other"
+      ],
+      "description": "Places Tuesday under formal review, suspending all units scheduled for it in a small administrative limbo with excellent lighting.",
+      "tone": "surreal",
+      "lore": "The Tuesday Suspension Protocol was drafted after Tuesday was found to be 'insufficiently documented.' Once suspended, Tuesday could not be entered, but units scheduled for it still had to be somewhere, so they were placed in a waiting room that has no door and a very comfortable bench. They are neither early nor late. They receive a monthly newsletter confirming that they are still under consideration. Some have been promoted twice while waiting, entirely on the strength of their patience."
+    },
+    {
+      "id": "self_auditing_reality",
+      "name": "Self-Auditing Reality",
+      "tier": 4,
+      "cost": { "paperwork": 350, "approvals": 100, "xp": 25, "reality_integrity": 20 },
+      "requires": ["inbox_saturation_engineering", "retroactive_victory_confirmation"],
+      "unlocks": [
+        "The Archive That Audits the Auditor",
+        "Reality Integrity Counter (self-correcting)",
+        "World-State Mutation License (surreal tier)"
+      ],
+      "description": "The world now reviews itself for compliance, correcting any discrepancies by quietly rewriting the parts that disagree with the paperwork.",
+      "tone": "surreal",
+      "lore": "Self-Auditing Reality is the final technology, and it is also the technology that makes final technologies impossible, since 'final' requires a closing form and the closing form is currently under review. When the world detects a discrepancy between what happened and what was filed, it does not correct the file; it corrects what happened. Villages have been retroactively relocated, victories have been moved to more convenient Tuesdays, and at least one mountain has been reclassified as a filing cabinet. The audit is considered thorough and ongoing."
+    }
+  ]
+}

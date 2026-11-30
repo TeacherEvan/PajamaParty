@@ -1,0 +1,2784 @@
+{
+  "schema_version": 2,
+  "id": "aesthetic_imperium",
+  "name": "The Aesthetic Imperium",
+  "epithet": "The Empire of Approved Beauty",
+  "motto": "It Is Not True Unless It Is Beautiful",
+  "capital": "Luminara (population: four focus groups and a chair)",
+  "signature_mechanic": "Attractive layouts generate Style, which grants escalating combat buffs; any building voted ugly takes decay damage each turn until it is repainted, forgiven, or apologised to.",
+  "sigils": [
+    "✦",
+    "◐",
+    "▤",
+    "❖"
+  ],
+  "tone_tags": [
+    "deadpan",
+    "slapstick",
+    "surreal"
+  ],
+  "lore": {
+    "origin": "The Imperium began when a border keep was judged visually incoherent by a travelling committee and politely collapsed from embarrassment. Investigators concluded the keep had never been a keep at all, but a mood board taken literally by a contractor with no supervision. The founding document is a laminated colour swatch. It has never been signed, because a signature would clash with the composition.",
+    "deity_or_principle": "The Imperium reveres The Final Draft, an entity that has never been seen because every depiction is still in review. It speaks through unanimous decisions, which are defined as everyone agreeing while looking at the floor. Its principal commandment is 'do not make it worse loudly', and its second is 'if it is worse, it did not happen'.",
+    "military_doctrine": "An army advances only when its colour palette has been signed off by a committee of people who have never seen the battlefield. Buildings are rated nightly on a scale of one to ten; anything below four begins to lose HP out of shame, and its neighbours lose morale from association. Wars are declared overfont choices and resolved, when possible, by a duel of typography rather than arms.",
+    "economy": "The economy runs on mood boards, sign-off sheets, and the 900-page brand guideline that nobody has read past page twelve. Beauty itself is considered free; documenting it is not. A province that produces particularly flattering swatches is rewarded with a visit from the Curator, which is generally regarded as a punishment.",
+    "relationship_to_time": "Time is measured in review cycles. History is a mood board with older pins removed, and the future is a concept that has not yet been rejected. Yesterday's victories are retained only if they still match the current palette; the rest are quietly re-rendered in a safer beige.",
+    "signature_absurdity": "In the Year of the Warm Grey, a province seceded because the national font was changed to Comic Sans. The Imperium has never recovered, mostly because it refuses to acknowledge that Comic Sans is a font and not a weather event."
+  },
+  "resources": {
+    "paperwork": "Mood boards, sign-off sheets, and the nine hundred pages of brand guidelines. Beauty is free; proving it is expensive.",
+    "approvals": "Design sign-offs. A building is not beautiful until somebody with a title has nodded at it in a well-lit room.",
+    "patience": "The focus group's remaining tolerance, measured in seconds before someone says 'can we just pick one'.",
+    "career_points": "Designer seniority, accrued by using the phrase 'visual storytelling' in a meeting and then leaving the meeting.",
+    "reality_integrity": "How much of the world still agrees to be rendered in the approved colours. Ugly structures reduce it; apologies restore a little."
+  },
+  "traits": [
+    {
+      "id": "curated_doctrine",
+      "name": "Curated Doctrine",
+      "effect": "Buildings adjacent to a higher-Style structure gain +10% attack, and their aesthetic rating is displayed in place of a morale bar.",
+      "tone": "deadpan",
+      "lore": "The army's morale bar was retired after the Curator observed that it was 'emotionally cluttered'. It has been replaced by a small row of stars, which the troops find deeply motivating and slightly insulting."
+    },
+    {
+      "id": "ugly_buildings_decay",
+      "name": "Ugly Buildings Decay",
+      "effect": "Any building rated below 4/10 loses 2 HP per turn from embarrassment; adjacent units lose 1 movement from association.",
+      "tone": "slapstick",
+      "lore": "A barracks judged 'a bit much' once spent eleven turns shrinking into a tasteful garden shed. Nobody noticed until the enemy tried to garrison it and was politely asked to leave."
+    },
+    {
+      "id": "font_secession",
+      "name": "Comic Sans Secession",
+      "effect": "Each font change has a 25% chance of causing a province to secede; the new province immediately demands its own font.",
+      "tone": "slapstick",
+      "lore": "The secession was triggered by a single lowercase 'a'. The province has since adopted three different fonts and is currently at war with its own stationery supplier."
+    },
+    {
+      "id": "focus_group_tyranny",
+      "name": "Focus Group Tyranny",
+      "effect": "Before combat, a focus group rates the battle concept. A 'needs work' verdict gives your units -3 attack but +2 approvals.",
+      "tone": "deadpan",
+      "lore": "No battle proceeds without a roundtable. The group has never approved a battle, but has produced an enormous amount of feedback about the lighting."
+    },
+    {
+      "id": "landscape_demands_it",
+      "name": "The Landscape Demands It",
+      "effect": "Terrain inside your borders retextures to match your palette each turn; enemy units standing on it must apologise before attacking.",
+      "tone": "surreal",
+      "lore": "The ground has begun sending written requests for warmer tones. Surveyors report that the horizon now has opinions about the treatment of the sky."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "ministry_of_mood_boards",
+      "name": "Ministry of Mood Boards",
+      "tier": 1,
+      "cost": {
+        "paperwork": 40,
+        "approvals": 2
+      },
+      "produces": {
+        "paperwork": 4,
+        "approvals": 2
+      },
+      "effects": [
+        "+2 Style per adjacent empty tile",
+        "Ugly buildings within 3 tiles take +1 decay damage"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Anchor building: place at the centre of your opening layout so every later structure can be measured against it.",
+      "animation_hooks": [
+        "swatches flutter",
+        "clipboard quick-time",
+        "pins multiply overnight"
+      ],
+      "tone": "deadpan",
+      "lore": "Its walls hold forty panels of beige, each one defended in a separate meeting. Employees are required to stand before the approved panel for nine minutes a day; the unapproved panels are covered in a cloth and referred to only as 'the incident'.",
+      "upgrades": [
+        {
+          "id": "ministry_of_mood_boards_upgrade_01",
+          "name": "Second Opinion Swatch",
+          "level": 1,
+          "cost": {
+            "paperwork": 35,
+            "approvals": 1
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Approved Panel Posture",
+            "description": "Friendly units within 2 hexes of the ministry stand before the approved panel and gain +1 attack; units who looked at the unapproved panels are ineligible.",
+            "params": {
+              "stat": "attack",
+              "amount": 1,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+1 attack within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Only units who have completed the mandatory nine minutes of standing receive the bonus. The unapproved panels stay covered and are referred to in every record as 'the incident'."
+        },
+        {
+          "id": "ministry_of_mood_boards_upgrade_02",
+          "name": "One More Pin",
+          "level": 2,
+          "cost": {
+            "paperwork": 65,
+            "approvals": 2
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Departmental Pinning",
+            "description": "Every department contributes one pin to the master board, raising paperwork output by 12% as the composition becomes undeniably busier.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 12
+            }
+          },
+          "effects": [
+            "+2 paperwork/tick",
+            "+1 approvals/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "Eleven departments contributed pins. The twelfth contributed a sticky note reading merely 'no', which was pinned anyway, for balance."
+        },
+        {
+          "id": "ministry_of_mood_boards_upgrade_03",
+          "name": "Beige Doctrine",
+          "level": 3,
+          "cost": {
+            "paperwork": 100,
+            "approvals": 3
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Restful Neutrality",
+            "description": "The approved beige is so restful that the ministry restores 6 patience each tick to everyone within its sightline. Nobody has ever been excited by it, which is the point.",
+            "params": {
+              "amount": 6
+            }
+          },
+          "effects": [
+            "+6 patience/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The Ministry insists the colour is not boring but 'conflict-free'. Workers stationed here report feeling nothing, which they have logged as a successful review cycle."
+        },
+        {
+          "id": "ministry_of_mood_boards_upgrade_04",
+          "name": "The Incident Wall",
+          "level": 4,
+          "cost": {
+            "paperwork": 145,
+            "approvals": 4
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Unapproved Gaze",
+            "description": "Enemy units within 3 hexes who glance at the covered panels lose 2 defence from the sheer awkwardness of seeing something they were not shown.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-2 defence within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The cloth over the unapproved panels has begun moving in the shape of a strongly worded memo. The Curator has ordered that it be described only as 'a draft with opinions'."
+        },
+        {
+          "id": "ministry_of_mood_boards_upgrade_05",
+          "name": "Curator's Standing Ovation",
+          "level": 5,
+          "cost": {
+            "paperwork": 200,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Flattering Light",
+            "description": "The ministry reveals every tile within 4 hexes in the most flattering lighting available, exposing enemies who were relying on unflattering shadows.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "+1 approvals/tick",
+            "reveal units within 4 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The Curator attended the unveiling and nodded once. This has been entered into the record as a standing ovation, despite nobody having stood."
+        }
+      ]
+    },
+    {
+      "id": "focus_group_booth",
+      "name": "Focus Group Booth",
+      "tier": 1,
+      "cost": {
+        "paperwork": 30,
+        "approvals": 1
+      },
+      "produces": {
+        "approvals": 3,
+        "patience": -2
+      },
+      "effects": [
+        "Enemy units entering must rate the booth",
+        "Units answering 'it's fine' take 3 damage for insufficient candour"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Place beside a high-Style structure so the group always has something to compare it to.",
+      "animation_hooks": [
+        "chair squeak waltz",
+        "raised hands",
+        "moderator loses count"
+      ],
+      "tone": "slapstick",
+      "lore": "Eight chairs, one moderator, and a biscuit policy that has caused three minor wars. Participants are told the session will take twenty minutes; this has never once been true.",
+      "upgrades": [
+        {
+          "id": "focus_group_booth_upgrade_01",
+          "name": "The Moderator's Timer",
+          "level": 1,
+          "cost": {
+            "paperwork": 30,
+            "patience": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Twenty Minutes, Allegedly",
+            "description": "Friendly units within 2 hexes gain +1 attack from the moderator's confident promise that the session will take twenty minutes.",
+            "params": {
+              "stat": "attack",
+              "amount": 1,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+1 attack within 2 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The timer was set twenty minutes ago and has since developed a personality. Participants have stopped asking, which the moderator considers a win."
+        },
+        {
+          "id": "focus_group_booth_upgrade_02",
+          "name": "Biscuit Policy",
+          "level": 2,
+          "cost": {
+            "paperwork": 58,
+            "patience": 3
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Question Nineteen",
+            "description": "The booth restores 8 patience each tick; the moderator insists the biscuits are not a bribe but a calmly distributed research incentive.",
+            "params": {
+              "amount": 8
+            }
+          },
+          "effects": [
+            "+8 patience/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "Three minor wars were fought over the biscuit policy. The current policy is that there are biscuits, but nobody may say so out loud during a session."
+        },
+        {
+          "id": "focus_group_booth_upgrade_03",
+          "name": "Insufficient Candour",
+          "level": 3,
+          "cost": {
+            "paperwork": 90,
+            "patience": 4
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "It's Fine",
+            "description": "Enemy units within 2 hexes who answer 'it's fine' lose 3 attack for displaying insufficient candour.",
+            "params": {
+              "stat": "attack",
+              "amount": 3,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "-3 attack within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The phrase 'it's fine' is logged as a critical failure of the rating process. The booth keeps a tally, which is currently nine hundred and something."
+        },
+        {
+          "id": "focus_group_booth_upgrade_04",
+          "name": "Eight Chairs, One Opinion",
+          "level": 4,
+          "cost": {
+            "paperwork": 130,
+            "patience": 5
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Roundtable Consensus",
+            "description": "The eight chairs finally agree, increasing approvals output by 15% and producing a verdict everyone can live with.",
+            "params": {
+              "resource": "approvals",
+              "percent": 15
+            }
+          },
+          "effects": [
+            "+2 approvals/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The verdict was that the chairs were 'possibly arranged correctly'. It was unanimous, which is the only kind of verdict the booth is licensed to issue."
+        },
+        {
+          "id": "focus_group_booth_upgrade_05",
+          "name": "The Chair That Is Also a Chair",
+          "level": 5,
+          "cost": {
+            "paperwork": 180,
+            "patience": 7
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Meta-Seat",
+            "description": "The booth reveals all tiles within 3 hexes by treating the meeting itself as a participant who can see over walls.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+3 patience/tick",
+            "reveal units within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The moderator began referring to the meeting as 'the chair' and then requested a chair for it. The request was approved on the grounds that it was confusing but well-lit."
+        }
+      ]
+    },
+    {
+      "id": "brand_guidelines_vault",
+      "name": "Brand Guidelines Vault",
+      "tier": 2,
+      "cost": {
+        "paperwork": 70,
+        "approvals": 4
+      },
+      "produces": {
+        "paperwork": 3,
+        "career_points": 2
+      },
+      "effects": [
+        "+1 defence for units standing on approved colours",
+        "Changing the approved colour requires 6 approvals and one public apology"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Build near the front line so advancing troops remain inside the officially sanctioned palette.",
+      "animation_hooks": [
+        "rulebook flip",
+        "stamp bounce",
+        "guard faints at page 612"
+      ],
+      "tone": "deadpan",
+      "lore": "The guidelines run to nine hundred pages. Page 612 states that the colours may never change, except on Thursdays, which are explicitly declared out of scope.",
+      "upgrades": [
+        {
+          "id": "brand_guidelines_vault_upgrade_01",
+          "name": "Page Six Hundred Twelve",
+          "level": 1,
+          "cost": {
+            "paperwork": 40,
+            "approvals": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Sanctioned Hue",
+            "description": "Friendly units within 3 hexes standing on approved colours gain +2 defence, because the guidelines explicitly permit it on page 612.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 defence within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Page 612 states the colours may never change, except on Thursdays. The vault guards treat Thursday as a state of mind rather than a day."
+        },
+        {
+          "id": "brand_guidelines_vault_upgrade_02",
+          "name": "Nine-Hundred-Page Bulwark",
+          "level": 2,
+          "cost": {
+            "paperwork": 72,
+            "approvals": 3
+          },
+          "ability": {
+            "kind": "shield",
+            "name": "Clause 9.4.1",
+            "description": "Friendly units within 2 hexes gain a 5-point shield pool from the sheer weight of the guidelines, which absorb blows before anyone opens them.",
+            "params": {
+              "amount": 5,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+5 hp within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The shield is procedural rather than physical. Attackers report being beaten back by a subsection concerning acceptable font weights before they reached the walls."
+        },
+        {
+          "id": "brand_guidelines_vault_upgrade_03",
+          "name": "Thursday Exception",
+          "level": 3,
+          "cost": {
+            "paperwork": 110,
+            "approvals": 4
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Out of Scope",
+            "description": "Enemy units within 2 hexes caught wearing a non-approved colour lose 2 defence, as the guidelines declare Thursday out of scope for their defence too.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "-2 defence within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The exception was inserted by a clerk who was having a Thursday. It has since been applied retroactively to every day that felt like one."
+        },
+        {
+          "id": "brand_guidelines_vault_upgrade_04",
+          "name": "The Apology Clause",
+          "level": 4,
+          "cost": {
+            "paperwork": 155,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Written Contrition",
+            "description": "The vault restores 5 reality_integrity each tick by issuing a small written apology whenever a colour is changed without permission.",
+            "params": {
+              "amount": 5
+            }
+          },
+          "effects": [
+            "+5 reality_integrity/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The apologies are pre-written and stored in triplicate. The vault apologises to the palette, the palette accepts, and nothing is actually changed."
+        },
+        {
+          "id": "brand_guidelines_vault_upgrade_05",
+          "name": "Final Edition, Really",
+          "level": 5,
+          "cost": {
+            "paperwork": 215,
+            "approvals": 6
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Version Forty-One",
+            "description": "The vault issues version 41 of the guidelines, raising paperwork output by 20% as every department dutifully replaces its copies.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 20
+            }
+          },
+          "effects": [
+            "+3 paperwork/tick",
+            "+2 career_points/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "Version 41 contradicts version 40, which was never distributed, and version 39, which was. The clerk collecting old copies has begun collecting them in triplicate, just in case."
+        }
+      ]
+    },
+    {
+      "id": "font_foundry",
+      "name": "Font Foundry",
+      "tier": 2,
+      "cost": {
+        "paperwork": 65,
+        "career_points": 3
+      },
+      "produces": {
+        "paperwork": 5,
+        "approvals": 1
+      },
+      "effects": [
+        "Unlocks typography abilities",
+        "Switching the national font has a 25% chance of causing a province to secede"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Keep the foundry adjacent to the capital so the font is always 'close enough to official'.",
+      "animation_hooks": [
+        "letters topple",
+        "kerning shriek",
+        "bold choice fires"
+      ],
+      "tone": "slapstick",
+      "lore": "The foundry casts ten thousand glyphs a day, of which four are approved. The national font has been changed eleven times; eight of those changes are considered weather by the Ministry of Meteorology and Style.",
+      "upgrades": [
+        {
+          "id": "font_foundry_upgrade_01",
+          "name": "Kerning Strike",
+          "level": 1,
+          "cost": {
+            "paperwork": 38,
+            "career_points": 1
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Tighter Spacing",
+            "description": "Friendly units within 2 hexes gain +1 attack by closing the gaps between them, which the critics call better spacing.",
+            "params": {
+              "stat": "attack",
+              "amount": 1,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+1 attack within 2 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The foundry casts ten thousand glyphs a day and approves four. The other nine thousand nine hundred and ninety-six are used as ballast in the formation."
+        },
+        {
+          "id": "font_foundry_upgrade_02",
+          "name": "Bold Choice",
+          "level": 2,
+          "cost": {
+            "paperwork": 68,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Unauthorised Weight",
+            "description": "Enemy units within 3 hexes rendered in an unapproved weight lose 3 hp from the embarrassment of being too bold.",
+            "params": {
+              "stat": "hp",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-3 hp within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "A single bold choice once fired an entire foundry. The Ministry of Meteorology and Style now classifies eight of the eleven font changes as weather."
+        },
+        {
+          "id": "font_foundry_upgrade_03",
+          "name": "The Lowercase A",
+          "level": 3,
+          "cost": {
+            "paperwork": 102,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Underlined Three Times",
+            "description": "The foundry restores 10 patience each tick to units who agree never to underline the letter 'a' again.",
+            "params": {
+              "amount": 10
+            }
+          },
+          "effects": [
+            "+10 patience/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The province that seceded over the lowercase 'a' still underlines it three times a day, out of habit and a desire to be difficult."
+        },
+        {
+          "id": "font_foundry_upgrade_04",
+          "name": "Ten Thousand Glyphs",
+          "level": 4,
+          "cost": {
+            "paperwork": 148,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Mass Casting",
+            "description": "The foundry increases paperwork output by 18% by casting glyphs in bulk and worrying about approval afterwards.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 18
+            }
+          },
+          "effects": [
+            "+3 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The four approved glyphs are kept in a velvet case. The rest are stacked in the yard, where locals use them to prop up fences."
+        },
+        {
+          "id": "font_foundry_upgrade_05",
+          "name": "The Eleventh Change",
+          "level": 5,
+          "cost": {
+            "paperwork": 205,
+            "career_points": 5
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Freshly Set Type",
+            "description": "The foundry reveals all tiles within 3 hexes in the new national font, which makes hidden enemies easier to read, if not to spell.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 career_points/tick",
+            "reveal units within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The font has been changed eleven times. The Ministry of Meteorology and Style insists eight of those were weather, and the remaining three were a rounding error."
+        }
+      ]
+    },
+    {
+      "id": "negative_space_plaza",
+      "name": "Negative Space Plaza",
+      "tier": 2,
+      "cost": {
+        "paperwork": 55
+      },
+      "produces": {
+        "patience": 3,
+        "paperwork": 2
+      },
+      "effects": [
+        "+1 Style for every empty adjacent tile",
+        "Enemy units crossing the plaza must apologise before attacking"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Leave surrounding tiles deliberately empty; filling them is considered vandalism.",
+      "animation_hooks": [
+        "wind through nothing",
+        "mime demonstrates emptiness"
+      ],
+      "tone": "surreal",
+      "lore": "The plaza is entirely composed of the space between things. Visitors report a profound sense of calm and an inability to describe what they are looking at; the Curator calls this 'a successful composition'.",
+      "upgrades": [
+        {
+          "id": "negative_space_plaza_upgrade_01",
+          "name": "A Profound Sense of Calm",
+          "level": 1,
+          "cost": {
+            "paperwork": 32,
+            "patience": 2
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Nothing to See",
+            "description": "The plaza restores 9 patience each tick to anyone standing in the space between things, which visitors describe as restful and impossible to photograph.",
+            "params": {
+              "amount": 9
+            }
+          },
+          "effects": [
+            "+9 patience/tick"
+          ],
+          "tone": "surreal",
+          "lore": "A mime is employed to demonstrate the emptiness. He has never been seen, which the Curator considers a successful composition."
+        },
+        {
+          "id": "negative_space_plaza_upgrade_02",
+          "name": "Deliberate Vacancy",
+          "level": 2,
+          "cost": {
+            "paperwork": 60,
+            "patience": 3
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Empty Adjacency",
+            "description": "Friendly units within 3 hexes of the empty plaza gain +2 defence, because there is nothing there to be attacked.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 defence within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Filling any adjacent tile is considered vandalism. The plaza has reported three such incidents this cycle, all of them a single misplaced plaque."
+        },
+        {
+          "id": "negative_space_plaza_upgrade_03",
+          "name": "The Apology Requirement",
+          "level": 3,
+          "cost": {
+            "paperwork": 92,
+            "patience": 5
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Say Sorry First",
+            "description": "Enemy units within 2 hexes lose 2 attack until they have apologised for crossing the plaza, a process with no defined ending.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "-2 attack within 2 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The standard apology is eleven pages and must be delivered in person. Most enemies are still on the apology by the third page."
+        },
+        {
+          "id": "negative_space_plaza_upgrade_04",
+          "name": "Space Between Buildings",
+          "level": 4,
+          "cost": {
+            "paperwork": 132,
+            "patience": 6
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Clear Sightlines",
+            "description": "The emptiness reveals all tiles within 4 hexes, since there is nothing in the way to obstruct the view.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "reveal units within 4 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Surveyors report that the horizon has begun sending written requests for warmer tones. The plaza forwards them to a committee that does not exist."
+        },
+        {
+          "id": "negative_space_plaza_upgrade_05",
+          "name": "The Successful Composition",
+          "level": 5,
+          "cost": {
+            "paperwork": 185,
+            "patience": 8
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Nothing, Beautifully Documented",
+            "description": "The plaza increases paperwork output by 14% by producing extensive documentation of the fact that it contains nothing.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 14
+            }
+          },
+          "effects": [
+            "+2 paperwork/tick",
+            "+2 approvals/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The documentation of the emptiness is now larger than the plaza. A committee was formed to manage the space and immediately requested an office, harming the initiative."
+        }
+      ]
+    },
+    {
+      "id": "pantone_refinery",
+      "name": "Pantone Refinery",
+      "tier": 3,
+      "cost": {
+        "paperwork": 110,
+        "approvals": 6
+      },
+      "produces": {
+        "paperwork": 6,
+        "reality_integrity": 1
+      },
+      "effects": [
+        "All terrain within 3 tiles shifts to the approved palette",
+        "Enemy camouflage is rendered ineffective for being off-brand"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Place on a biome boundary so the border becomes one uninterrupted swatch.",
+      "animation_hooks": [
+        "terrain repaint wave",
+        "colour bleed",
+        "horizon blushes"
+      ],
+      "tone": "surreal",
+      "lore": "The refinery distils a single shade from the landscape and then insists the landscape match it. Rubber Jungle trees have been repainted four times and have started requesting a different job.",
+      "upgrades": [
+        {
+          "id": "pantone_refinery_upgrade_01",
+          "name": "One Uninterrupted Swatch",
+          "level": 1,
+          "cost": {
+            "paperwork": 45,
+            "approvals": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Approved Terrain",
+            "description": "Friendly units within 3 hexes standing on repainted terrain gain +2 defence from being inside the official palette.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 defence within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The refinery distils a single shade from the landscape and then insists the landscape match it. The Rubber Jungle trees have been repainted four times."
+        },
+        {
+          "id": "pantone_refinery_upgrade_02",
+          "name": "Off-Brand Camouflage",
+          "level": 2,
+          "cost": {
+            "paperwork": 80,
+            "approvals": 3
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Wrong Shade",
+            "description": "Enemy units within 3 hexes lose 3 defence because their camouflage is rendered ineffective for being off-brand.",
+            "params": {
+              "stat": "defense",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-3 defence within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "A rival shade of blue was declared an act of aggression. The refinery now rejects any terrain that has not submitted a colour sample in triplicate."
+        },
+        {
+          "id": "pantone_refinery_upgrade_03",
+          "name": "Horizon Blushes",
+          "level": 3,
+          "cost": {
+            "paperwork": 120,
+            "approvals": 4
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Palette Integrity",
+            "description": "The refinery restores 7 reality_integrity each tick by agreeing with the horizon about the treatment of the sky.",
+            "params": {
+              "amount": 7
+            }
+          },
+          "effects": [
+            "+7 reality_integrity/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The horizon has begun making noises about the sky's commitment issues. The refinery has responded with a twelve-page memo and a warmer tone."
+        },
+        {
+          "id": "pantone_refinery_upgrade_04",
+          "name": "Distilled Shade",
+          "level": 4,
+          "cost": {
+            "paperwork": 170,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Refinement",
+            "description": "The refinery increases paperwork output by 22% as each repainted tile produces a signed colour sample for the archive.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 22
+            }
+          },
+          "effects": [
+            "+3 paperwork/tick",
+            "+2 approvals/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "Every sample is signed by a committee that has never seen the tile. The archive of obsolete shades is now the empire's second-largest building."
+        },
+        {
+          "id": "pantone_refinery_upgrade_05",
+          "name": "Approved Dawn",
+          "level": 5,
+          "cost": {
+            "paperwork": 240,
+            "approvals": 7
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "True Colour Rendering",
+            "description": "The refinery reveals all tiles within 4 hexes in what it insists is the honest light, exposing enemies who relied on a flattering shade.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "+3 reality_integrity/tick",
+            "reveal units within 4 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The light is honest only on Thursdays. On other days the refinery records the discrepancy as a bold choice and repaints the report."
+        }
+      ]
+    },
+    {
+      "id": "apology_cathedral",
+      "name": "Apology Cathedral",
+      "tier": 3,
+      "cost": {
+        "paperwork": 130,
+        "approvals": 4,
+        "career_points": 5
+      },
+      "produces": {
+        "career_points": 3,
+        "patience": 2
+      },
+      "effects": [
+        "When attacked, repairs 5 HP and issues a written apology",
+        "Attackers lose 2 attack for one turn from sheer remorse"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Place behind the front line; the cathedral will apologise to anything that reaches it.",
+      "animation_hooks": [
+        "bowing spires",
+        "floating note",
+        "attackers lower weapons"
+      ],
+      "tone": "surreal",
+      "lore": "The building is so beautiful that it apologised to the architect while still under construction. It has since apologised to the foundation, the scaffolding, and a passing goose. Nobody has the heart to bombard it.",
+      "upgrades": [
+        {
+          "id": "apology_cathedral_upgrade_01",
+          "name": "The Sincere Bow",
+          "level": 1,
+          "cost": {
+            "paperwork": 48,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Lowered Weapons",
+            "description": "The cathedral restores 12 patience each tick as enemy soldiers lower their weapons to say sorry, which the chaplains find deeply encouraging.",
+            "params": {
+              "amount": 12
+            }
+          },
+          "effects": [
+            "+12 patience/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The cathedral apologised to the architect while still under construction, then to the foundation, then to a passing goose. The goose has begun to find it patronising."
+        },
+        {
+          "id": "apology_cathedral_upgrade_02",
+          "name": "Written Regret",
+          "level": 2,
+          "cost": {
+            "paperwork": 85,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "heal",
+            "name": "Floating Note",
+            "description": "The cathedral regenerates 5 hp each tick for friendly units within 3 hexes by issuing a note that repairs both masonry and morale.",
+            "params": {
+              "amount": 5,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+5 hp within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "A note floats down each morning. It has apologised to the foundation, the scaffolding and several small mammals. Nobody has the heart to bombard it."
+        },
+        {
+          "id": "apology_cathedral_upgrade_03",
+          "name": "Remorse Aura",
+          "level": 3,
+          "cost": {
+            "paperwork": 128,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Sheer Remorse",
+            "description": "Enemy units within 3 hexes lose 4 attack from the crushing weight of their own remorse after striking something this beautiful.",
+            "params": {
+              "stat": "attack",
+              "amount": 4,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-4 attack within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "Attackers routinely stop mid-swing to write an apology. A commander has filed a formal complaint about the emotional conduct of the battlefield."
+        },
+        {
+          "id": "apology_cathedral_upgrade_04",
+          "name": "The Apology Archive",
+          "level": 4,
+          "cost": {
+            "paperwork": 180,
+            "career_points": 5
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Fourteen Thousand Drafts",
+            "description": "The cathedral increases career_points output by 25% by sending every apology to the render farm for improvement.",
+            "params": {
+              "resource": "career_points",
+              "percent": 25
+            }
+          },
+          "effects": [
+            "+2 career_points/tick",
+            "+2 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The render farm charges rent for the fourteen thousand versions, stored in a warehouse the size of a small province. One early draft reached the enemy by mistake."
+        },
+        {
+          "id": "apology_cathedral_upgrade_05",
+          "name": "Forgiveness, Eventually",
+          "level": 5,
+          "cost": {
+            "paperwork": 250,
+            "career_points": 7
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Granted Absolution",
+            "description": "The cathedral restores 9 reality_integrity each tick by forgiving the landscape for being slightly the wrong colour.",
+            "params": {
+              "amount": 9
+            }
+          },
+          "effects": [
+            "+9 reality_integrity/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "Forgiveness is granted in writing, in triplicate, to a landscape that has not asked. The landscape has begun requesting a different job."
+        }
+      ]
+    },
+    {
+      "id": "critique_labyrinth",
+      "name": "Critique Labyrinth",
+      "tier": 3,
+      "cost": {
+        "paperwork": 100,
+        "approvals": 5
+      },
+      "produces": {
+        "approvals": 4,
+        "paperwork": 2
+      },
+      "effects": [
+        "Traps up to 4 enemy units in a feedback loop until they submit a rating",
+        "Trapped units cannot move but gain 1 career_points for their feedback"
+      ],
+      "hex_footprint": 3,
+      "blueprint_hint": "Connect it to the Focus Group Booth so the feedback has somewhere to go.",
+      "animation_hooks": [
+        "circular walking",
+        "clipboard thunder",
+        "exit sign added then removed"
+      ],
+      "tone": "slapstick",
+      "lore": "There is no exit, only a suggestion box. Prisoners are given a form asking whether they would like to leave; the form requires a second form to find the box.",
+      "upgrades": [
+        {
+          "id": "critique_labyrinth_upgrade_01",
+          "name": "The Suggestion Box",
+          "level": 1,
+          "cost": {
+            "paperwork": 42,
+            "patience": 3
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Feedback Loop",
+            "description": "Enemy units within 3 hexes lose 2 move while trapped in a loop of rating the labyrinth, which requires a second form to locate the box.",
+            "params": {
+              "stat": "move",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-2 move within 3 hexes",
+            "+2 career_points/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "There is no exit, only a suggestion box. Prisoners are given a form asking whether they would like to leave; the form requires a second form to find the box."
+        },
+        {
+          "id": "critique_labyrinth_upgrade_02",
+          "name": "Constructive Criticism",
+          "level": 2,
+          "cost": {
+            "paperwork": 75,
+            "patience": 4
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Calm, Devastating Voice",
+            "description": "Friendly units within 2 hexes gain +2 attack after hearing their performance explained in a calm, devastating voice.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+2 attack within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The critique is delivered by a moderator who has never raised her voice and has never needed to. Subordinates improve out of sheer terror of being understood."
+        },
+        {
+          "id": "critique_labyrinth_upgrade_03",
+          "name": "One Out of Ten",
+          "level": 3,
+          "cost": {
+            "paperwork": 112,
+            "patience": 5
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Mandatory Rating",
+            "description": "The labyrinth increases approvals output by 16% by forcing every visitor to submit a rating before leaving.",
+            "params": {
+              "resource": "approvals",
+              "percent": 16
+            }
+          },
+          "effects": [
+            "+3 approvals/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "Ratings are submitted on a scale of one to ten. Anything below four triggers a second survey, which is universally described as thorough."
+        },
+        {
+          "id": "critique_labyrinth_upgrade_04",
+          "name": "The Exit Sign",
+          "level": 4,
+          "cost": {
+            "paperwork": 160,
+            "patience": 6
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Added Then Removed",
+            "description": "The labyrinth reveals all tiles within 2 hexes by briefly installing an exit sign and then removing it, which clarifies the surroundings.",
+            "params": {
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+2 career_points/tick",
+            "reveal units within 2 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The exit sign was added on Tuesday and removed on Tuesday. Visitors report that its absence is more honest and have requested a survey about it."
+        },
+        {
+          "id": "critique_labyrinth_upgrade_05",
+          "name": "Eleven Hours of Standing",
+          "level": 5,
+          "cost": {
+            "paperwork": 225,
+            "patience": 8
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Possibly Fine",
+            "description": "The labyrinth restores 15 patience each tick to units who have stood long enough to reach the landmark decision that sitting is possibly fine.",
+            "params": {
+              "amount": 15
+            }
+          },
+          "effects": [
+            "+15 patience/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "Everyone stood for eleven hours. The resulting decision, that sitting is possibly fine, was recorded unanimously and then deferred to a subcommittee."
+        }
+      ]
+    },
+    {
+      "id": "render_farm_of_the_gods",
+      "name": "Render Farm of the Gods",
+      "tier": 3,
+      "cost": {
+        "paperwork": 150,
+        "reality_integrity": 3
+      },
+      "produces": {
+        "paperwork": 10,
+        "reality_integrity": 2
+      },
+      "effects": [
+        "+10 Style per turn",
+        "Every tenth render permanently improves one tile of terrain"
+      ],
+      "hex_footprint": 3,
+      "blueprint_hint": "Build at the map edge; the farm requires nine hundred empty tiles to render correctly.",
+      "animation_hooks": [
+        "progressive scan",
+        "pixel sweat",
+        "sunrise asks for a contract"
+      ],
+      "tone": "surreal",
+      "lore": "It renders fourteen thousand frames of the same sunrise, searching for the one where the light is 'honest'. The sun has begun asking for a contract and a smaller role.",
+      "upgrades": [
+        {
+          "id": "render_farm_of_the_gods_upgrade_01",
+          "name": "Oversampled Sunrise",
+          "level": 1,
+          "cost": {
+            "paperwork": 50,
+            "reality_integrity": 1
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "The Best Frame",
+            "description": "Friendly units within 3 hexes gain +3 attack because the farm has rendered their formation fourteen thousand times and kept the best-looking one.",
+            "params": {
+              "stat": "attack",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+3 attack within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "It renders fourteen thousand frames of the same sunrise, searching for the one where the light is honest. The sun has begun asking for a contract."
+        },
+        {
+          "id": "render_farm_of_the_gods_upgrade_02",
+          "name": "Progressive Scan",
+          "level": 2,
+          "cost": {
+            "paperwork": 90,
+            "reality_integrity": 2
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Full Render",
+            "description": "The farm reveals all tiles within 4 hexes by completing a progressive scan of the horizon, which has agreed to a smaller role.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "+4 paperwork/tick",
+            "reveal units within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The horizon has requested a contract and a smaller role. The farm has offered it a cameo in exchange for full scan access."
+        },
+        {
+          "id": "render_farm_of_the_gods_upgrade_03",
+          "name": "Every Tenth Render",
+          "level": 3,
+          "cost": {
+            "paperwork": 135,
+            "reality_integrity": 2
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Permanent Improvement",
+            "description": "Every tenth render permanently improves one tile, granting a burst of 4 paperwork to the farm every 6 ticks.",
+            "params": {
+              "resource": "paperwork",
+              "amount": 4,
+              "ticks": 6
+            }
+          },
+          "effects": [
+            "+4 paperwork every 6 ticks"
+          ],
+          "tone": "deadpan",
+          "lore": "The improvement is permanent until the palette changes, at which point it is quietly re-rendered in a safer beige."
+        },
+        {
+          "id": "render_farm_of_the_gods_upgrade_04",
+          "name": "Pixel Sweat",
+          "level": 4,
+          "cost": {
+            "paperwork": 190,
+            "reality_integrity": 3
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Fourteen Thousand Frames",
+            "description": "The farm increases paperwork output by 24% as each frame, rejected or not, still generates a billable page of documentation.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 24
+            }
+          },
+          "effects": [
+            "+5 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The farm requires nine hundred empty tiles to render correctly. Neighbouring provinces have begun charging it rent for standing still."
+        },
+        {
+          "id": "render_farm_of_the_gods_upgrade_05",
+          "name": "The Honest Light",
+          "level": 5,
+          "cost": {
+            "paperwork": 260,
+            "reality_integrity": 4
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Renderer's Integrity",
+            "description": "The farm restores 10 reality_integrity each tick by locating the one frame where the light is honest and declaring all others drafts.",
+            "params": {
+              "amount": 10
+            }
+          },
+          "effects": [
+            "+10 reality_integrity/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The honest frame has never been found. In its absence, the farm has promoted the least dishonest frame and issued a correction to the sun."
+        }
+      ]
+    },
+    {
+      "id": "gallery_of_unanimous_approval",
+      "name": "Gallery of Unanimous Approval",
+      "tier": 3,
+      "cost": {
+        "paperwork": 120,
+        "approvals": 8,
+        "career_points": 4
+      },
+      "produces": {
+        "approvals": 5,
+        "career_points": 2
+      },
+      "effects": [
+        "Your highest-Style building counts as double for combat buffs",
+        "Units entering with an unapproved opinion are quietly re-rendered"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Capstone: place it beside the Ministry so all judgement flows through one tasteful corridor.",
+      "animation_hooks": [
+        "unanimous nod storm",
+        "frame flash",
+        "opinion quietly corrected"
+      ],
+      "tone": "deadpan",
+      "lore": "Every decision made here is unanimous, because anyone who disagrees is re-rendered before the vote is called. The minutes are considered a work of fiction and are displayed in the gift shop.",
+      "upgrades": [
+        {
+          "id": "gallery_of_unanimous_approval_upgrade_01",
+          "name": "The Unanimous Nod",
+          "level": 1,
+          "cost": {
+            "paperwork": 46,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Agreement Echo",
+            "description": "Friendly units within 3 hexes gain +2 attack because everyone in the gallery has agreed with itself simultaneously.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 attack within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Every decision here is unanimous: anyone who disagrees is re-rendered before the vote is called. The minutes are considered a work of fiction."
+        },
+        {
+          "id": "gallery_of_unanimous_approval_upgrade_02",
+          "name": "Double Style",
+          "level": 2,
+          "cost": {
+            "paperwork": 82,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Highest-Style Building",
+            "description": "Friendly units within 2 hexes gain +3 defence because the highest-Style building counts twice for the gallery's combat buffs.",
+            "params": {
+              "stat": "defense",
+              "amount": 3,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+3 defence within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The Ministry's style rating is displayed in place of a morale bar, so a unit with nine stars is considered impossible to unsettle."
+        },
+        {
+          "id": "gallery_of_unanimous_approval_upgrade_03",
+          "name": "Quietly Re-Rendered",
+          "level": 3,
+          "cost": {
+            "paperwork": 124,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Unapproved Opinion",
+            "description": "Enemy units within 3 hexes lose 3 attack after entering with an unapproved opinion and being quietly re-rendered into a more agreeable one.",
+            "params": {
+              "stat": "attack",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "-3 attack within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "A dissenter was re-rendered into a supporter so smoothly that the vote was recorded as unanimous. The minutes are displayed in the gift shop."
+        },
+        {
+          "id": "gallery_of_unanimous_approval_upgrade_04",
+          "name": "The Gift Shop",
+          "level": 4,
+          "cost": {
+            "paperwork": 175,
+            "career_points": 5
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Commemorative Consensus",
+            "description": "The gallery increases approvals output by 21% by selling framed copies of every unanimous decision to the decision's own participants.",
+            "params": {
+              "resource": "approvals",
+              "percent": 21
+            }
+          },
+          "effects": [
+            "+3 approvals/tick",
+            "+2 career_points/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The bestseller is a framed photograph of the minutes, which are fiction. Sales are unanimously described as brisk."
+        },
+        {
+          "id": "gallery_of_unanimous_approval_upgrade_05",
+          "name": "Brand Guidelines, Displayed",
+          "level": 5,
+          "cost": {
+            "paperwork": 245,
+            "career_points": 7
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Curated Sightlines",
+            "description": "The gallery reveals all tiles within 4 hexes through frames that only show what has been approved for viewing.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "+3 career_points/tick",
+            "reveal units within 4 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Anything unapproved is cropped out of the view, including several enemy armies. The Curator calls this editing rather than a coup."
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "mood_board_militia",
+      "name": "Mood Board Militia",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 12
+      },
+      "stats": {
+        "hp": 34,
+        "attack": 5,
+        "defense": 6,
+        "move": 2,
+        "upkeep": 1,
+        "headcount": 3
+      },
+      "ability": {
+        "name": "Palette Vote",
+        "description": "Once per battle, vote on the enemy's colour scheme. If the vote fails, the target loses 2 defence until it rebrands."
+      },
+      "counters": [
+        "support",
+        "recon"
+      ],
+      "countered_by": [
+        "heavy",
+        "siege"
+      ],
+      "animation_hooks": [
+        "swatch salute",
+        "pins multiply overnight"
+      ],
+      "tone": "deadpan",
+      "lore": "Three conscripts carrying laminated samples and a profound fear of the phrase 'let's see other options'. They have never won a vote but have attended several thousand."
+    },
+    {
+      "id": "font_critic",
+      "name": "Font Critic",
+      "role": "support",
+      "cost": {
+        "paperwork": 20,
+        "career_points": 2
+      },
+      "stats": {
+        "hp": 26,
+        "attack": 3,
+        "defense": 7,
+        "move": 2,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Kerning Strike",
+        "description": "Points out inconsistent letter spacing, dealing 4 damage and reducing the target's attack by 2 for one turn."
+      },
+      "counters": [
+        "infantry"
+      ],
+      "countered_by": [
+        "recon",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "pencil tap",
+        "spectacles glare"
+      ],
+      "tone": "slapstick",
+      "lore": "Can identify the wrong weight of a serif at six hundred paces. Has never won an argument with a billboard."
+    },
+    {
+      "id": "brand_enforcer",
+      "name": "Brand Enforcer",
+      "role": "heavy",
+      "cost": {
+        "paperwork": 48,
+        "approvals": 3
+      },
+      "stats": {
+        "hp": 92,
+        "attack": 15,
+        "defense": 13,
+        "move": 1,
+        "upkeep": 4,
+        "headcount": 2
+      },
+      "ability": {
+        "name": "Cease and Desist",
+        "description": "Paint a target tile in the approved colour. Enemy units on it must repaint or leave, and cannot attack this turn."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "siege",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "paint roller swing",
+        "helmet reflects poorly"
+      ],
+      "tone": "deadpan",
+      "lore": "Two tonnes of lacquered conviction. Carries a roller, a writ, and a colour chart that nobody is permitted to question."
+    },
+    {
+      "id": "focus_group_runner",
+      "name": "Focus Group Runner",
+      "role": "recon",
+      "cost": {
+        "paperwork": 18
+      },
+      "stats": {
+        "hp": 22,
+        "attack": 4,
+        "defense": 4,
+        "move": 4,
+        "upkeep": 1,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Roundtable",
+        "description": "Reveal hidden enemy units by inviting them to a short survey. The responses are never short, so enemies lose 1 movement."
+      },
+      "counters": [
+        "recon",
+        "airborne"
+      ],
+      "countered_by": [
+        "heavy"
+      ],
+      "animation_hooks": [
+        "clipboard sprint",
+        "chair pulled out"
+      ],
+      "tone": "slapstick",
+      "lore": "Runs faster than the moderator can say 'let's keep this brief'. Has memorised forty icebreaker questions and used none of them successfully."
+    },
+    {
+      "id": "comic_sans_insurgent",
+      "name": "Comic Sans Insurgent",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 14
+      },
+      "stats": {
+        "hp": 30,
+        "attack": 8,
+        "defense": 3,
+        "move": 3,
+        "upkeep": 1,
+        "headcount": 2
+      },
+      "ability": {
+        "name": "Unilateral Typeface Declaration",
+        "description": "Declare the local font Comic Sans. Nearby buildings take 2 decay damage; nearby Imperium units gain +3 attack from sheer outrage."
+      },
+      "counters": [
+        "support",
+        "infantry"
+      ],
+      "countered_by": [
+        "leader",
+        "heavy"
+      ],
+      "animation_hooks": [
+        "font flip",
+        "banner unfurls badly"
+      ],
+      "tone": "slapstick",
+      "lore": "A citizen of the province that seceded over the font change. Their battle standard is a handwritten sign with the letter 'a' underlined three times."
+    },
+    {
+      "id": "serif_duellist",
+      "name": "Serif Duellist",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 30,
+        "career_points": 1
+      },
+      "stats": {
+        "hp": 44,
+        "attack": 11,
+        "defense": 8,
+        "move": 2,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Typography Duel",
+        "description": "Challenge one enemy unit to a duel fought entirely with typefaces. The loser is re-rendered in the winner's font and takes 8 damage."
+      },
+      "counters": [
+        "support",
+        "recon"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "letter flying",
+        "duelling quills"
+      ],
+      "tone": "surreal",
+      "lore": "Duels are fought at dawn with a single lowercase 'g'. The loser is required to speak in the winner's typeface until the next review cycle."
+    },
+    {
+      "id": "feedback_drone",
+      "name": "Feedback Drone",
+      "role": "airborne",
+      "cost": {
+        "paperwork": 24,
+        "approvals": 1
+      },
+      "stats": {
+        "hp": 20,
+        "attack": 6,
+        "defense": 3,
+        "move": 5,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Forty Questions",
+        "description": "Drop a 40-question survey on an enemy tile. Units must answer all forty before they can attack."
+      },
+      "counters": [
+        "siege",
+        "infantry"
+      ],
+      "countered_by": [
+        "airborne",
+        "support"
+      ],
+      "animation_hooks": [
+        "paper shower",
+        "drone hovers smugly"
+      ],
+      "tone": "slapstick",
+      "lore": "Question nineteen is 'how would you describe the survey?'. It is the only question that has ever been answered."
+    },
+    {
+      "id": "render_golem",
+      "name": "Render Golem",
+      "role": "siege",
+      "cost": {
+        "paperwork": 80,
+        "career_points": 3
+      },
+      "stats": {
+        "hp": 105,
+        "attack": 20,
+        "defense": 11,
+        "move": 1,
+        "upkeep": 5,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Oversample",
+        "description": "Render the same artillery strike fourteen times and fire the best-looking one, dealing area damage."
+      },
+      "counters": [
+        "heavy",
+        "siege"
+      ],
+      "countered_by": [
+        "airborne",
+        "recon"
+      ],
+      "animation_hooks": [
+        "render shimmer",
+        "samples stack up",
+        "best one selected"
+      ],
+      "tone": "surreal",
+      "lore": "It has fired the same shell four hundred times and rejected every version. The shell has begun to develop a personality and a small following."
+    },
+    {
+      "id": "apologising_battalion",
+      "name": "Apologising Battalion",
+      "role": "support",
+      "cost": {
+        "paperwork": 40,
+        "approvals": 2
+      },
+      "stats": {
+        "hp": 50,
+        "attack": 4,
+        "defense": 12,
+        "move": 2,
+        "upkeep": 3,
+        "headcount": 4
+      },
+      "ability": {
+        "name": "Sincere Regret",
+        "description": "After dealing damage, apologise and heal 6 HP on itself and an adjacent ally."
+      },
+      "counters": [
+        "infantry"
+      ],
+      "countered_by": [
+        "siege",
+        "heavy"
+      ],
+      "animation_hooks": [
+        "bowing",
+        "enemy lowers weapon",
+        "note floats down"
+      ],
+      "tone": "surreal",
+      "lore": "So beautiful that enemy soldiers lower their weapons to say sorry. Their commander has filed a complaint about the emotional conduct of the battlefield."
+    },
+    {
+      "id": "editor_in_chief",
+      "name": "The Editor-in-Chief",
+      "role": "leader",
+      "cost": {
+        "paperwork": 180,
+        "approvals": 10,
+        "career_points": 6
+      },
+      "stats": {
+        "hp": 160,
+        "attack": 24,
+        "defense": 18,
+        "move": 2,
+        "upkeep": 8,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Final Version",
+        "description": "Declare the current formation final. All your units gain +3 attack and cannot be repositioned until the next era, because revisions are closed."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "golden pen",
+        "draft sealed",
+        "subordinates freeze mid-step"
+      ],
+      "tone": "deadpan",
+      "lore": "Has never approved a first draft, but has declared nine thousand of them final. Cannot be photographed because the lighting has not been approved."
+    }
+  ],
+  "heroes": [
+    {
+      "id": "curator_of_final_decisions",
+      "name": "The Curator of Final Decisions",
+      "title": "Minister of Taste and Consequences",
+      "branches": [
+        {
+          "name": "Layout",
+          "abilities": [
+            {
+              "name": "Move the Vase",
+              "description": "Shift one friendly formation anywhere on the battlefield. The formation insists it was always there."
+            },
+            {
+              "name": "Golden Ratio",
+              "description": "Double the Style contribution of a tile by measuring it with a very serious compass."
+            }
+          ]
+        },
+        {
+          "name": "Typography",
+          "abilities": [
+            {
+              "name": "Font Edit",
+              "description": "Change the registry font. All your units gain +2 attack; one province considers its options."
+            },
+            {
+              "name": "Kerning Verdict",
+              "description": "Silence an enemy hero for one turn by pointing at the gap between two of their words."
+            }
+          ]
+        },
+        {
+          "name": "Brand",
+          "abilities": [
+            {
+              "name": "Unanimous Nod",
+              "description": "Grant +3 approvals and make every nearby unit agree with itself."
+            },
+            {
+              "name": "Issue a Correction",
+              "description": "Retcon the last comment made about your army. It was always complimentary."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "The Laminated Swatch",
+          "description": "A square of approved beige. Grants +1 defence and makes the bearer refuse to stand in direct sunlight."
+        },
+        {
+          "name": "Compass of Proportion",
+          "description": "Measures beauty in fractions. Is incorrect in all known dimensions but has never been challenged."
+        }
+      ],
+      "death_flavor": "Killed by a bold choice. His final words were 'try a warmer grey', which were later ruled not to have been spoken.",
+      "tone": "deadpan",
+      "lore": "The Curator has finalised more concepts than anyone alive and approved none of them. Travels with a portable mood board and an assistant whose only job is to say 'perhaps' in a helpful tone."
+    },
+    {
+      "id": "chair_of_the_eternal_roundtable",
+      "name": "The Chair of the Eternal Roundtable",
+      "title": "Facilitator of Unanimous Dissent",
+      "branches": [
+        {
+          "name": "Consensus",
+          "abilities": [
+            {
+              "name": "Roundtable",
+              "description": "Summon up to four enemy units into a discussion they cannot leave until they agree on the chair."
+            },
+            {
+              "name": "Split the Room",
+              "description": "Force a vote that always ends four to four, stunning everyone present including the chair."
+            }
+          ]
+        },
+        {
+          "name": "Feedback",
+          "abilities": [
+            {
+              "name": "Constructive Criticism",
+              "description": "Reduce an enemy unit's attack by 3 while explaining its performance in a calm, devastating voice."
+            },
+            {
+              "name": "Biscuit Policy",
+              "description": "Restore 2 patience to nearby allies. Nobody knows why this works."
+            }
+          ]
+        },
+        {
+          "name": "Secession",
+          "abilities": [
+            {
+              "name": "Local Autonomy",
+              "description": "Detach a captured province into a font-independent state that fights on your side out of spite."
+            },
+            {
+              "name": "Let Them Choose",
+              "description": "Give the enemy a choice between two identical options. They lose 2 movement while deciding."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "The One True Marker",
+          "description": "Draws the official circle around anything. Inside the circle, opinions are considered contributions."
+        },
+        {
+          "name": "Laminated Agenda",
+          "description": "A three-item agenda that has been carried for eleven years. Item three is still 'any other business'."
+        }
+      ],
+      "death_flavor": "The group voted unanimously that she had never attended, so she was never actually present to die.",
+      "tone": "slapstick",
+      "lore": "Has chaired the same meeting since the founding of the Imperium. The meeting has produced one decision, which was to hold another meeting."
+    }
+  ],
+  "agenda_cards": [
+    {
+      "id": "rebrand_the_army",
+      "name": "Rebrand the Army",
+      "tier": 1,
+      "shipment_delay_seconds": 20,
+      "effect": "All units gain +2 attack for one turn, then refuse to wear the new colours.",
+      "tone": "slapstick",
+      "lore": "The troops are issued new tabards with a slightly different shade of gold. Within an hour, three regiments have formed a breakaway colour collective."
+    },
+    {
+      "id": "circulate_the_mood_board",
+      "name": "Circulate the Mood Board",
+      "tier": 1,
+      "shipment_delay_seconds": 15,
+      "effect": "Gain 4 approvals and 2 paperwork as every department adds one pin.",
+      "tone": "deadpan",
+      "lore": "The board circulates for comment. Eighteen departments add a pin, and one adds a sticky note that simply reads 'no'."
+    },
+    {
+      "id": "commission_a_font_review",
+      "name": "Commission a Font Review",
+      "tier": 1,
+      "shipment_delay_seconds": 30,
+      "effect": "Gain 3 career_points; 25% chance a province secedes in protest.",
+      "tone": "slapstick",
+      "lore": "An independent panel is hired to review the font. It reports that the font is 'not wrong, but not right', which is the highest praise the Imperium knows."
+    },
+    {
+      "id": "approve_the_brief",
+      "name": "Approve the Brief",
+      "tier": 2,
+      "shipment_delay_seconds": 35,
+      "effect": "Gain 8 approvals and 3 paperwork; building decay pauses for one turn.",
+      "tone": "deadpan",
+      "lore": "The brief for the brief is approved after six rounds. Everyone agrees it is excellent without reading it, which is how all excellent things are judged here."
+    },
+    {
+      "id": "negative_space_initiative",
+      "name": "Negative Space Initiative",
+      "tier": 2,
+      "shipment_delay_seconds": 25,
+      "effect": "Adjacent empty tiles generate +2 Style for three turns.",
+      "tone": "surreal",
+      "lore": "A committee is formed to manage the empty space. It immediately requests an office, which is built, harming the initiative."
+    },
+    {
+      "id": "issue_a_public_apology",
+      "name": "Issue a Public Apology",
+      "tier": 2,
+      "shipment_delay_seconds": 40,
+      "effect": "Restore 2 reality_integrity and 4 patience; enemy units lose 1 attack from confusion.",
+      "tone": "slapstick",
+      "lore": "The Imperium apologises for the war, then clarifies that the apology applies only to the lighting. The enemy accepts, then realises what happened."
+    },
+    {
+      "id": "focus_group_on_victory",
+      "name": "Focus Group on Victory",
+      "tier": 2,
+      "shipment_delay_seconds": 45,
+      "effect": "Gain 5 career_points; your next victory is rebranded as a 'collaborative outcome'.",
+      "tone": "deadpan",
+      "lore": "Participants are asked whether they understood the victory. Most say they would have preferred a shorter one with clearer messaging."
+    },
+    {
+      "id": "repaint_the_landscape",
+      "name": "Repaint the Landscape",
+      "tier": 3,
+      "shipment_delay_seconds": 55,
+      "effect": "All owned terrain shifts to the approved palette for three turns; enemy camouflage fails.",
+      "tone": "surreal",
+      "lore": "The hills are repainted overnight. By morning they have filed a complaint about the colour choice, which is ignored because hills have no standing."
+    },
+    {
+      "id": "typography_duel",
+      "name": "Typography Duel",
+      "tier": 3,
+      "shipment_delay_seconds": 50,
+      "effect": "Challenge the nearest enemy hero to a font duel; the winner re-renders the loser's army.",
+      "tone": "surreal",
+      "lore": "The duel lasts eleven seconds and consists of one lowercase 'a' being drawn badly. The defeated army is forced to speak in italics for a month."
+    },
+    {
+      "id": "finalise_the_final_draft",
+      "name": "Finalise the Final Draft",
+      "tier": 3,
+      "shipment_delay_seconds": 60,
+      "effect": "Lock all building styles for two eras: +4 approvals per turn, but no further aesthetic upgrades.",
+      "tone": "deadpan",
+      "lore": "The final draft is declared final for the sixth time. A seventh draft is prepared immediately, in case the sixth was too final."
+    }
+  ],
+  "events": [
+    {
+      "id": "comic_sans_secession",
+      "title": "The Comic Sans Secession",
+      "description": "The national font has been changed to Comic Sans. A border province has issued a declaration of independence written entirely in the old serif, with the letter 'a' underlined three times. Its spokesperson says the province has 'always been a separate typographic entity'.",
+      "lore": "The declaration was delivered by a courier who refused to enter the capital until the letter 'a' was given its own ministry. Within a week the letter had formed a cabinet and was demanding a smaller font as the price of peace.",
+      "weight": 10,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Revert to the old font immediately.",
+          "effects": {
+            "paperwork": -10,
+            "approvals": -4
+          },
+          "outcome": "The province returns, but only after demanding an apology from the letter 'a'. The letter declines."
+        },
+        {
+          "text": "Double down and make Comic Sans mandatory everywhere.",
+          "effects": {
+            "patience": -10,
+            "career_points": 5
+          },
+          "outcome": "Three more provinces secede. The remaining ones install decorative fonts on their cannons."
+        },
+        {
+          "text": "Hold a focus group on the concept of 'font'.",
+          "effects": {
+            "approvals": 5,
+            "paperwork": 15
+          },
+          "outcome": "The group concludes that fonts are 'a social construct' and requests a biscuit. The province is now a republic."
+        }
+      ]
+    },
+    {
+      "id": "building_so_beautiful_it_apologised",
+      "title": "A Building So Beautiful It Apologised",
+      "description": "A newly completed archive has apologised to the surveyors, the foundation, and a passing goose. It then apologised for the apology. Engineers report that the building is structurally sound and emotionally unavailable.",
+      "lore": "The goose has received a written apology every morning for a fortnight and has begun to find it patronising. It is rumoured the building once apologised to a cloud, which has not stopped raining out of sheer politeness.",
+      "weight": 8,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Accept the apology and garrison it.",
+          "effects": {
+            "reality_integrity": 2,
+            "career_points": 3
+          },
+          "outcome": "The garrison reports feeling unworthy. Their accuracy improves out of humility."
+        },
+        {
+          "text": "Demand it stop apologising.",
+          "effects": {
+            "patience": 5,
+            "approvals": -2
+          },
+          "outcome": "The building goes silent. Silence is judged 'arrogant' by the Ministry of Taste, which is now also upset."
+        },
+        {
+          "text": "Enter it in the national beauty competition.",
+          "effects": {
+            "approvals": 6,
+            "paperwork": -8
+          },
+          "outcome": "It wins unanimously. The judges are all buildings and cannot stop crying."
+        }
+      ]
+    },
+    {
+      "id": "focus_group_cannot_agree_on_a_chair",
+      "title": "The Focus Group Cannot Agree on a Chair",
+      "description": "The Eternal Roundtable has spent nine hours discussing the seating arrangement. A proposal to use 'some chairs' was rejected as too vague. A proposal to use 'chairs' was rejected as too confident.",
+      "lore": "A subcommittee has been formed to decide whether the word 'some' implies a number, and it has already split in two over the word 'decide'. The moderator has begun referring to the meeting itself as 'the chair' and has requested a chair for it.",
+      "weight": 9,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Buy more chairs.",
+          "effects": {
+            "paperwork": -15,
+            "patience": 6
+          },
+          "outcome": "Forty chairs are delivered. The group now needs a subcommittee on arrangement."
+        },
+        {
+          "text": "Ask everyone to stand.",
+          "effects": {
+            "patience": -6,
+            "career_points": 4
+          },
+          "outcome": "Everyone stands for eleven hours. A landmark unanimous decision is reached: sitting is 'possibly fine'."
+        },
+        {
+          "text": "Declare the chair a work of art.",
+          "effects": {
+            "approvals": 5,
+            "reality_integrity": -1
+          },
+          "outcome": "The chair is placed in a gallery. The group sits on the floor, which is not on the approved list of floor coverings."
+        }
+      ]
+    },
+    {
+      "id": "war_declared_over_palette",
+      "title": "War Declared Over a Colour Palette",
+      "description": "A rival bureaucracy has published a shade of blue that is 'too honest'. The Ministry of Taste has declared this an act of aggression. Generals are asking whether they should also object to the rival's choice of Tuesday.",
+      "lore": "The rival's shade of Tuesday has now been flagged as well, despite Tuesday being a day and not a colour. A general has proposed invading on a Wednesday, purely so that blue cannot claim credit for the victory.",
+      "weight": 8,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Mobilise the Brand Enforcers.",
+          "effects": {
+            "paperwork": -20,
+            "career_points": 3
+          },
+          "outcome": "The border is repainted. The enemy admits the new shade is 'less honest' and sues for a different blue."
+        },
+        {
+          "text": "Issue a strongly worded swatch.",
+          "effects": {
+            "approvals": 4,
+            "patience": -3
+          },
+          "outcome": "The swatch is returned with a note saying 'nice, but not us'. Diplomatic relations are suspended by letterhead."
+        },
+        {
+          "text": "Propose a joint palette committee.",
+          "effects": {
+            "paperwork": 10,
+            "approvals": -2
+          },
+          "outcome": "The committee agrees on everything except blue. War is deferred to a subcommittee."
+        }
+      ]
+    },
+    {
+      "id": "sentient_mood_board",
+      "title": "The Mood Board Has Developed Preferences",
+      "description": "The founding mood board has begun adding its own pins overnight. It has removed every image of the capital and replaced them with pictures of a slightly different capital. The Curator says this is 'editing' and not 'a coup'.",
+      "lore": "The board has begun adding pins of the capital at dusk, when it claims the light is 'more honest'. The Curator's assistant has been instructed to say 'perhaps' to the board as well, and was overheard saying it to a pin.",
+      "weight": 7,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Let the board decide the new capital.",
+          "effects": {
+            "reality_integrity": -3,
+            "paperwork": 15
+          },
+          "outcome": "The capital moves nine tiles east. Everyone agrees it was always there. Maps are recalled and then republished upside down."
+        },
+        {
+          "text": "Remove the unapproved pins.",
+          "effects": {
+            "approvals": 5,
+            "patience": -5
+          },
+          "outcome": "The board is furious and adds a pin of a tiny axe. This is logged as 'feedback'."
+        },
+        {
+          "text": "Add a pin of a smaller mood board.",
+          "effects": {
+            "career_points": 6,
+            "reality_integrity": 1
+          },
+          "outcome": "The board now has a board. The sub-board disagrees with the board. The Ministry calls this 'healthy'."
+        }
+      ]
+    },
+    {
+      "id": "brand_guideline_update",
+      "title": "Brand Guideline Update, Version Forty-One",
+      "description": "Version 41 of the brand guidelines has arrived. It contradicts version 40, which was never distributed, and version 39, which was distributed to everyone. All copies of version 39 must be collected and admired before destruction.",
+      "lore": "The clerk assigned to collect version 39 has begun collecting it in triplicate, just in case. The archive for obsolete guidelines is now the empire's largest building, and no department will admit to having designed it.",
+      "weight": 8,
+      "trigger": "era_advance",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Enforce version 41 immediately.",
+          "effects": {
+            "paperwork": 20,
+            "approvals": 3
+          },
+          "outcome": "Every sign in the empire is replaced. Half of them are installed backwards, which is somehow more on-brand."
+        },
+        {
+          "text": "Keep using version 39 quietly.",
+          "effects": {
+            "patience": 6,
+            "career_points": -2
+          },
+          "outcome": "A shadow bureaucracy forms around the old guidelines. It is more efficient and is therefore illegal."
+        },
+        {
+          "text": "Publish version 42 to resolve the confusion.",
+          "effects": {
+            "paperwork": -12,
+            "reality_integrity": -2
+          },
+          "outcome": "Version 42 states that version 41 was a draft. Version 41 had never been described as a draft before."
+        }
+      ]
+    },
+    {
+      "id": "kerning_duel",
+      "title": "A Duel Fought Entirely With Typography",
+      "description": "An enemy champion has challenged your leading critic to a duel at dawn. No swords are permitted. The weapon of choice is the lowercase 'g'. Your champion has been practising the letter for six years and is terrified of being out-spaced.",
+      "lore": "Those six years of practice consisted entirely of drawing 'g' in a dark room and weeping at the gaps. On the morning of the duel, both fighters refused to stand on the ground because it had been measured in Comic Sans.",
+      "weight": 7,
+      "trigger": "combat_won",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Accept the duel.",
+          "effects": {
+            "career_points": 5,
+            "reality_integrity": -1
+          },
+          "outcome": "Your champion wins. The enemy general is re-rendered in your font and spends the rest of the war speaking in italics."
+        },
+        {
+          "text": "Send a substitute critic.",
+          "effects": {
+            "paperwork": -8,
+            "patience": 4
+          },
+          "outcome": "The substitute uses Comic Sans. The enemy faints from laughter and concedes the field out of embarrassment."
+        },
+        {
+          "text": "Declare typography too powerful for warfare.",
+          "effects": {
+            "approvals": 4,
+            "career_points": -3
+          },
+          "outcome": "The duel is banned. Both armies switch to aggressive underlining, which the Ministry describes as 'a loophole'."
+        }
+      ]
+    },
+    {
+      "id": "landscape_redecoration_demand",
+      "title": "The Landscape Demands to Be Redecorated",
+      "description": "A hill has submitted a written request for a warmer tone. The request is six pages long and has been stamped by a badger. Surveyors say the horizon is also 'making noises' about the sky.",
+      "lore": "The badger that stamped the request has been promoted to Head of Tonal Grievances and now stamps everything, including lunch. The horizon has followed up with a twelve-page memo concerning the sky's 'commitment issues'.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Repaint the hill immediately.",
+          "effects": {
+            "reality_integrity": 2,
+            "paperwork": -10
+          },
+          "outcome": "The hill is delighted. The neighbouring valley now wants matching curtains."
+        },
+        {
+          "text": "Refuse on procedural grounds.",
+          "effects": {
+            "approvals": 3,
+            "patience": -4
+          },
+          "outcome": "The hill secedes. It is now a small warm-toned republic with excellent views and no exports."
+        },
+        {
+          "text": "Ask the hill to form a committee.",
+          "effects": {
+            "paperwork": 12,
+            "career_points": 2
+          },
+          "outcome": "The hill convenes a committee with three rocks and a badger. They unanimously request a larger hill."
+        }
+      ]
+    },
+    {
+      "id": "ugly_barracks_refuses_to_exist",
+      "title": "The Ugly Barracks Refuses to Exist",
+      "description": "A barracks rated 2/10 has begun fading from the physical record. Its occupants insist they are still stationed there, but their boots have started disappearing. The building has requested a redesign and a second opinion.",
+      "lore": "The missing boots have begun appearing in the supply ledger with no owner attached, listed only as 'unassigned and faintly embarrassed'. The second opinion came from a plaque, which rated the barracks 3/10 and then faded from the record as well.",
+      "weight": 8,
+      "trigger": "saturation_high",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Repaint it in approved colours.",
+          "effects": {
+            "paperwork": -12,
+            "approvals": 2
+          },
+          "outcome": "The barracks becomes visible again, but only from the front. The rear still does not exist."
+        },
+        {
+          "text": "Demolish it and declare it never happened.",
+          "effects": {
+            "paperwork": 8,
+            "patience": 3
+          },
+          "outcome": "The occupants are reassigned to a building that has always existed. Their boots return, slightly disappointed."
+        },
+        {
+          "text": "Hold an emergency beauty review.",
+          "effects": {
+            "approvals": 5,
+            "reality_integrity": -2
+          },
+          "outcome": "The panel rates it 6/10 out of pity. The building immediately becomes smug and stops decaying."
+        }
+      ]
+    },
+    {
+      "id": "national_oxblood_incident",
+      "title": "The National Oxblood Incident",
+      "description": "The official colour has been accidentally rendered as oxblood for eleven minutes. During those minutes, four ministries were renamed, a general was promoted for 'using a warmer tone', and the anthem was rewritten in a minor key.",
+      "lore": "The minor key has been retroactively declared the correct one, and choirs who rehearsed the old version are being quietly retuned. The promoted general now refuses to appear in any colour but oxblood, in case the promotion is reversed by association.",
+      "weight": 6,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Declare oxblood the colour of the month.",
+          "effects": {
+            "approvals": 4,
+            "paperwork": 10
+          },
+          "outcome": "The month is extended to forty days while the colour is fully explored."
+        },
+        {
+          "text": "Purge all oxblood from the record.",
+          "effects": {
+            "reality_integrity": -2,
+            "career_points": 3
+          },
+          "outcome": "The eleven minutes are removed from history. The promoted general is confused but remains promoted."
+        },
+        {
+          "text": "Commission a study on the emotional life of oxblood.",
+          "effects": {
+            "paperwork": 18,
+            "patience": -3
+          },
+          "outcome": "The study concludes oxblood is 'extremely sure of itself' and recommends supervision."
+        }
+      ]
+    },
+    {
+      "id": "negative_space_shortage",
+      "title": "A Shortage of Negative Space",
+      "description": "The empire has run out of empty space. Every available tile has been filled with a commemorative plaque. The Ministry has proposed removing some plaques to create 'breathing room', but this requires a plaque to authorise it.",
+      "lore": "The plaque commissioned to authorise the removal of plaques immediately commissioned a plaque to authorise itself. The Ministry of Negative Space now holds its meetings in a broom cupboard, the last tile still technically empty.",
+      "weight": 7,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Remove plaques to restore empty space.",
+          "effects": {
+            "reality_integrity": 2,
+            "patience": 5
+          },
+          "outcome": "Three tiles are freed. A ceremony is held on them, filling two of them again."
+        },
+        {
+          "text": "Declare the plaques themselves negative space.",
+          "effects": {
+            "career_points": 4,
+            "approvals": -2
+          },
+          "outcome": "Philosophers call this a breakthrough. The plaques call it 'a disgrace'."
+        },
+        {
+          "text": "Expand the map by painting more horizon.",
+          "effects": {
+            "paperwork": -20,
+            "reality_integrity": 3
+          },
+          "outcome": "The horizon is extended by nine tiles. Nobody can agree what is on them, so they remain gloriously blank."
+        }
+      ]
+    },
+    {
+      "id": "rounding_error_in_the_font",
+      "title": "A Rounding Error in the National Font",
+      "description": "A decimal point has been rounded up across every official document. This has changed the national motto, the tax code, and the name of the capital to 'Luminara.5'. Legal says the dot is 'not a character' and refuses to discuss it.",
+      "lore": "The half-district has begun electing a half-council which meets every other Thursday and only reaches half-decisions. Legal has clarified that the dot is 'a punctuation mark with ambitions' and has declined to file the paperwork.",
+      "weight": 6,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Embrace Luminara.5.",
+          "effects": {
+            "paperwork": 15,
+            "approvals": -3
+          },
+          "outcome": "The capital gains half a district. Its residents are half-hostile about the change."
+        },
+        {
+          "text": "Restore the decimal point everywhere.",
+          "effects": {
+            "paperwork": -18,
+            "patience": 4
+          },
+          "outcome": "All documents are corrected except one, which is now considered a sacred text."
+        },
+        {
+          "text": "Round the whole empire down.",
+          "effects": {
+            "reality_integrity": -3,
+            "career_points": 5
+          },
+          "outcome": "The empire loses 0.5 of a province. Nobody can work out which half, so both halves claim it."
+        }
+      ]
+    },
+    {
+      "id": "critic_who_could_not_be_satisfied",
+      "title": "The Critic Who Could Not Be Satisfied",
+      "description": "A critic has rated the national cathedral 9/10 and requested a meeting about the missing point. The cathedral has overheard and begun making improvements to itself, including a second entrance that is 'less confident'.",
+      "lore": "The new entrance is so 'less confident' that visitors are expected to apologise to it before walking through. The critic has requested a meeting about the meeting about the missing point, and has rated that request 9/10.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Give the critic a committee.",
+          "effects": {
+            "approvals": 5,
+            "patience": -6
+          },
+          "outcome": "The critic is appointed Chair of Almost Perfect. He immediately rates the chair 9/10."
+        },
+        {
+          "text": "Tell the cathedral to ignore him.",
+          "effects": {
+            "reality_integrity": 1,
+            "career_points": -2
+          },
+          "outcome": "The cathedral stops improving and begins sulking. Its style rating holds steady out of spite."
+        },
+        {
+          "text": "Add a tenth point by decree.",
+          "effects": {
+            "paperwork": 12,
+            "approvals": 3
+          },
+          "outcome": "Perfection is achieved by administrative order. The critic requests a meeting about the decree."
+        }
+      ]
+    },
+    {
+      "id": "ribbon_cutting_ceremony_cut",
+      "title": "The Ribbon-Cutting Ceremony Has Been Cut",
+      "description": "The ribbon for the new Ministry of Negative Space was cut before the ceremony. The ceremony was then cut from the schedule. The ribbon has been preserved in a frame, which is itself waiting to be cut.",
+      "lore": "The framed ribbon has requested a ribbon of its own to cut, and the frame has begun drafting a frame to hold it. The ceremony's invitation was issued after the ceremony, which the Ministry calls 'a bold scheduling choice'.",
+      "weight": 6,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Hold a ceremony for the framed ribbon.",
+          "effects": {
+            "approvals": 4,
+            "patience": -2
+          },
+          "outcome": "A second ribbon is cut at the ceremony. It is immediately framed. The loop is declared 'tradition'."
+        },
+        {
+          "text": "Cancel all future ceremonies.",
+          "effects": {
+            "paperwork": -8,
+            "career_points": 3
+          },
+          "outcome": "A protest movement forms in defence of ceremonies. Its first act is a ribbon-cutting."
+        },
+        {
+          "text": "Declare the ribbon never existed.",
+          "effects": {
+            "reality_integrity": -2,
+            "patience": 5
+          },
+          "outcome": "The frame remains, holding nothing. It is rated 10/10 and promoted to a ministry."
+        }
+      ]
+    },
+    {
+      "id": "rendering_the_apology",
+      "title": "Rendering the Apology",
+      "description": "The Apology Cathedral's written apology has been sent to the render farm for improvement. Fourteen thousand versions later, the farm reports that the most beautiful apology is the one where nobody is actually sorry.",
+      "lore": "The farm has begun charging the Cathedral rent for the fourteen thousand versions, stored in a warehouse the size of a small province. One early draft was delivered to the enemy by mistake and caused an unexpected wave of politeness.",
+      "weight": 7,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Use the most beautiful version.",
+          "effects": {
+            "career_points": 5,
+            "reality_integrity": -1
+          },
+          "outcome": "The enemy accepts the apology and feels nothing. Your own troops feel everything and take +2 attack."
+        },
+        {
+          "text": "Send the first draft, unchanged.",
+          "effects": {
+            "patience": 6,
+            "approvals": -3
+          },
+          "outcome": "The first draft is sincere. The Cathedral is embarrassed by it and repairs itself out of shame."
+        },
+        {
+          "text": "Publish all fourteen thousand versions.",
+          "effects": {
+            "paperwork": 25,
+            "career_points": -2
+          },
+          "outcome": "The empire is apologised at for three years. A holiday is declared to recover."
+        }
+      ]
+    },
+    {
+      "id": "curators_block",
+      "title": "The Curator's Block",
+      "description": "The Curator has been unable to make a final decision for six hours. This is the longest period of indecision in imperial history. The Ministry has begun drafting a commemorative plaque for the occasion, which requires a decision.",
+      "lore": "The plaque has been designed in triplicate, in case the Curator's eventual decision turns out to have been one of the other two. The tea has itself been declared a decision and is currently being reviewed by a committee.",
+      "weight": 6,
+      "trigger": "patience_zero",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Wait it out with tea.",
+          "effects": {
+            "patience": 8,
+            "paperwork": -5
+          },
+          "outcome": "After nine hours, the Curator chooses the first option presented. History records it as a bold vision."
+        },
+        {
+          "text": "Make the decision for him.",
+          "effects": {
+            "approvals": -4,
+            "career_points": 4
+          },
+          "outcome": "The Curator denies the decision was made for him. It is entered into the record as his own idea."
+        },
+        {
+          "text": "Commission a study of the block.",
+          "effects": {
+            "paperwork": 15,
+            "reality_integrity": -1
+          },
+          "outcome": "The study finds the block was actually a very subtle final decision. A second study is commissioned."
+        }
+      ]
+    },
+    {
+      "id": "aesthetic_rating_is_military_statistic",
+      "title": "Aesthetic Rating Is Now a Military Statistic",
+      "description": "The General Staff has replaced the morale rating with a Style score. Officers are confused. One has asked whether a fortress with a 9/10 rating is allowed to surrender, and has been told that surrender is 'visually incoherent'.",
+      "lore": "The 9/10 fortress has been instructed to surrender 'in a flattering light' and is currently negotiating the angle. Casualties are now listed as 'aesthetic adjustments', which has made the weekly briefings considerably shorter.",
+      "weight": 8,
+      "trigger": "era_advance",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Issue Style ratings to every unit.",
+          "effects": {
+            "career_points": 5,
+            "patience": -4
+          },
+          "outcome": "Units now report their beauty instead of their casualties. Command finds this much less upsetting."
+        },
+        {
+          "text": "Keep morale secretly, in a drawer.",
+          "effects": {
+            "reality_integrity": 1,
+            "approvals": -2
+          },
+          "outcome": "A shadow morale system forms. It is more accurate and is immediately audited."
+        },
+        {
+          "text": "Make surrender a design decision.",
+          "effects": {
+            "paperwork": 10,
+            "patience": 3
+          },
+          "outcome": "Surrenders must now be approved for composition. Most battles end with both sides standing very still."
+        }
+      ]
+    },
+    {
+      "id": "province_that_chose_beige",
+      "title": "The Province That Chose Beige",
+      "description": "A province has adopted beige as its official colour and has begun describing itself as 'neutral in all conflicts'. Its neighbours report that it is extremely difficult to insult, because there is nothing to mock.",
+      "lore": "A historian sent to find something insulting to say about the province returned with a blank page, which is considered a victory. Its anthem is a single sustained note that neighbours describe as 'the sound of a very polite wall'.",
+      "weight": 6,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Invite it back into the empire.",
+          "effects": {
+            "approvals": 4,
+            "paperwork": -6
+          },
+          "outcome": "It rejoins, but insists on being called a 'subtle region'. It contributes no colours and enormous patience."
+        },
+        {
+          "text": "Invade it for being visually offensive.",
+          "effects": {
+            "paperwork": -15,
+            "patience": -3
+          },
+          "outcome": "The invasion stalls because nobody can find the province. It has blended into the paperwork."
+        },
+        {
+          "text": "Make beige the imperial standard.",
+          "effects": {
+            "reality_integrity": -2,
+            "approvals": 6
+          },
+          "outcome": "The entire empire becomes beige. Everyone agrees it is restful. Nobody can find the capital."
+        }
+      ]
+    },
+    {
+      "id": "brief_required_to_approve_brief",
+      "title": "A Brief Is Required to Approve the Brief",
+      "description": "The Ministry has announced that the brief for the new national look must itself be approved using a brief. The brief-brief is three pages and says only 'see attached', twice.",
+      "lore": "The attachment is a note reading 'see attached' eleven layers deep, at which point the file gives up and displays a photograph of a shrug. A junior clerk who asked what the brief was for was promoted for 'exceptional clarity of confusion'.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Approve the brief-brief.",
+          "effects": {
+            "paperwork": 14,
+            "approvals": 3
+          },
+          "outcome": "The brief is approved. The attached file is a photograph of the brief-brief, which is now also attached."
+        },
+        {
+          "text": "Demand a brief-brief-brief.",
+          "effects": {
+            "paperwork": -10,
+            "career_points": 4
+          },
+          "outcome": "Three levels of brief are produced. The Ministry hails this as 'a robust hierarchy of intent'."
+        },
+        {
+          "text": "Approve the look without a brief.",
+          "effects": {
+            "patience": 7,
+            "approvals": -4
+          },
+          "outcome": "For one glorious afternoon, a building is chosen because it looks nice. It is immediately audited."
+        }
+      ]
+    },
+    {
+      "id": "victory_rebranded_mid_parade",
+      "title": "Victory Is Rebranded Mid-Parade",
+      "description": "The victory parade is underway when the Ministry announces that the victory is now a 'collaborative outcome'. The marching bands continue regardless. The elephants have been asked to leave and are reviewing their options.",
+      "lore": "The elephants have retained a lawyer arguing that a collaborative outcome does not require an elephant. The marching bands have been rebranded as 'voluntary sound advisors' and are now playing noticeably softer.",
+      "weight": 6,
+      "trigger": "combat_won",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Continue the parade under the new name.",
+          "effects": {
+            "approvals": 5,
+            "patience": -3
+          },
+          "outcome": "The parade is renamed again halfway through. Banners are repainted as the marchers walk."
+        },
+        {
+          "text": "Stop the parade and repaint everything.",
+          "effects": {
+            "paperwork": -18,
+            "career_points": 3
+          },
+          "outcome": "The parade resumes four hours later with the same banners, now designated 'vintage'."
+        },
+        {
+          "text": "Let the elephants decide.",
+          "effects": {
+            "reality_integrity": 2,
+            "patience": 6
+          },
+          "outcome": "The elephants sit down. This is declared the most dignified outcome in imperial history and adopted as doctrine."
+        }
+      ]
+    }
+  ]
+}

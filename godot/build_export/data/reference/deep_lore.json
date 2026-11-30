@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "id": "deep_lore",
+  "name": "Deep Lore of the Five Bureaucracies",
+  "description": "The stories each faction tells itself when the meeting rooms are empty and the forms have stopped arriving. None of it is confirmed, all of it is on letterhead, and every faction insists its version is the official one. Satire is reserved strictly for bureaucracy, corporate culture, and the tropes of strategy games.",
+  "entries": [
+    {
+      "id": "paperwork_hegemony_codex",
+      "name": "The Paperwork Hegemony — Codex",
+      "creation_myth": "In the beginning there was a single blank sheet, and it was incomplete because it had not been filled out. The First Clerk filled it out with a description of itself, signed it, and thereby became the first employee and the first form. Everything else — the continents, the stamp, the concept of Tuesday — was appended in triplicate over several millennia of approvals, none of which have yet been countersigned.",
+      "daily_ritual": "Each dawn, every clerk opens a drawer, removes one form, reads it aloud to a chair, stamps it, and files it in the same drawer. The drawer is considered a regional office. The chair is considered a quorum. Any clerk who skips the ritual is promoted for efficiency and then given twice as many forms to make up for the time saved.",
+      "taboo": "It is forbidden to lose a stamp, because a lost stamp might be found by someone who uses it correctly. It is also forbidden to finish anything, since an unfinished item guarantees continued employment and a finished one requires an exit interview with oneself.",
+      "sacred_relic": "The Original Smudge, a single imperfect impression preserved under glass in the Ministry of Red Tape. Legend holds that it was the first stamp to be applied without authorization. Three clerks attend it at all times, taking turns to explain to visitors that it is not a smudge but a deliberate design choice.",
+      "anthem": "Oh, form of forms, correctly filed, / we sing of you in triplicate. / Our stamps are dry, our chairs are spaced, / our futures are approximately great. / We do not ask what we have made — / we ask only where it should be placed.",
+      "faction_relations": "The Hegemony regards the Cargo Cult Confederacy as admirably enthusiastic but dangerously unstamped. It considers the Synergy Syndicate a temporary alliance that forgot to dissolve itself, views the Aesthetic Imperium as a faction that decorates its forms and therefore undermines their seriousness, and treats the Revisionist Collective as an audit that has been left running too long. All relations are conducted through memoranda, and all memoranda are answered two eras late.",
+      "description": "The dominant bureaucratic culture of the continent, built on forms, stamps, and the belief that a thing is true once it has been correctly filed.",
+      "tone": "deadpan",
+      "lore": "The Hegemony is less a state than an accumulation of paperwork that achieved momentum. Its citizens are defined by their relationship to forms: they are either filing one, waiting for one, or being briefly mentioned in one. Its greatest military innovation was the retroactive victory, which allows a battle to be reported as successful before anyone has finished losing it. Outsiders often ask who rules the Hegemony; insiders answer with a form, a stamp, and a long pause."
+    },
+    {
+      "id": "cargo_cult_confederacy_codex",
+      "name": "The Cargo Cult Confederacy — Codex",
+      "creation_myth": "The Confederacy began when a supply shipment arrived at an empty office and nobody had ordered it. Rather than return it, the clerks built a religion-shaped management structure around the delivery, complete with a Reception Committee, a Receipts Committee, and a Committee for Confirming the Other Two Committees Exist. The shipment has not arrived since, but the committees have multiplied, which they consider evidence that it is imminent.",
+      "daily_ritual": "At noon, every member assembles beside an empty loading dock and mimes the act of receiving a package. A clerk reads a delivery note aloud, everyone nods, and the note is filed under Expected. If a real package arrives, the ritual is suspended for a formal inquiry, because nobody knows what to do with a delivery that has already happened.",
+      "taboo": "Never open a parcel addressed to the future. It is believed that doing so would prove the future has been receiving deliveries without the correct paperwork, which would invalidate the entire logistics department and most of the calendar.",
+      "sacred_relic": "The Empty Crate, a pristine wooden box that has never contained anything and is never allowed to be empty elsewhere. It is wheeled into every meeting, where it serves as the chair of the meeting and votes on all matters, always in favour of another meeting.",
+      "anthem": "Shipment coming, shipment soon, / somewhere past the afternoon. / We have built the docking bay, / we have formed the queue today. / If it comes, we will receive it; / if it doesn't, we'll believe it.",
+      "faction_relations": "The Confederacy regards the Paperwork Hegemony as impressive but tragically unable to appreciate a delivery. It views the Synergy Syndicate as a kindred spirit that has confused synergy with shipping, treats the Aesthetic Imperium as a faction that wraps its parcels too beautifully to open, and believes the Revisionist Collective is simply a shipment that arrived with the addressing label facing inward.",
+      "description": "A delivery-obsessed confederacy that has built an entire economy around the expectation of a shipment that may never come.",
+      "tone": "slapstick",
+      "lore": "The Confederacy's economy is based on the anticipation of cargo rather than its possession, which has made it extremely wealthy in forms and extremely poor in objects. Its units are trained to carry imaginary packages in perfect formation, and its buildings are designed to look like warehouses from the outside and meeting rooms on the inside. When a real resource appears, the Confederacy files a report about it rather than picking it up."
+    },
+    {
+      "id": "synergy_syndicate_codex",
+      "name": "The Synergy Syndicate — Codex",
+      "creation_myth": "The Syndicate was founded when two departments discovered they were both doing the same job and decided to merge rather than tell anyone. The merger was so successful that a third department was created to oversee the benefits of the merger, and then a fourth to measure the third. Within a decade, the original job was no longer being done at all, but everyone agreed that the collaboration was extraordinary.",
+      "daily_ritual": "Each morning, every team stands in a circle and states one thing it will do and one thing it will delegate. By lunchtime, all stated things have been assigned to other teams, and by evening a committee meets to celebrate the efficiency of the arrangement. Members are required to call each other 'partner' in all written correspondence, including performance warnings.",
+      "taboo": "It is strictly forbidden to work alone. A clerk found completing a task unaided is immediately assigned two assistants and a manager to ensure the work is done collaboratively, even if it is already finished, even if nobody now remembers what it was.",
+      "sacred_relic": "The Unbroken Chain, a printed list of every person who has ever been CC'd on a successful decision. The list is longer than the building it is stored in and is updated daily by a team that has never seen the original decision.",
+      "anthem": "Together, together, we align, / our objectives intertwine. / None of us knows what we do, / but all of us see it through. / Hand the task to someone new — / that's the synergy, me and you.",
+      "faction_relations": "The Syndicate considers the Paperwork Hegemony a useful partner that needs better delegation. It views the Cargo Cult Confederacy as enthusiastic but insufficiently cross-functional, regards the Aesthetic Imperium as a branding exercise that forgot to include a workflow, and describes the Revisionist Collective as a stakeholder with concerns, which is the Syndicate's way of saying it will be invited to no further meetings.",
+      "description": "A collaboration-obsessed syndicate in which every task is shared until nobody is responsible for it.",
+      "tone": "slapstick",
+      "lore": "The Syndicate's signature achievement is the meeting that produces a meeting, a self-sustaining structure that generates career points without generating output. Its heroes are always promoted for leadership, which in practice means they have successfully attended the most meetings without being asked a direct question. Outsiders describe it as a company; insiders describe it as a group chat with a budget."
+    },
+    {
+      "id": "aesthetic_imperium_codex",
+      "name": "The Aesthetic Imperium — Codex",
+      "creation_myth": "The Imperium was founded by a committee commissioned to choose a colour for a new form. After six years of deliberation, they selected a shade of beige, declared it the official colour of all legitimate reality, and promoted themselves to the Imperial Palette. The form was never completed, but its margin was declared beautiful, and the empire was built outward from that margin.",
+      "daily_ritual": "At dawn, the Imperium repaints one hex so that it better matches the mood of the day. At dusk, it repaints it again because the mood changed during a meeting. Every repaint requires an approval, and every approval is printed on paper of a slightly different shade, which is then archived as evidence of consistency.",
+      "taboo": "A visibly crooked line is considered a threat to the state. Clerks are forbidden from drawing one, writing one, or describing one, and any unit found walking at an angle is required to submit a sketch explaining itself in triplicate.",
+      "sacred_relic": "The Perfect Margin, a single sheet of paper whose blank border is rumoured to be exactly symmetrical. It is kept in a room lit by approved lighting, and no one is permitted to look at it directly, because doing so would create an unapproved comparison.",
+      "anthem": "Straight the line and even the space, / measured twice in proper grace. / Beige is truth and beige is law, / the fairest thing we ever saw. / Should the shade begin to drift — / repaint the map and call it a gift.",
+      "faction_relations": "The Imperium regards the Paperwork Hegemony as necessary but visually embarrassing. It considers the Cargo Cult Confederacy a Barbarian of logistics whose crates have no crop marks, views the Synergy Syndicate as a committee that has not yet been art-directed, and treats the Revisionist Collective as a vandal with a provenance problem. It maintains diplomatic relations with all of them, using stationery so elegant that the insult is never noticed.",
+      "description": "An empire of perfect margins and approved palettes, where style is substance and substance is a matter of taste.",
+      "tone": "surreal",
+      "lore": "In the Aesthetic Imperium, a decision is valid if it is beautifully presented, and a presentation is beautiful if nobody can identify what it decided. Its armies march in formation not for tactical reasons but because the spacing is correct. Its buildings are constructed to be photographed rather than entered, and its citizens spend much of their lives being briefly framed by doorways. Victory is declared whenever the battlefield looks composed."
+    },
+    {
+      "id": "revisionist_collective_codex",
+      "name": "The Revisionist Collective — Codex",
+      "creation_myth": "The Collective began with a single corrected footnote. A clerk noticed that a historical record was wrong, fixed it, and discovered that the correction made everything else in the archive inconsistent. Rather than restore the original, the Collective decided that the entire past should be rewritten until the footnote was correct, a process that has been ongoing and is considered nearly complete in every era except the last one.",
+      "daily_ritual": "Every morning, each member is issued a fresh copy of yesterday and asked to improve it. Changes are voted on by a committee that only meets in the present tense, and the results are backdated to make them look inevitable. Any member who remembers the original version is asked to submit a memory correction form, which is then filed under the version they now claim to have had.",
+      "taboo": "Never say 'this is how it happened.' History is a draft, and drafts may always be revised. A clerk who insists on a fixed account is immediately given a retrospective promotion and a new childhood, both effective immediately and dated appropriately.",
+      "sacred_relic": "The Eraser of Record, a small block of rubber that has been used to correct every major event in the continent's history. It is shrinking. The Collective has resolved that when it is gone, history will be declared final, then revised to remove that decision.",
+      "anthem": "What was, was not, or not quite so; / the ink is wet, the records grow. / We correct the past with care / and date the fix to somewhere there. / Should you recall the older view — / you don't, and we have revised you.",
+      "faction_relations": "The Collective regards the Paperwork Hegemony as an uncorrected draft of itself. It views the Cargo Cult Confederacy as a faction whose history began yesterday and is already being rewritten, considers the Synergy Syndicate a committee whose minutes require substantial editing, and treats the Aesthetic Imperium as a beautifully bound volume of errors. It is currently at peace with all of them, having revised the wars.",
+      "description": "A collective that rewrites the past as a management technique, correcting history until it agrees with the forms.",
+      "tone": "surreal",
+      "lore": "The Revisionist Collective does not deny that things happened; it denies that they happened in the version anyone remembers. Its soldiers carry pens instead of signatures, and its victories are always described as having been inevitable in hindsight. When a battle is lost, the record is amended until it was technically a strategic withdrawal from the beginning. The Collective's greatest fear is an honest document, which it considers the most dangerous weapon on the continent."
+    }
+  ]
+}

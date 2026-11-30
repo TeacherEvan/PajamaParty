@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "id": "seasons",
+  "name": "Seasons of the Administrative Year",
+  "description": "Four repeating seasons that wash over the MASSIVE map in real time. Each season favours one elemental force, alters resource income by a fixed delta, and repaints the whole continent in the colour of a specific mood. The calendar insists these are natural phenomena. The calendar has been known to lie.",
+  "entries": [
+    {
+      "id": "internship_thaw",
+      "name": "Internship Thaw",
+      "duration_ticks": 720,
+      "modifiers": { "paperwork": 3, "patience": 2, "xp": 1 },
+      "element": "paper",
+      "visual_palette": { "ground": "#E8DCC0", "accent": "#C9BFA6", "sky": "#EAF0F5" },
+      "description": "The frost of Eternal Review breaks, and with it the insistence that seconds require permission. Paperwork flows freely, hope is briefly permitted, and every clerk is an intern again for the length of the season.",
+      "tone": "deadpan",
+      "lore": "Internship Thaw arrives without announcement, because announcements require approval and approval is still thawing. During the Thaw, drawers open of their own accord, the blank forms are genuinely blank, and supervisors can be seen smiling in a way that does not require a follow-up form. Veterans treat the season with suspicion, knowing that every thaw is followed by an audit. The interns, who have been interns for several eras, treat it as a personal spring."
+    },
+    {
+      "id": "audit_bloom",
+      "name": "Audit Bloom",
+      "duration_ticks": 780,
+      "modifiers": { "approvals": 2, "paperwork": 2, "patience": -2 },
+      "element": "ink",
+      "visual_palette": { "ground": "#6D4AA7", "accent": "#B9A3E0", "sky": "#D9CFF0" },
+      "description": "Audits blossom across the continent like prairie fires. Every document is reviewed twice, every review is reviewed once, and the ink runs purple with the effort of retroactive justification.",
+      "tone": "slapstick",
+      "lore": "Audit Bloom is the season in which the institution turns inward with enormous enthusiasm. Departments audit departments, and a newly formed Office of Audit Coordination is immediately audited by an Office of Auditing the Office of Audit Coordination. The ink in the Marshes rises, staining everything the colour of a formal warning. Clerks report that during Bloom, a single misplaced comma can trigger a three-day hearing, and several have been promoted for correctly spelling a word that was not in the original document."
+    },
+    {
+      "id": "filing_drought",
+      "name": "Filing Drought",
+      "duration_ticks": 840,
+      "modifiers": { "stamps": -3, "paperwork": -2, "patience": -1 },
+      "element": "stamp_resin",
+      "visual_palette": { "ground": "#8A7350", "accent": "#C9BFA6", "sky": "#E6D9BE" },
+      "description": "The rubber vines stop fruiting and the stamp supply dries to a faint smudge. Approvals become precious, paperwork goes unfiled, and the Wastes grow visibly larger each tick.",
+      "tone": "deadpan",
+      "lore": "During Filing Drought, the Requisition Office reports that stamps are available in unlimited quantities, provided a Form 12B is submitted in triplicate using a stamp. This circular arrangement is known as the Drought Clause and is considered one of the institution's finer achievements. Unstamped documents accumulate in drifts along the edges of the map. Surveyors note that the drifts are warmer than the surrounding terrain and have begun to develop a routine."
+    },
+    {
+      "id": "eternal_review_frost",
+      "name": "Eternal Review Frost",
+      "duration_ticks": 900,
+      "modifiers": { "reality_integrity": -2, "approvals": 1, "xp": 2 },
+      "element": "tuesday",
+      "visual_palette": { "ground": "#9FB0B8", "accent": "#F2E86B", "sky": "#C7D3DB" },
+      "description": "Time itself freezes pending review. Seconds pile up unspent, the calendar places Tuesday under formal investigation, and the whole map is filmed in the flat beige light of a room with no windows.",
+      "tone": "surreal",
+      "lore": "Eternal Review Frost is the season that ends everything and therefore never quite begins. Units move through a held breath, and every action is logged under a day called Other. Reality integrity is maintained by the intern with the STILL stamp, who works faster as the frost deepens. It is widely believed that if the frost ever lifted, the institution would have to acknowledge that the meeting had concluded, which would require a closing form, which would require another meeting. The frost is expected to last indefinitely."
+    }
+  ]
+}

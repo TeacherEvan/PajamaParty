@@ -1,0 +1,1586 @@
+{
+  "schema_version": 2,
+  "id": "synergy_syndicate",
+  "name": "Synergy Syndicate",
+  "epithet": "The Cross-Functional Horizon",
+  "motto": "We do not have problems. We have opportunities for alignment.",
+  "capital": "Consensus Plaza, Suite 400",
+  "signature_mechanic": "Fuse two or more units into a composite synergy matrix with combined stats and a new ability; the resulting being has one name badge and several conflicting opinions.",
+  "sigils": [
+    "🤝",
+    "🗂️",
+    "♻️",
+    "📈"
+  ],
+  "tone_tags": [
+    "deadpan",
+    "slapstick",
+    "surreal"
+  ],
+  "lore": {
+    "origin": "The Syndicate was founded when a middle manager realised that two departments could be merged simply by stopping acknowledgement of where one ended and the other began. The merger was approved unanimously by a committee of one. Within a quarter the organisation had become a single corridor with opinions, and the corridor has been expanding ever since through a process called strategic co-location.",
+    "deity_or_principle": "They venerate Alignment, which is not a person but a condition in which nobody disagrees because nobody is distinct enough to disagree. Alignment is achieved by physically merging the stakeholders until they share a single spine and a single calendar invite. A decision is considered final once all parties have been folded into a structure large enough to contain it.",
+    "military_doctrine": "Deploy small autonomous associates, then fuse them at the point of contact into composite units with pooled health and a new buzzword ability. Rightsizing is both an economic and military instrument: a giant office shredder removes those who no longer fit the culture, and the resulting pulp is recycled into morale and, occasionally, replacements. No unit is ever dismissed; it is optimised out of the org chart while still technically on fire.",
+    "economy": "Value is generated in ideation hubs where forms are brainstormed into approvals by teams that have been merged into a single breathing entity. Output scales with the number of people who have agreed to stop being individuals. The shredder converts surplus headcount into paperwork with an efficiency that the Finance department describes as inspiring and the Health department describes in a memo nobody opens.",
+    "relationship_to_time": "They do not have deadlines, they have alignment windows. A project is never late if it has been redefined as a different project that was always due today. The current quarter has lasted eleven years and is described in all documentation as promising.",
+    "signature_absurdity": "A mandatory alignment meeting ran so long and so earnestly that it grew a body, began drawing breath, and was promoted to Associate Director. It now chairs the meetings that produced it."
+  },
+  "resources": {
+    "paperwork": "Synergy-generated documentation, produced by teams that have merged to such a degree that a single form now requires four signatures from one person."
+  },
+  "traits": [
+    {
+      "id": "cross_functional",
+      "name": "Cross-Functional",
+      "effect": "Merged units gain blended stats and deal bonus damage when adjacent to another composite unit.",
+      "tone": "deadpan",
+      "lore": "A composite is strongest when standing beside another composite, because each validates the other's existence and neither can leave to file a complaint."
+    },
+    {
+      "id": "alignment_required",
+      "name": "Alignment Required",
+      "effect": "Orders cost extra patience unless an Aligner is adjacent; units refuse to act until the order has been socialised.",
+      "tone": "deadpan",
+      "lore": "Every order must first be shown to a stakeholder, who nods. The nod is then shown to another stakeholder, who nods at the nod."
+    },
+    {
+      "id": "rightsizing",
+      "name": "Rightsizing",
+      "effect": "Sacrificing a unit to the shredder refunds part of its cost as paperwork and grants nearby units a morale buff.",
+      "tone": "slapstick",
+      "lore": "The shredder is enormous, orange, and kept in a quiet room beside the watercooler. Those who enter are described as having been empowered to pursue other opportunities."
+    },
+    {
+      "id": "ideation_engine",
+      "name": "Ideation Engine",
+      "effect": "Buildings produce more output when staffed by composite units than by ordinary individuals.",
+      "tone": "deadpan",
+      "lore": "A building staffed by a single merged entity can generate the output of six employees, because there are six of them in there and they have agreed not to discuss it."
+    },
+    {
+      "id": "synergy_cascade",
+      "name": "Synergy Cascade",
+      "effect": "When a composite unit dies it splits into two smaller composites that continue fighting with reduced stats.",
+      "tone": "surreal",
+      "lore": "Death is reclassified as a restructuring. The resulting smaller units are described as leaner, more focused, and unfortunately still present."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "ideation_hub",
+      "name": "Ideation Hub",
+      "tier": 1,
+      "cost": {
+        "paperwork": 35
+      },
+      "produces": {
+        "paperwork": 6
+      },
+      "effects": [
+        "Generates forms through structured brainstorming",
+        "Requires alignment before each idea is permitted"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Placed at the start of the production chain; feeds the Deliverables Foundry through document chutes.",
+      "animation_hooks": [
+        "violent nodding",
+        "sticky note eruption"
+      ],
+      "tone": "deadpan",
+      "lore": "A bright open-plan room where ideas are generated in a standing circle until someone is promoted for having them. The walls are covered in sticky notes that have all been written by the same hand."
+    },
+    {
+      "id": "alignment_chapel",
+      "name": "Alignment Chapel",
+      "tier": 1,
+      "cost": {
+        "paperwork": 45,
+        "patience": 5
+      },
+      "produces": {},
+      "effects": [
+        "Fuses two adjacent units into a composite",
+        "Consumes patience to achieve consensus"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Built behind the front line so units can be aligned before deployment, though it will align anyone who wanders in.",
+      "animation_hooks": [
+        "merge shudder",
+        "shared blink",
+        "single spine"
+      ],
+      "tone": "surreal",
+      "lore": "A small white room with a circle on the floor. Units stand on the circle and agree to stop being separate until the meeting is over. The meeting never ends."
+    },
+    {
+      "id": "consensus_watercooler",
+      "name": "Consensus Watercooler",
+      "tier": 1,
+      "cost": {
+        "paperwork": 25
+      },
+      "produces": {
+        "patience": 4
+      },
+      "effects": [
+        "Restores patience through mandatory refreshment",
+        "Everyone agrees to be refreshed simultaneously"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Placed between the Ideation Hub and the Alignment Chapel, where bottlenecks in morale tend to form.",
+      "animation_hooks": [
+        "synchronized sip",
+        "small talk loop",
+        "nod"
+      ],
+      "tone": "slapstick",
+      "lore": "A watercooler around which four units stand in perfect silence, each waiting for another to speak. Patience slowly returns because nobody has said anything to spoil it."
+    },
+    {
+      "id": "deliverables_foundry",
+      "name": "Deliverables Foundry",
+      "tier": 2,
+      "cost": {
+        "paperwork": 70,
+        "stamps": 5
+      },
+      "produces": {
+        "paperwork": 9,
+        "approvals": 2
+      },
+      "effects": [
+        "Converts brainstormed forms into stamped deliverables",
+        "Increases output for each composite unit assigned"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Downstream of the Ideation Hub; requires a continuous supply of unaligned ideas to operate.",
+      "animation_hooks": [
+        "rhythmic stamping",
+        "conveyor hum",
+        "celebratory shout"
+      ],
+      "tone": "deadpan",
+      "lore": "A factory floor where ideas are pressed into deliverables by a team that has been merged into one large, extremely qualified worker. Quality control is a second worker who is also the first worker."
+    },
+    {
+      "id": "rightsizing_shredder",
+      "name": "Rightsizing Shredder",
+      "tier": 2,
+      "cost": {
+        "paperwork": 90,
+        "approvals": 10
+      },
+      "produces": {
+        "paperwork": 7
+      },
+      "effects": [
+        "Consumes units and converts them into paperwork",
+        "Grants a morale buff to surviving staff"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Placed near housing so surplus headcount can be optimised without a long walk.",
+      "animation_hooks": [
+        "grinding roar",
+        "confetti of badges",
+        "relieved applause"
+      ],
+      "tone": "slapstick",
+      "lore": "A shredder the size of a small building, kept behind a door marked Wellness. Those who go in are described in the memo as having been liberated from their roles, usually while still wearing them."
+    },
+    {
+      "id": "stakeholder_silo",
+      "name": "Stakeholder Silo",
+      "tier": 2,
+      "cost": {
+        "paperwork": 60
+      },
+      "produces": {},
+      "effects": [
+        "Stores buy-in for later use",
+        "Prevents information from reaching adjacent departments"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Placed at department boundaries to hold buy-in until it is needed for a merger.",
+      "animation_hooks": [
+        "sealed hatch",
+        "muffled agreement"
+      ],
+      "tone": "deadpan",
+      "lore": "A tall sealed container into which stakeholders are invited to place their input. The input is never retrieved but is considered extremely valuable because it is inside a silo."
+    },
+    {
+      "id": "paradigm_incubator",
+      "name": "Paradigm Incubator",
+      "tier": 3,
+      "cost": {
+        "paperwork": 120,
+        "approvals": 25
+      },
+      "produces": {
+        "xp": 2
+      },
+      "effects": [
+        "Upgrades composite units into higher-tier synergy matrices",
+        "Briefly makes all nearby units look more senior"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Built adjacent to the Alignment Chapel so units can be fused and then immediately restructured.",
+      "animation_hooks": [
+        "glowing buzzword",
+        "title inflation",
+        "forced perspective"
+      ],
+      "tone": "surreal",
+      "lore": "A glass chamber in which composites are left to mature until they develop an additional head and a new title. The process is called professional development."
+    },
+    {
+      "id": "vertical_integration_stack",
+      "name": "Vertical Integration Stack",
+      "tier": 3,
+      "cost": {
+        "paperwork": 110,
+        "stamps": 18
+      },
+      "produces": {},
+      "effects": [
+        "Stacks additional floors of offices on a single hex",
+        "Blocks enemies with layers of middle management"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Built on chokepoints, where stacked middle management is most effective at slowing advances.",
+      "animation_hooks": [
+        "floor rise",
+        "elevator ding",
+        "confused corridor"
+      ],
+      "tone": "slapstick",
+      "lore": "An office tower assembled one department at a time until no floor can be reached without a meeting. Enemy units that enter the ground floor are never seen again and are assumed to have been promoted."
+    },
+    {
+      "id": "synergy_matrix_lab",
+      "name": "Synergy Matrix Lab",
+      "tier": 3,
+      "cost": {
+        "paperwork": 140,
+        "approvals": 30
+      },
+      "produces": {
+        "approvals": 5
+      },
+      "effects": [
+        "Refines composites into advanced matrices with new abilities",
+        "Occasionally produces a composite of a composite"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Requires a steady supply of composites from the Alignment Chapel and approvals from the Deliverables Foundry.",
+      "animation_hooks": [
+        "merge glow",
+        "organ sound",
+        "extra head"
+      ],
+      "tone": "surreal",
+      "lore": "A laboratory where already-merged units are merged again in pursuit of greater synergy. The researchers insist the results are people. The results are shaped like a committee."
+    },
+    {
+      "id": "the_quarterly_offsite",
+      "name": "The Quarterly Offsite",
+      "tier": 4,
+      "cost": {
+        "paperwork": 220,
+        "approvals": 80,
+        "patience": 20
+      },
+      "produces": {
+        "approvals": 12,
+        "reality_integrity": -3
+      },
+      "effects": [
+        "Generates large amounts of approvals",
+        "The meeting may physically manifest and begin breathing"
+      ],
+      "hex_footprint": 4,
+      "blueprint_hint": "Built far from the capital, in a leased field, where the meeting can develop without interference from work.",
+      "animation_hooks": [
+        "chairs arrhythmia",
+        "breathing wall",
+        "caterers"
+      ],
+      "tone": "surreal",
+      "lore": "A field of chairs where alignment is pursued so intensely that the meeting has begun to sweat. On good quarters it develops a pulse and is issued its own badge."
+    }
+  ],
+  "units": [
+    {
+      "id": "associate",
+      "name": "Associate",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 18
+      },
+      "stats": {
+        "hp": 45,
+        "attack": 6,
+        "defense": 4,
+        "move": 4,
+        "upkeep": 1,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Circle Back",
+        "description": "Returns to a previously captured position to re-establish consensus there."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "heavy",
+        "leader"
+      ],
+      "animation_hooks": [
+        "eager nod",
+        "clipboard clutch"
+      ],
+      "tone": "deadpan",
+      "lore": "A junior unit with no authority and an excellent attitude. Associates are the raw material of every merger, are always the first asked to stay late, and wear a lanyard reading 'ASSOCIATE' in type too small to read from a metre away."
+    },
+    {
+      "id": "aligner",
+      "name": "Aligner",
+      "role": "support",
+      "cost": {
+        "paperwork": 32
+      },
+      "stats": {
+        "hp": 55,
+        "attack": 3,
+        "defense": 5,
+        "move": 4,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Socialise",
+        "description": "Explains an order to nearby units until they stop questioning it and act."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "palm outward",
+        "patient smile",
+        "nod chain"
+      ],
+      "tone": "deadpan",
+      "lore": "A facilitator whose entire job is to stand between a decision and the people who must carry it out, absorbing their reservations as heat."
+    },
+    {
+      "id": "ideator",
+      "name": "Ideator",
+      "role": "support",
+      "cost": {
+        "paperwork": 28
+      },
+      "stats": {
+        "hp": 40,
+        "attack": 4,
+        "defense": 3,
+        "move": 5,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Blue Sky",
+        "description": "Throws an idea so ambitious that nearby enemies pause to consider it."
+      },
+      "counters": [
+        "siege"
+      ],
+      "countered_by": [
+        "infantry",
+        "recon"
+      ],
+      "animation_hooks": [
+        "sticky note fan",
+        "whiteboard gasp"
+      ],
+      "tone": "slapstick",
+      "lore": "Carries an armful of sticky notes and an expression of permanent inspiration. Has suggested several improvements to the shredder, all of which made it worse."
+    },
+    {
+      "id": "middle_manager",
+      "name": "Middle Manager",
+      "role": "heavy",
+      "cost": {
+        "paperwork": 95,
+        "approvals": 15
+      },
+      "stats": {
+        "hp": 170,
+        "attack": 14,
+        "defense": 16,
+        "move": 2,
+        "upkeep": 6,
+        "headcount": 8
+      },
+      "ability": {
+        "name": "Forty Heads",
+        "description": "Pools the opinions of eight merged associates, gaining massive defence but moving only after a brief internal meeting."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "forty heads",
+        "delayed step",
+        "simultaneous speech"
+      ],
+      "tone": "surreal",
+      "lore": "Eight associates merged so thoroughly that they now share one body and forty heads, each wearing a different lanyard. They are extremely difficult to kill and impossible to interrupt."
+    },
+    {
+      "id": "shredder_operator",
+      "name": "Shredder Operator",
+      "role": "siege",
+      "cost": {
+        "paperwork": 85,
+        "stamps": 12
+      },
+      "stats": {
+        "hp": 100,
+        "attack": 25,
+        "defense": 8,
+        "move": 1,
+        "upkeep": 6,
+        "headcount": 3
+      },
+      "ability": {
+        "name": "Rightsize",
+        "description": "Feeds a target into a portable shredder, converting it into paperwork and a morale boost."
+      },
+      "counters": [
+        "heavy",
+        "infantry"
+      ],
+      "countered_by": [
+        "airborne",
+        "recon"
+      ],
+      "animation_hooks": [
+        "grinding",
+        "paper shower",
+        "approving nod"
+      ],
+      "tone": "slapstick",
+      "lore": "Operates a small shredder with the tenderness of a gardener. Each victim is described in the log as having been given a new opportunity to be confetti."
+    },
+    {
+      "id": "intern_swarm",
+      "name": "Intern Swarm",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 12
+      },
+      "stats": {
+        "hp": 28,
+        "attack": 5,
+        "defense": 2,
+        "move": 5,
+        "upkeep": 1,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Unpaid Overtime",
+        "description": "Swarm gain attack speed the longer they remain in combat, because they cannot afford to stop."
+      },
+      "counters": [
+        "siege",
+        "support"
+      ],
+      "countered_by": [
+        "heavy",
+        "leader"
+      ],
+      "animation_hooks": [
+        "frantic typing",
+        "coffee spill",
+        "eager trip"
+      ],
+      "tone": "slapstick",
+      "lore": "A cluster of interns who do not know they are an army and have been told this is a learning opportunity. They are very fast and deeply confused about their pay."
+    },
+    {
+      "id": "buy_in_scout",
+      "name": "Buy-In Scout",
+      "role": "recon",
+      "cost": {
+        "paperwork": 38
+      },
+      "stats": {
+        "hp": 38,
+        "attack": 4,
+        "defense": 3,
+        "move": 7,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Secure Buy-In",
+        "description": "Marks an enemy position and returns with a nod of approval from it, revealing nearby enemies."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "sprint",
+        "thumbs up",
+        "map fold"
+      ],
+      "tone": "deadpan",
+      "lore": "A scout sent ahead to obtain agreement from territory that has not yet been conquered. The territory usually agrees under pressure."
+    },
+    {
+      "id": "synergy_drone",
+      "name": "Synergy Drone",
+      "role": "airborne",
+      "cost": {
+        "paperwork": 65,
+        "approvals": 8
+      },
+      "stats": {
+        "hp": 50,
+        "attack": 9,
+        "defense": 4,
+        "move": 8,
+        "upkeep": 3,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Leverage",
+        "description": "Drops a word of unclear meaning on enemies below, briefly reducing their attack."
+      },
+      "counters": [
+        "siege",
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "recon"
+      ],
+      "animation_hooks": [
+        "buzzword hum",
+        "leaflet drop",
+        "propeller wobble"
+      ],
+      "tone": "surreal",
+      "lore": "A small flying entity that is technically a memo. It hovers above the battlefield dropping the word leverage until the enemy lowers its weapons to read it."
+    },
+    {
+      "id": "rightsizing_enforcer",
+      "name": "Rightsizing Enforcer",
+      "role": "heavy",
+      "cost": {
+        "paperwork": 110,
+        "approvals": 20
+      },
+      "stats": {
+        "hp": 190,
+        "attack": 18,
+        "defense": 20,
+        "move": 2,
+        "upkeep": 8,
+        "headcount": 3
+      },
+      "ability": {
+        "name": "Culture Fit",
+        "description": "Removes the weakest nearby ally and converts it into a permanent stat boost for the enforcer."
+      },
+      "counters": [
+        "infantry",
+        "support",
+        "heavy"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "clipboard slam",
+        "shredder growl",
+        "relieved surrounding nods"
+      ],
+      "tone": "slapstick",
+      "lore": "A vast official who decides which subordinates are not aligned with the culture and feeds them to a briefcase-sized shredder. The survivors are noticeably more enthusiastic."
+    },
+    {
+      "id": "team_lead",
+      "name": "Team Lead",
+      "role": "leader",
+      "cost": {
+        "paperwork": 130,
+        "approvals": 30
+      },
+      "stats": {
+        "hp": 200,
+        "attack": 18,
+        "defense": 18,
+        "move": 3,
+        "upkeep": 7,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Cross-Pollinate",
+        "description": "Temporarily merges two nearby units into a composite and grants it an extra ability."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "leader",
+        "siege"
+      ],
+      "animation_hooks": [
+        "rallying gesture",
+        "inspired merge",
+        "title glow"
+      ],
+      "tone": "deadpan",
+      "lore": "A unit whose job is to make other units into a team by standing near them until they stop being individuals. Carries a whiteboard marker and an unshakeable belief in process."
+    }
+  ],
+  "heroes": [
+    {
+      "id": "chief_alignment_officer",
+      "name": "Chief Alignment Officer",
+      "title": "VP of Cross-Functional Initiatives",
+      "branches": [
+        {
+          "name": "Merge",
+          "abilities": [
+            {
+              "name": "Strategic Co-Location",
+              "description": "Fuses two nearby units into a composite with combined health and a new title."
+            },
+            {
+              "name": "Shared Spine",
+              "description": "Links all composites in an area so they share damage and cannot be separated."
+            }
+          ]
+        },
+        {
+          "name": "Align",
+          "abilities": [
+            {
+              "name": "Mandatory Sync",
+              "description": "Forces all nearby units to act on the same tick, synchronising a devastating volley."
+            },
+            {
+              "name": "Stakeholder Buy-In",
+              "description": "Converts enemy hesitation into a temporary shield for allied units."
+            }
+          ]
+        },
+        {
+          "name": "Rightsize",
+          "abilities": [
+            {
+              "name": "Optimise Headcount",
+              "description": "Sacrifices the weakest allied unit to grant the officer a permanent stat increase."
+            },
+            {
+              "name": "Shredder Pulse",
+              "description": "Unleashes the office shredder in a cone, turning enemies into paperwork."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Badge of Many Names",
+          "description": "A lanyard bearing every title the officer has ever held, printed in very small text."
+        },
+        {
+          "name": "The Shredder Key",
+          "description": "A key that opens the Wellness room and is carried with unnecessary solemnity."
+        },
+        {
+          "name": "Consensus Blade",
+          "description": "A sword that only cuts when everyone in the vicinity has agreed it should."
+        }
+      ],
+      "death_flavor": "Reorganised out of existence. A memo goes out confirming that the officer was never born and that the position has been promoted.",
+      "tone": "surreal",
+      "lore": "An executive who can merge anything, including time, departments, and the concept of a person. Senior leadership is unsure whether there is one of them or several, and has stopped asking."
+    },
+    {
+      "id": "ascended_middle_manager",
+      "name": "The Ascended Middle Manager",
+      "title": "Director of Synergy Realisation",
+      "branches": [
+        {
+          "name": "Fusion",
+          "abilities": [
+            {
+              "name": "Absorb Report",
+              "description": "Consumes a nearby ally to gain its abilities and an additional head."
+            },
+            {
+              "name": "Org Chart Expand",
+              "description": "Splits into two smaller managers that fight independently and report to each other."
+            }
+          ]
+        },
+        {
+          "name": "Facilitation",
+          "abilities": [
+            {
+              "name": "Standing Roundtable",
+              "description": "Creates a circular zone where allies cannot be knocked back and enemies must wait their turn."
+            },
+            {
+              "name": "Action Item",
+              "description": "Assigns an enemy unit a task that it feels obliged to complete before attacking."
+            }
+          ]
+        },
+        {
+          "name": "Offsite",
+          "abilities": [
+            {
+              "name": "Breakout Session",
+              "description": "Teleports a group of allies to a nearby location where a brief, intense fight occurs."
+            },
+            {
+              "name": "Catered Victory",
+              "description": "Restores patience to allies who have attended the entire battle without leaving."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Forty Headset",
+          "description": "A headset sized for a manager with considerably more heads than the standard issue."
+        },
+        {
+          "name": "Standing Desk of Consensus",
+          "description": "A desk that can only be approached by unanimous agreement of everyone in the room."
+        },
+        {
+          "name": "Rubber Stamp of Buy-In",
+          "description": "A stamp that leaves the word aligned on any surface, including skin."
+        }
+      ],
+      "death_flavor": "Collapsed into a single extremely tired head, which was immediately promoted and given a larger office.",
+      "tone": "slapstick",
+      "lore": "A manager who has absorbed so many subordinates that they now arrive at meetings in several bodies at once. Subordinates describe them as inspiring and slightly loud, in that order."
+    }
+  ],
+  "agenda_cards": [
+    {
+      "id": "mandatory_alignment",
+      "name": "Mandatory Alignment",
+      "tier": 1,
+      "shipment_delay_seconds": 20,
+      "effect": "Fuses two random friendly units into a composite with combined stats.",
+      "tone": "deadpan",
+      "lore": "Attendance is compulsory and the outcome is binding. Nobody is told which two units have been selected until they are already one."
+    },
+    {
+      "id": "strategic_reorganisation",
+      "name": "Strategic Reorganisation",
+      "tier": 1,
+      "shipment_delay_seconds": 25,
+      "effect": "Rearranges all friendly units into a more efficient formation and grants a short speed bonus.",
+      "tone": "slapstick",
+      "lore": "The army is restructured into a new shape that nobody understands but everybody agrees is flatter. Several units are now reporting to a chair."
+    },
+    {
+      "id": "quarterly_offsite",
+      "name": "Quarterly Offsite",
+      "tier": 1,
+      "shipment_delay_seconds": 35,
+      "effect": "Restores patience and grants xp to heroes who remained for the entire duration.",
+      "tone": "surreal",
+      "lore": "The army is moved to a field for team building. The field begins to breathe by the second afternoon and is given a badge."
+    },
+    {
+      "id": "rightsizing_the_ranks",
+      "name": "Rightsizing the Ranks",
+      "tier": 2,
+      "shipment_delay_seconds": 30,
+      "effect": "Sacrifices the cheapest unit to the shredder and converts it into a large paperwork payout.",
+      "tone": "slapstick",
+      "lore": "A unit is selected for empowerment and escorted to the Wellness room. The paperwork it leaves behind is impeccable."
+    },
+    {
+      "id": "cross_functional_push",
+      "name": "Cross-Functional Push",
+      "tier": 2,
+      "shipment_delay_seconds": 40,
+      "effect": "Allows composites to merge with a second unit type, gaining an additional ability.",
+      "tone": "surreal",
+      "lore": "Units from unrelated roles are merged in pursuit of innovation. The result has the attack of a siege engine and the worries of an intern."
+    },
+    {
+      "id": "circle_back",
+      "name": "Circle Back",
+      "tier": 2,
+      "shipment_delay_seconds": 20,
+      "effect": "Teleports a group of units back to a previously held position with full health.",
+      "tone": "deadpan",
+      "lore": "The group returns to a location it had already left, where it insists the earlier discussion was never concluded."
+    },
+    {
+      "id": "synergy_bonus",
+      "name": "Synergy Bonus",
+      "tier": 2,
+      "shipment_delay_seconds": 25,
+      "effect": "Grants bonus attack to every composite unit for a short duration.",
+      "tone": "deadpan",
+      "lore": "Standing near an identical version of yourself generates a bonus nobody can calculate. The Syndicate's only explanation is a whiteboard covered in arrows, all pointing to the words 'trust the process'. Auditors accept it because the arrows are drawn in company blue."
+    },
+    {
+      "id": "ideation_sprint",
+      "name": "Ideation Sprint",
+      "tier": 3,
+      "shipment_delay_seconds": 45,
+      "effect": "Greatly increases paperwork output for a short time at the cost of patience.",
+      "tone": "slapstick",
+      "lore": "For one intense day, ideas are generated faster than they can be written down. Several are written on the walls and then on each other."
+    },
+    {
+      "id": "paradigm_shift",
+      "name": "Paradigm Shift",
+      "tier": 3,
+      "shipment_delay_seconds": 55,
+      "effect": "Randomly changes the role of a composite unit, granting new stats and abilities.",
+      "tone": "surreal",
+      "lore": "The unit's job description is rewritten overnight. It arrives at work in the morning to find it has become something else with the same badge."
+    },
+    {
+      "id": "leverage_core_competencies",
+      "name": "Leverage Core Competencies",
+      "tier": 3,
+      "shipment_delay_seconds": 50,
+      "effect": "Grants a permanent stat increase to units that have survived at least one merger.",
+      "tone": "deadpan",
+      "lore": "Experience is redefined as competence, and competence is redefined as having been through a merger. The survivors are promoted into a larger body."
+    }
+  ],
+  "events": [
+    {
+      "id": "meeting_becomes_entity",
+      "title": "The Meeting Becomes an Entity",
+      "description": "The standing alignment meeting has run for nine days and has begun to breathe. It has developed a preference for the corner by the window and has asked to be included in the minutes.",
+      "lore": "It has begun taking minutes of its own breathing, and the minutes have started taking minutes of the minutes. Facilities issued it a chair, which it immediately promoted to Vice Chair of Sitting.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Promote it to Associate Director.",
+          "effects": {
+            "approvals": 14,
+            "reality_integrity": -5
+          },
+          "outcome": "The meeting is given a badge and a small office. It immediately calls a meeting about its new responsibilities."
+        },
+        {
+          "text": "Feed it.",
+          "effects": {
+            "paperwork": -10,
+            "patience": 6
+          },
+          "outcome": "The meeting is given minutes to eat. It becomes calmer and slightly larger."
+        },
+        {
+          "text": "Adjourn it permanently.",
+          "effects": {
+            "patience": 10,
+            "xp": 6
+          },
+          "outcome": "The entity is told the meeting is over. It continues sitting in silence, which everyone agrees counts as closure."
+        }
+      ]
+    },
+    {
+      "id": "mandatory_sync_fails",
+      "title": "Mandatory Sync Fails",
+      "description": "An order was socialised with all stakeholders and then disobeyed by one of them, who was technically a composite of the others and therefore also itself.",
+      "lore": "A compliance form was filed against the dissenter, but the form was also the dissenter, so it approved itself. The apology was delivered by the same mouth that committed the offence and was accepted on both sides.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Schedule a clarification.",
+          "effects": {
+            "patience": -6,
+            "approvals": 6
+          },
+          "outcome": "The clarification is scheduled for the following quarter, which is the current quarter and has been for some time."
+        },
+        {
+          "text": "Merge the dissenter.",
+          "effects": {
+            "xp": 7,
+            "reality_integrity": -3
+          },
+          "outcome": "The dissenter is folded into the consensus. It can still be heard objecting from inside."
+        },
+        {
+          "text": "Accept the outcome as alignment.",
+          "effects": {
+            "paperwork": 8,
+            "patience": 4
+          },
+          "outcome": "Disobedience is reclassified as a different kind of agreement. The order is considered successfully carried out."
+        }
+      ]
+    },
+    {
+      "id": "the_shredder_jams",
+      "title": "The Shredder Jams",
+      "description": "The giant office shredder has jammed on a single especially resistant employee who keeps introducing themselves to the blades.",
+      "lore": "In a panic, someone offered the blades a performance improvement plan, which the blades accepted in writing. The employee now receives a monthly newsletter from inside the feed mechanism and has been promoted to Head of Internal Communications.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Clear it manually.",
+          "effects": {
+            "patience": -5,
+            "paperwork": 12
+          },
+          "outcome": "The employee is removed, dusted off and immediately invited to a meeting about their future."
+        },
+        {
+          "text": "Increase the shredder's budget.",
+          "effects": {
+            "paperwork": -12,
+            "stamps": 8
+          },
+          "outcome": "A larger shredder is purchased. The jam is now considered a strategic investment in capacity."
+        },
+        {
+          "text": "Rebrand the jam.",
+          "effects": {
+            "approvals": 9,
+            "reality_integrity": -4
+          },
+          "outcome": "The jam is renamed a retention initiative. The employee is given a corner office inside the machine."
+        }
+      ]
+    },
+    {
+      "id": "a_new_synergy_is_discovered",
+      "title": "A New Synergy Is Discovered",
+      "description": "Two units standing next to each other have accidentally merged and developed an ability neither possessed. Both are extremely proud and neither can remember their own name.",
+      "lore": "They have already registered a lanyard bearing both names in type so small it requires a second lanyard to read. A nearby whiteboard shows fourteen arrows pointing at the word 'chemistry', none of which originate anywhere.",
+      "weight": 3,
+      "trigger": "combat_won",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Name it and deploy it.",
+          "effects": {
+            "xp": 8,
+            "approvals": 6
+          },
+          "outcome": "The composite is given a long hyphenated title and sent into battle with great enthusiasm."
+        },
+        {
+          "text": "Merge it again.",
+          "effects": {
+            "reality_integrity": -5,
+            "paperwork": 10
+          },
+          "outcome": "A composite of a composite is produced. It has three heads and the attention span of a memo."
+        },
+        {
+          "text": "Document the accident.",
+          "effects": {
+            "paperwork": 14,
+            "patience": -3
+          },
+          "outcome": "The accident is written up in forty pages and filed as a replicable process."
+        }
+      ]
+    },
+    {
+      "id": "the_offsite_grows",
+      "title": "The Offsite Grows",
+      "description": "The quarterly offsite has expanded to include a second field, a third field, and a small digestive system. Attendance is up and output is down.",
+      "lore": "The digestive system has developed a taste for catered lunches and requested its own breakout session. A whiteboard in the third field charts the expansion using arrows that loop back into the whiteboard.",
+      "weight": 2,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Expand the programme.",
+          "effects": {
+            "approvals": 16,
+            "reality_integrity": -6
+          },
+          "outcome": "The offsite is declared a division. It now has its own offsite, which is also growing."
+        },
+        {
+          "text": "Cut the catering.",
+          "effects": {
+            "paperwork": 8,
+            "patience": -7
+          },
+          "outcome": "Lunch is reclassified as a learning opportunity. The entity becomes irritable and develops a second mouth."
+        },
+        {
+          "text": "Bring everyone home.",
+          "effects": {
+            "patience": 9,
+            "xp": 5
+          },
+          "outcome": "The army returns from the offsite. Nobody can recall what was decided, but everyone agrees it was transformative."
+        }
+      ]
+    },
+    {
+      "id": "rightsizing_goes_wrong",
+      "title": "Rightsizing Goes Wrong",
+      "description": "A rightsizing exercise has selected the wrong unit, which happens to be the shredder operator, who is now filling out their own exit paperwork from inside the machine.",
+      "lore": "The shredder has begun stamping its own exit paperwork and filing it under voluntary departures. The operator's lanyard is still clipped to the outside of the machine, where it is now considered middle management.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Proceed as planned.",
+          "effects": {
+            "paperwork": 15,
+            "patience": -6
+          },
+          "outcome": "The operator is optimised out and the shredder continues running on its own, surprisingly well."
+        },
+        {
+          "text": "Reclassify the operator.",
+          "effects": {
+            "approvals": 8,
+            "xp": 4
+          },
+          "outcome": "The operator is reclassified as a strategic asset and promoted from inside the shredder."
+        },
+        {
+          "text": "Hire a replacement immediately.",
+          "effects": {
+            "paperwork": -10,
+            "stamps": 7
+          },
+          "outcome": "A new operator is found and shown the machine. They are told it is a wellness initiative."
+        }
+      ]
+    },
+    {
+      "id": "the_buy_in_scout_returns",
+      "title": "The Buy-In Scout Returns",
+      "description": "A scout has returned from enemy territory with a signed statement of agreement from the enemy commander, who signed it while asleep.",
+      "lore": "The scout has already scheduled a follow-up sync with the sleeping commander, who continues to nod in their sleep. Legal has accepted this as binding because the nod occurred during a designated alignment window.",
+      "weight": 2,
+      "trigger": "creep_cleared",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Honour the agreement.",
+          "effects": {
+            "approvals": 10,
+            "patience": -3
+          },
+          "outcome": "The Syndicate halts its advance for one hour out of respect. The enemy wakes up confused but pleased."
+        },
+        {
+          "text": "File it as evidence.",
+          "effects": {
+            "paperwork": 12,
+            "xp": 4
+          },
+          "outcome": "The signed statement is filed in a silo, where it will be considered binding until someone needs it."
+        },
+        {
+          "text": "Question the signature.",
+          "effects": {
+            "reality_integrity": -3,
+            "approvals": -4
+          },
+          "outcome": "The signature is found to be a sneeze. The scout is promoted for initiative anyway."
+        }
+      ]
+    },
+    {
+      "id": "an_intern_unions",
+      "title": "An Intern Unions",
+      "description": "An intern has asked to be merged with another intern in order to increase their capacity for unpaid overtime. Management is moved by the request.",
+      "lore": "The merged intern has requested a second lanyard to accommodate the doubled workload and been denied on budget grounds. It has begun holding weekly one-on-ones with itself and calling them career development.",
+      "weight": 2,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Approve the merger.",
+          "effects": {
+            "paperwork": 10,
+            "patience": -5
+          },
+          "outcome": "The interns merge into a single unit that works twice as fast and is twice as tired."
+        },
+        {
+          "text": "Offer a paid position.",
+          "effects": {
+            "patience": 8,
+            "paperwork": -6
+          },
+          "outcome": "The intern is paid a small amount and becomes insufferable about it in a way that greatly improves morale."
+        },
+        {
+          "text": "Refer it to a committee.",
+          "effects": {
+            "xp": 5,
+            "approvals": -3
+          },
+          "outcome": "The committee agrees that the request is inspiring and schedules a discussion for next quarter."
+        }
+      ]
+    },
+    {
+      "id": "patience_zero_all_hands",
+      "title": "All Hands Are Summoned",
+      "description": "Patience has collapsed and an all-hands meeting has been called. Every unit must attend, including the ones currently in the shredder.",
+      "lore": "The shredder unit has been given a speakerphone and a badge reading 'attendee', which it wears inside the machine. The chair has also been asked to attend and has accepted.",
+      "weight": 5,
+      "trigger": "patience_zero",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Attend from the shredder.",
+          "effects": {
+            "paperwork": 12,
+            "patience": 7
+          },
+          "outcome": "The shredder unit attends via a speakerphone that is mostly shredder. The meeting is considered inclusive."
+        },
+        {
+          "text": "Hold it standing.",
+          "effects": {
+            "patience": -4,
+            "approvals": 9
+          },
+          "outcome": "The meeting lasts twenty minutes because everyone is uncomfortable. This is recorded as a model of efficiency."
+        },
+        {
+          "text": "Let the meeting merge itself.",
+          "effects": {
+            "reality_integrity": -6,
+            "xp": 10
+          },
+          "outcome": "The attendees fuse into a single large entity that has the meeting entirely to itself and begins to enjoy it."
+        }
+      ]
+    },
+    {
+      "id": "era_advance_restructuring",
+      "title": "The Era Is Restructured",
+      "description": "Advancement has been approved, but the era has been redefined as a pilot programme, and the previous era has been renamed to make room for it.",
+      "lore": "The calendar has been reprinted so that every month is now called Q1, and nobody can say which year it is without a meeting. A whiteboard shows the new timeline as one arrow pointing at itself, labelled progress.",
+      "weight": 3,
+      "trigger": "era_advance",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Accept the new timeline.",
+          "effects": {
+            "approvals": 12,
+            "reality_integrity": -3
+          },
+          "outcome": "The calendar is reprinted. Everyone is now living in the current quarter, which is larger than before."
+        },
+        {
+          "text": "Merge the two eras.",
+          "effects": {
+            "xp": 8,
+            "paperwork": 9
+          },
+          "outcome": "The old and new eras are combined into a composite era with the drawbacks of both and a new name."
+        },
+        {
+          "text": "Rightsize the calendar.",
+          "effects": {
+            "patience": -5,
+            "paperwork": 14
+          },
+          "outcome": "Several months are optimised out. The year now ends in a way that nobody can explain but everyone accepts."
+        }
+      ]
+    },
+    {
+      "id": "boss_the_great_filing_cabinet",
+      "title": "The Great Filing Cabinet Offers a Partnership",
+      "description": "The Great Filing Cabinet has proposed a strategic partnership. Its terms are written in stamps and appear to involve merging the Syndicate into one very large drawer.",
+      "lore": "The partnership terms require every employee to become a folder, with tab position determining seniority. The Syndicate's legal team has already begun archiving itself in anticipation.",
+      "weight": 3,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Accept the partnership.",
+          "effects": {
+            "paperwork": 18,
+            "reality_integrity": -8
+          },
+          "outcome": "The Syndicate is filed. Inside the drawer, the middle management continues to hold meetings with the drawers."
+        },
+        {
+          "text": "Merge with the Cabinet.",
+          "effects": {
+            "approvals": 20,
+            "patience": -10
+          },
+          "outcome": "A composite entity of cabinet and management is formed. It has drawers for feelings and stamps for opinions."
+        },
+        {
+          "text": "Decline politely by memo.",
+          "effects": {
+            "xp": 12,
+            "paperwork": -8
+          },
+          "outcome": "A respectful rejection is sent in triplicate. The Cabinet accepts it and files it under opportunities."
+        }
+      ]
+    },
+    {
+      "id": "combat_victory_recap",
+      "title": "A Victory Is Socialised",
+      "description": "A battle has been won and must now be explained to everyone who was not there, including several units who were there but have since been merged into someone else.",
+      "lore": "The slide deck opens with a slide entitled 'slides' and closes with forty slides of arrows pointing back to it. Several witnesses have been merged into a single footnote.",
+      "weight": 4,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Hold a debrief.",
+          "effects": {
+            "approvals": 8,
+            "patience": -4
+          },
+          "outcome": "The debrief produces a slide deck that is longer than the battle and considerably less clear."
+        },
+        {
+          "text": "Merge the witnesses.",
+          "effects": {
+            "xp": 9,
+            "reality_integrity": -3
+          },
+          "outcome": "Everyone who saw the victory is fused into one entity, producing a single authoritative account with several mouths."
+        },
+        {
+          "text": "Skip the recap.",
+          "effects": {
+            "patience": 6,
+            "career_points": 1
+          },
+          "outcome": "The victory is recorded as a meeting that went well. Morale improves considerably."
+        }
+      ]
+    },
+    {
+      "id": "the_silo_opens",
+      "title": "The Silo Opens",
+      "description": "A Stakeholder Silo has been opened for the first time in four eras. It contains a single sheet of feedback that is extremely negative and very well formatted.",
+      "lore": "The feedback is so well formatted that it has been promoted to policy before anyone read the sentences. A committee has been formed to admire the margins.",
+      "weight": 2,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Act on the feedback.",
+          "effects": {
+            "xp": 10,
+            "patience": -6
+          },
+          "outcome": "Improvements are made to everything except the thing the feedback was about."
+        },
+        {
+          "text": "Reseal the silo.",
+          "effects": {
+            "approvals": 7,
+            "paperwork": 6
+          },
+          "outcome": "The feedback is returned to the silo where it is considered fresh again."
+        },
+        {
+          "text": "Merge with the feedback.",
+          "effects": {
+            "reality_integrity": -5,
+            "approvals": 11
+          },
+          "outcome": "A unit absorbs the criticism and becomes a composite of itself and a strongly worded memo."
+        }
+      ]
+    },
+    {
+      "id": "creep_cleared_team_building",
+      "title": "Creeps Cleared Through Teamwork",
+      "description": "A neutral camp has been cleared by a group of units who insist they did it as a single entity, despite arriving separately and leaving in several directions.",
+      "lore": "The single entity has issued a press release under eleven names and scheduled a group photo in which it will appear from several angles at once. The camp has been renamed a breakout room.",
+      "weight": 3,
+      "trigger": "creep_cleared",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Credit the composite.",
+          "effects": {
+            "xp": 8,
+            "approvals": 5
+          },
+          "outcome": "A single composite is awarded the loot and distributes it to its own heads, unequally."
+        },
+        {
+          "text": "Credit everyone.",
+          "effects": {
+            "patience": 7,
+            "paperwork": -5
+          },
+          "outcome": "Loot is divided so finely that each unit receives a fragment and a certificate of participation."
+        },
+        {
+          "text": "Replay it for the cameras.",
+          "effects": {
+            "career_points": 2,
+            "reality_integrity": -3
+          },
+          "outcome": "The battle is restaged for a training video. The creeps are asked to cooperate and mostly do."
+        }
+      ]
+    },
+    {
+      "id": "saturation_new_head",
+      "title": "A Head Appears",
+      "description": "Bureaucratic saturation has caused a middle manager to develop a forty-first head. It has already been given a lanyard and assigned to meetings.",
+      "lore": "The new head has been given a lanyard, a calendar invite, and a seat at a meeting that is already full, so it attends from the ceiling. The other forty heads have voted to give it a title longer than the meeting.",
+      "weight": 3,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Put it to work.",
+          "effects": {
+            "paperwork": 12,
+            "patience": -5
+          },
+          "outcome": "The new head is assigned to approve things that the other heads have already approved."
+        },
+        {
+          "text": "Merge it back.",
+          "effects": {
+            "reality_integrity": -4,
+            "xp": 7
+          },
+          "outcome": "The head is folded into the others but continues to speak up from somewhere in the middle."
+        },
+        {
+          "text": "Promote it.",
+          "effects": {
+            "approvals": 14,
+            "paperwork": -8
+          },
+          "outcome": "The head is promoted above the manager it belongs to and begins taking calls from its own body."
+        }
+      ]
+    },
+    {
+      "id": "alignment_window_closed",
+      "title": "The Alignment Window Closed",
+      "description": "The alignment window for an important action has closed. The action proceeds anyway because closing a window is itself a form of agreement.",
+      "lore": "The window was closed by being merged with a wall, which the wall agreed to become. A whiteboard now shows the action taking place through a door labelled 'window', and this is considered documented.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Proceed regardless.",
+          "effects": {
+            "paperwork": 9,
+            "xp": 4
+          },
+          "outcome": "The action succeeds and is retroactively declared to have been perfectly timed."
+        },
+        {
+          "text": "Open a new window.",
+          "effects": {
+            "patience": -5,
+            "approvals": 8
+          },
+          "outcome": "A second window is declared open. It has no relationship to the first and is considered better."
+        },
+        {
+          "text": "Blend the windows.",
+          "effects": {
+            "reality_integrity": -5,
+            "career_points": 1
+          },
+          "outcome": "Two windows are merged into a composite window that is always open and nowhere in particular."
+        }
+      ]
+    },
+    {
+      "id": "the_meeting_that_won",
+      "title": "The Meeting That Won",
+      "description": "A battle was won entirely by a meeting that sat on the battlefield and refused to move. The enemy ultimately left out of politeness.",
+      "lore": "The meeting has been awarded a medal, which it wears on its badge lanyard, and has requested a standing ovation that it will sit through. The enemy retreat is logged as a spirited contribution.",
+      "weight": 2,
+      "trigger": "combat_won",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Institutionalise it.",
+          "effects": {
+            "approvals": 16,
+            "reality_integrity": -6
+          },
+          "outcome": "Meetings are now deployed as front-line units. They win slowly and never need ammunition."
+        },
+        {
+          "text": "Give it a chair.",
+          "effects": {
+            "paperwork": 10,
+            "patience": 4
+          },
+          "outcome": "The meeting is issued a chair and a name badge. It declines to sit down out of respect for the fallen."
+        },
+        {
+          "text": "Ask it to leave.",
+          "effects": {
+            "patience": -4,
+            "xp": 8
+          },
+          "outcome": "The meeting agrees to adjourn and immediately reconvenes one metre to the left."
+        }
+      ]
+    },
+    {
+      "id": "hearing_voices_in_the_matrix",
+      "title": "Voices in the Matrix",
+      "description": "A composite unit has begun hearing the opinions of all its merged parts at once. It has requested a quiet room and a promotion, in that order.",
+      "lore": "The quiet room has been merged with the meeting room, so it is now extremely loud and called focus. The unit has requested a second quiet room for the opinions it has not had yet.",
+      "weight": 2,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Grant both requests.",
+          "effects": {
+            "approvals": 12,
+            "reality_integrity": -5
+          },
+          "outcome": "The unit is promoted into a quiet room where its heads can finally disagree in private."
+        },
+        {
+          "text": "Merge the voices.",
+          "effects": {
+            "xp": 9,
+            "patience": -6
+          },
+          "outcome": "All opinions are combined into one official opinion. The unit is much calmer and considerably less interesting."
+        },
+        {
+          "text": "Ignore it.",
+          "effects": {
+            "paperwork": 8,
+            "career_points": 1
+          },
+          "outcome": "The complaint is filed under professional development. The unit keeps fighting and humming."
+        }
+      ]
+    },
+    {
+      "id": "merger_of_the_week",
+      "title": "Merger of the Week",
+      "description": "Two departments have been merged into one, and the new department has immediately merged with itself for efficiency. It now reports to a subcommittee of its own reflection.",
+      "lore": "The new department's org chart is a mirror, and the mirror has requested a reporting line. Its first act was to schedule a meeting with itself about its own efficiency, which it attended twice.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Endorse the structure.",
+          "effects": {
+            "approvals": 11,
+            "paperwork": -6
+          },
+          "outcome": "The new org chart is approved. It is a circle with an arrow pointing at itself, labelled growth."
+        },
+        {
+          "text": "Merge the subcommittee too.",
+          "effects": {
+            "reality_integrity": -5,
+            "xp": 9
+          },
+          "outcome": "The reflection is folded into the department, which is now so self-referential that it has begun answering its own emails."
+        },
+        {
+          "text": "Unwind the merger.",
+          "effects": {
+            "patience": 8,
+            "approvals": -4
+          },
+          "outcome": "The departments are separated and immediately request to be merged again, citing chemistry."
+        }
+      ]
+    },
+    {
+      "id": "final_audit_of_the_quarter",
+      "title": "The Final Audit of the Current Quarter",
+      "description": "The Final Audit has begun and is struggling because the quarter it is auditing is still ongoing and has been for eleven years.",
+      "lore": "The auditors have begun auditing the auditors, and the auditors have audited them back, producing a perfectly balanced report that says nothing. A whiteboard shows the quarter as an arrow chasing its own tail, labelled on track.",
+      "weight": 2,
+      "trigger": "boss_defeated",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "End the quarter.",
+          "effects": {
+            "approvals": 18,
+            "patience": -9
+          },
+          "outcome": "The quarter is closed with great ceremony and immediately replaced by an identical quarter with a fresh label."
+        },
+        {
+          "text": "Audit the future.",
+          "effects": {
+            "xp": 15,
+            "reality_integrity": -7
+          },
+          "outcome": "The audit examines events that have not happened and finds them satisfactory. Several are then made to happen."
+        },
+        {
+          "text": "Merge with the audit.",
+          "effects": {
+            "paperwork": 20,
+            "career_points": 2
+          },
+          "outcome": "The Syndicate and the Audit become one entity. It now audits itself while continuing to expand."
+        }
+      ]
+    }
+  ]
+}

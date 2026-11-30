@@ -1,0 +1,2744 @@
+{
+  "schema_version": 2,
+  "id": "cargo_cult_confederacy",
+  "name": "Cargo Cult Confederacy",
+  "epithet": "The Perfectly Convincing Ministries",
+  "motto": "If it looks like a filing cabinet and smells like a filing cabinet, file it.",
+  "capital": "The Replica Secretariat (Replica)",
+  "signature_mechanic": "Copy any visible enemy building or unit into a working-but-hollow facsimile at reduced efficiency; it looks identical, behaves identically, and achieves approximately nothing.",
+  "sigils": [
+    "📋",
+    "📠",
+    "🪵",
+    "✉️"
+  ],
+  "tone_tags": [
+    "deadpan",
+    "slapstick",
+    "surreal"
+  ],
+  "lore": {
+    "origin": "Generations ago the Confederacy glimpsed a real bureaucracy through the fog, moving with terrible purpose, and resolved to reproduce its every outward motion with reverent precision. They paint shadows beneath buildings so they appear load-bearing and hold meetings that are indistinguishable from real meetings except that nothing is decided and nobody is permitted to leave early. No one remembers what the original bureaucracy was for, but the accuracy of the imitation is considered a moral achievement.",
+    "deity_or_principle": "They venerate The Clipboard, so named because it once held a form. The form departed without explanation and the Clipboard has been held at precisely the correct angle ever since, in the expectation that it will return. A fax machine in the capital is consulted as an oracle; its paper jams are transcribed as complex rulings and its occasional blank pages are treated as the highest form of guidance.",
+    "military_doctrine": "Win by looking as though you have already won. Armies mirror the enemy composition exactly, then lose more slowly because the copies run at a fraction of the efficiency and none of the doubt. Fortifications are constructed to the enemy's own blueprints, which has the curious effect of confusing enemy pathfinding, since no rational army expects a building to be both identical and empty.",
+    "economy": "The Confederacy's mills are flawless replicas that turn with great ceremony and yield nothing at all. Actual paperwork is gathered patiently from forms other factions have discarded, which the Confederacy regards not as trash but as cargo that has not yet been recognized. Their budget is therefore excellent and their production is a matter of faith.",
+    "relationship_to_time": "They arrive six months late to their own meetings and early to the meetings of others, which they then silently mirror. Procedures are observed with the patience of archaeologists and executed with the confidence of sleepwalkers. A deadline is treated as a sacred object to be placed on a desk and looked at, never touched.",
+    "signature_absurdity": "They constructed a flawless replica of a Ministry and were genuinely shocked when it conferred no authority whatsoever. They are currently building a replica of the shock, complete with the correct facial expressions."
+  },
+  "resources": {
+    "paperwork": "Mostly discarded forms from other departments, filed with a reverence that suggests the filer expects them to become real."
+  },
+  "traits": [
+    {
+      "id": "high_fidelity",
+      "name": "High Fidelity",
+      "effect": "Copied units retain 70% of the original's combat stats but 100% of its silhouette and voice lines.",
+      "tone": "deadpan",
+      "lore": "The copy is indistinguishable from the original at a distance, which is the only distance at which the Confederacy conducts warfare. Close inspection reveals the eyes are painted on."
+    },
+    {
+      "id": "empty_chutes",
+      "name": "Empty Chutes",
+      "effect": "Replica buildings produce 40% output but their animation plays at full volume and full solemnity.",
+      "tone": "slapstick",
+      "lore": "The chutes clatter impressively. Nothing is in them. A technician has been assigned to investigate this and has produced an identically empty report."
+    },
+    {
+      "id": "sacred_procedure",
+      "name": "Sacred Procedure",
+      "effect": "Units never rout while performing a mimicry action; they continue miming until the action is technically complete.",
+      "tone": "deadpan",
+      "lore": "A unit that has forgotten what it is copying will still hold the pose for the prescribed duration, weeping quietly into its own clipboard."
+    },
+    {
+      "id": "fax_divination",
+      "name": "Fax Divination",
+      "effect": "Periodically receive a random agenda card from the Fax Oracle; there is a small chance it is blank.",
+      "tone": "surreal",
+      "lore": "The Fax Oracle transmits one page each day at 03:00. The page is always legible and never relevant: yesterday it predicted a forty percent chance of 'further correspondence'; the day before, 'the afternoon'. A blank page is considered the strongest prophecy, because nobody can prove it wrong."
+    },
+    {
+      "id": "ministry_cosplay",
+      "name": "Ministry Cosplay",
+      "effect": "Capture points appear instant but resolve at half speed; enemies hesitate to attack structures that look officially sanctioned.",
+      "tone": "surreal",
+      "lore": "Enemy troops regularly decline to fire on a building bearing the correct letterhead, even while it is shooting at them. The Confederacy considers this the finest confirmation of its doctrine."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "replica_paper_mill",
+      "name": "Replica Paper Mill",
+      "tier": 1,
+      "cost": {
+        "paperwork": 30
+      },
+      "produces": {
+        "paperwork": 2
+      },
+      "effects": [
+        "Visual match to a real Paper Mill is exact",
+        "Turns over with conviction"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Placed where a Paper Mill would go; connects to chutes that carry almost nothing.",
+      "animation_hooks": [
+        "solemn rotation",
+        "empty chute rattle"
+      ],
+      "tone": "deadpan",
+      "lore": "Every roller turns at the correct speed. The machine has been inspected eleven times and praised each time for its excellent output, which does not exist.",
+      "upgrades": [
+        {
+          "id": "replica_paper_mill_upgrade_01",
+          "name": "Phantom Roller Overdrive",
+          "level": 1,
+          "cost": {
+            "paperwork": 30
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Second Shift of Nothing",
+            "description": "Spins the rollers through an unpaid second shift; the mill's paperwork output rises 10% while the chutes keep up their completely empty rattle.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 10
+            }
+          },
+          "effects": [
+            "+1 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The second shift is entered in the ledger as a first shift that arrived early. The rollers have been praised for their initiative."
+        },
+        {
+          "id": "replica_paper_mill_upgrade_02",
+          "name": "Empty Chute Backfill",
+          "level": 2,
+          "cost": {
+            "paperwork": 50,
+            "stamps": 1
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Backdated Cargo Drops",
+            "description": "Every 8 ticks the chutes disgorge a burst of 4 paperwork that was apparently filed last week and only now remembered.",
+            "params": {
+              "resource": "paperwork",
+              "amount": 4,
+              "ticks": 8
+            }
+          },
+          "effects": [
+            "+4 paperwork/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The burst lands with a heavy papery thump. A technician has been stationed beneath the chute to catch cargo that has already been catalogued."
+        },
+        {
+          "id": "replica_paper_mill_upgrade_03",
+          "name": "Load-Bearing Shadow",
+          "level": 3,
+          "cost": {
+            "paperwork": 75,
+            "stamps": 2
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Painted Foundation",
+            "description": "Paints convincing shadows beneath friendly units within 3 hexes, marking them as decoys that enemy targeting mistakes for load-bearing structures.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The shadow is applied with a roller and signed off by a second painter who has never seen the building it belongs to."
+        },
+        {
+          "id": "replica_paper_mill_upgrade_04",
+          "name": "Inspected Confidence",
+          "level": 4,
+          "cost": {
+            "paperwork": 105,
+            "stamps": 3
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Praised For Its Output",
+            "description": "Friendly units within 2 hexes gain +2 defense after the mill's eleventh inspection praises their excellent, entirely fictional output.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+2 defense within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The inspector signs the same report each cycle. The units have begun standing straighter in the hope of being inspected too."
+        },
+        {
+          "id": "replica_paper_mill_upgrade_05",
+          "name": "Foreman's Imaginary Perch",
+          "level": 5,
+          "cost": {
+            "paperwork": 160,
+            "stamps": 5,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Watch From The Empty Ladder",
+            "description": "A foreman who climbs a ladder that is only described reveals enemy movements within 4 hexes of the mill.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The foreman reports from a rung that does not exist, and his reports are considered more reliable for it. Nobody has thought to ask what he is standing on."
+        }
+      ]
+    },
+    {
+      "id": "discarded_form_scavenger",
+      "name": "Discarded Form Scavenger",
+      "tier": 1,
+      "cost": {
+        "paperwork": 20
+      },
+      "produces": {
+        "paperwork": 5
+      },
+      "effects": [
+        "Collects forms rejected by rival departments",
+        "Treats rejection as divine selection"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Built along borders and near enemy Committees, where the finest discarded forms accumulate.",
+      "animation_hooks": [
+        "reverent bending",
+        "dust brushing"
+      ],
+      "tone": "deadpan",
+      "lore": "A low wooden frame on which clerks kneel to gather the forms others have thrown away. Each is smoothed flat and filed as though it had been personally delivered.",
+      "upgrades": [
+        {
+          "id": "discarded_form_scavenger_upgrade_01",
+          "name": "Rejection Tithing",
+          "level": 1,
+          "cost": {
+            "paperwork": 35
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Tithe of the Discarded",
+            "description": "Every rejected form is tithed back into the scavenger's ledger, raising paperwork output by 15%.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 15
+            }
+          },
+          "effects": [
+            "+1 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The tithe is recorded with the same care as the rejection. Both are considered acts of divine selection."
+        },
+        {
+          "id": "discarded_form_scavenger_upgrade_02",
+          "name": "Dust-Brush Cycle",
+          "level": 2,
+          "cost": {
+            "paperwork": 55,
+            "xp": 1
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Sweep Of The Chosen",
+            "description": "Every 6 ticks a reverent dust-brushing shakes 5 paperwork loose from forms that were thrown away with unusual force.",
+            "params": {
+              "resource": "paperwork",
+              "amount": 5,
+              "ticks": 6
+            }
+          },
+          "effects": [
+            "+5 paperwork/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The clerks brush each form flat before filing it. The dust is swept into a second pile and filed as a separate, smaller form."
+        },
+        {
+          "id": "discarded_form_scavenger_upgrade_03",
+          "name": "Selected By Rejection",
+          "level": 3,
+          "cost": {
+            "paperwork": 80,
+            "xp": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Chosen By The Bin",
+            "description": "Friendly units within 3 hexes gain +2 attack, certain that being discarded by an enemy is a form of promotion.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 attack within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "A rejected unit is considered to have been personally selected. The scavenger keeps a list of the chosen, written on the backs of the rejections."
+        },
+        {
+          "id": "discarded_form_scavenger_upgrade_04",
+          "name": "Discarded Decoy",
+          "level": 4,
+          "cost": {
+            "paperwork": 110,
+            "xp": 3
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Throwaway Double",
+            "description": "Plants blank rejected forms that mark friendly units within 2 hexes as decoys, so enemy targeting treats them as discarded paperwork.",
+            "params": {
+              "radius": 2
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The decoy is identical to a form the enemy threw away, down to the crease. Enemy scouts file it immediately and move on."
+        },
+        {
+          "id": "discarded_form_scavenger_upgrade_05",
+          "name": "Rejection Apprenticeship",
+          "level": 5,
+          "cost": {
+            "paperwork": 170,
+            "xp": 5,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "xp_boost",
+            "name": "Learn From Being Rejected",
+            "description": "Units within 3 hexes gain 25% more xp from every failed action, which the Confederacy counts as the truest form of experience.",
+            "params": {
+              "percent": 25,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 xp/tick within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The apprentices are graded on how convincingly they fail. The highest grade is reserved for a failure that looks exactly like a success."
+        }
+      ]
+    },
+    {
+      "id": "chute_of_faith",
+      "name": "Chute of Faith",
+      "tier": 1,
+      "cost": {
+        "paperwork": 25
+      },
+      "produces": {},
+      "effects": [
+        "Carries invisible documents",
+        "Connects replica buildings with total convincingness"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Laid between adjacent replicas to complete the visual language of a functioning production line.",
+      "animation_hooks": [
+        "emphatic clatter",
+        "invisible document tumble"
+      ],
+      "tone": "slapstick",
+      "lore": "A document chute into which nothing is placed and from which nothing emerges. It makes the exact sound of a fully loaded chute — a heavy papery thump followed by a small metallic sigh — and the faithful gather at dusk to hear it three times.",
+      "upgrades": [
+        {
+          "id": "chute_of_faith_upgrade_01",
+          "name": "Invisible Document Cascade",
+          "level": 1,
+          "cost": {
+            "paperwork": 30,
+            "patience": 2
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Cargo That Declined To Be Visible",
+            "description": "Every 10 ticks the chute delivers 3 paperwork that has been travelling invisibly since the last era.",
+            "params": {
+              "resource": "paperwork",
+              "amount": 3,
+              "ticks": 10
+            }
+          },
+          "effects": [
+            "+3 paperwork/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The documents arrive creased and slightly warm. Their authors are not recorded, which is considered a mark of high office."
+        },
+        {
+          "id": "chute_of_faith_upgrade_02",
+          "name": "Convincing Clatter",
+          "level": 2,
+          "cost": {
+            "paperwork": 52,
+            "patience": 3
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Sound Screen",
+            "description": "The chute's full-volume clatter marks friendly units within 3 hexes as decoys, masking their movement behind an invisible document tumble.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The faithful gather at dusk to hear the clatter three times. Enemy scouts gather too, and report a fully staffed distribution centre."
+        },
+        {
+          "id": "chute_of_faith_upgrade_03",
+          "name": "Full-Volume Confidence",
+          "level": 3,
+          "cost": {
+            "paperwork": 78,
+            "patience": 4
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Emboldened By The Noise",
+            "description": "Friendly units within 2 hexes gain +3 attack while the chute maintains the exact sound of a fully loaded mechanism.",
+            "params": {
+              "stat": "attack",
+              "amount": 3,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+3 attack within 2 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "Units march to the rhythm of the empty thump. Nobody has ever asked what would happen if the chute were quiet."
+        },
+        {
+          "id": "chute_of_faith_upgrade_04",
+          "name": "Chute Sightline",
+          "level": 4,
+          "cost": {
+            "paperwork": 108,
+            "patience": 6
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Look Down The Chute",
+            "description": "A clerk stationed at the intake can see along the invisible document path and reveals enemy movements within 3 hexes.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The view is described in a report that is itself fed through the chute. The report arrives immediately and is filed before it is read."
+        },
+        {
+          "id": "chute_of_faith_upgrade_05",
+          "name": "Document Osmosis",
+          "level": 5,
+          "cost": {
+            "paperwork": 165,
+            "patience": 8,
+            "career_points": 2
+          },
+          "ability": {
+            "kind": "saturation_relief",
+            "name": "Invisible Absorption",
+            "description": "The chute quietly absorbs 14 points of global saturation per tick into documents nobody can see.",
+            "params": {
+              "amount": 14
+            }
+          },
+          "effects": [
+            "Reduces global saturation by 14 each tick"
+          ],
+          "tone": "surreal",
+          "lore": "The glut of paperwork simply disappears into the chute. Inspectors confirm the office is uncluttered and award it a certificate of emptiness."
+        }
+      ]
+    },
+    {
+      "id": "fake_registry",
+      "name": "Fake Registry",
+      "tier": 2,
+      "cost": {
+        "paperwork": 60,
+        "stamps": 5
+      },
+      "produces": {
+        "paperwork": 3
+      },
+      "effects": [
+        "Stamps forms that are not present",
+        "Generates approvals from sheer posture"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Sits downstream of a Replica Paper Mill and upstream of nothing in particular.",
+      "animation_hooks": [
+        "solemn stamping of air",
+        "inkless press"
+      ],
+      "tone": "slapstick",
+      "lore": "The stamp descends onto an empty desk with such force that the desk has begun to develop opinions about its own emptiness.",
+      "upgrades": [
+        {
+          "id": "fake_registry_upgrade_01",
+          "name": "Posture-Approval Multiplier",
+          "level": 1,
+          "cost": {
+            "paperwork": 40,
+            "stamps": 2
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Approvals From Posture",
+            "description": "The inkless press generates 20% more paperwork through the sheer authority of its posture.",
+            "params": {
+              "resource": "paperwork",
+              "percent": 20
+            }
+          },
+          "effects": [
+            "+1 paperwork/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The press never touches a form and yet produces a shift's worth of them. The desk has begun to develop opinions about this."
+        },
+        {
+          "id": "fake_registry_upgrade_02",
+          "name": "Inkless Press Cycle",
+          "level": 2,
+          "cost": {
+            "paperwork": 62,
+            "stamps": 3
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Stamp The Empty Desk",
+            "description": "Every 7 ticks the press stamps the empty desk and 4 approvals are recorded from the force of the motion.",
+            "params": {
+              "resource": "approvals",
+              "amount": 4,
+              "ticks": 7
+            }
+          },
+          "effects": [
+            "+4 approvals/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The stamp descends with such force that the desk has begun to develop opinions about its own emptiness. The opinions are filed as approvals."
+        },
+        {
+          "id": "fake_registry_upgrade_03",
+          "name": "Stamp of Empty Confidence",
+          "level": 3,
+          "cost": {
+            "paperwork": 88,
+            "stamps": 4
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Seal of Almost",
+            "description": "Friendly units within 2 hexes gain +2 defense from a seal that is applied almost completely, which is often enough.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+2 defense within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The seal is pressed onto empty air above each unit. The units report feeling officially, if vaguely, supported."
+        },
+        {
+          "id": "fake_registry_upgrade_04",
+          "name": "Phantom Queue",
+          "level": 4,
+          "cost": {
+            "paperwork": 118,
+            "stamps": 6
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Invisible Waiting Line",
+            "description": "An invisible queue forms outside the registry and marks friendly units within 3 hexes as decoys for enemy targeting.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "Nobody is in the queue, but it snakes around the block and has its own numbering system. Enemy scouts estimate a very busy ministry."
+        },
+        {
+          "id": "fake_registry_upgrade_05",
+          "name": "Retroactive Rebate",
+          "level": 5,
+          "cost": {
+            "paperwork": 180,
+            "stamps": 9,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "discount",
+            "name": "Already Paid Last Era",
+            "description": "A rebate discovered in an old ledger reduces the paperwork cost of all later upgrades by 15%.",
+            "params": {
+              "percent": 15
+            }
+          },
+          "effects": [
+            "Reduces paperwork cost of upgrades by 15%"
+          ],
+          "tone": "deadpan",
+          "lore": "The rebate was paid in an era that has not happened yet. The treasury accepts this as standard practice."
+        }
+      ]
+    },
+    {
+      "id": "clipboard_shrine",
+      "name": "Clipboard Shrine",
+      "tier": 2,
+      "cost": {
+        "paperwork": 80,
+        "approvals": 10
+      },
+      "produces": {},
+      "effects": [
+        "Increases mimicry fidelity of nearby units",
+        "Holds the Clipboard at the correct angle"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Placed at the centre of a replica complex; all other buildings are oriented toward it.",
+      "animation_hooks": [
+        "reverent tilt",
+        "collective genuflection"
+      ],
+      "tone": "surreal",
+      "lore": "A pedestal bearing a single clipboard. A form was on it once, possibly. The angle at which it is held has been standardized across four eras and is declared incorrect in two others.",
+      "upgrades": [
+        {
+          "id": "clipboard_shrine_upgrade_01",
+          "name": "Correct Angle",
+          "level": 1,
+          "cost": {
+            "paperwork": 45,
+            "approvals": 2
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Two Degrees Of Favour",
+            "description": "The Clipboard's sanctioned two-degree tilt grants friendly units within 2 hexes +2 attack.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+2 attack within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The angle has been standardised across four eras and declared incorrect in two others. Units who stand at the correct tilt feel personally chosen."
+        },
+        {
+          "id": "clipboard_shrine_upgrade_02",
+          "name": "Holy Fidelity",
+          "level": 2,
+          "cost": {
+            "paperwork": 68,
+            "approvals": 3
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Perfect Mimicry Ward",
+            "description": "The shrine's perfect copies mark friendly units within 3 hexes as decoys, indistinguishable from whatever the enemy expects to see.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "A replica of a replica stands at the shrine's centre. Pilgrims agree it is more faithful than the original, which nobody has seen."
+        },
+        {
+          "id": "clipboard_shrine_upgrade_03",
+          "name": "Clipboard Panorama",
+          "level": 3,
+          "cost": {
+            "paperwork": 92,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "View From The Pedestal",
+            "description": "From the pedestal the Clipboard overlooks the whole complex and reveals enemy movements within 4 hexes.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The Clipboard sees everything and records nothing. This is considered perfect surveillance."
+        },
+        {
+          "id": "clipboard_shrine_upgrade_04",
+          "name": "Form's Expected Return",
+          "level": 4,
+          "cost": {
+            "paperwork": 122,
+            "approvals": 7
+          },
+          "ability": {
+            "kind": "immunity",
+            "name": "Awaiting The Form",
+            "description": "The shrine is never locked by the Mandatory Meeting because it is in a perpetual vigil for the form that departed.",
+            "params": {}
+          },
+          "effects": [
+            "Ignores the Mandatory Meeting lock"
+          ],
+          "tone": "surreal",
+          "lore": "The vigil has continued through four eras without interruption. The form is expected any day and has been for some time."
+        },
+        {
+          "id": "clipboard_shrine_upgrade_05",
+          "name": "Sanctified Angle",
+          "level": 5,
+          "cost": {
+            "paperwork": 185,
+            "approvals": 10,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Reverence Regeneration",
+            "description": "The shrine's exact tilt regenerates 12 reality_integrity per tick as the world slowly adjusts to the correct angle.",
+            "params": {
+              "amount": 12
+            }
+          },
+          "effects": [
+            "+2 reality_integrity/tick"
+          ],
+          "tone": "surreal",
+          "lore": "Physicists have noted that space around the shrine leans slightly. The clergy note that this proves the angle is right."
+        }
+      ]
+    },
+    {
+      "id": "fax_oracle_tower",
+      "name": "Fax Oracle Tower",
+      "tier": 2,
+      "cost": {
+        "paperwork": 90,
+        "stamps": 15
+      },
+      "produces": {
+        "approvals": 3
+      },
+      "effects": [
+        "Issues random rulings",
+        "Can produce a blank ruling of great authority"
+      ],
+      "hex_footprint": 1,
+      "blueprint_hint": "Kept slightly apart from the complex, because the oracle dislikes being consulted in a group.",
+      "animation_hooks": [
+        "paper jam convulsion",
+        "screech of revelation"
+      ],
+      "tone": "surreal",
+      "lore": "A fax machine on a plinth, connected to no line. Each morning it produces a sheet of instructions in a language nobody reads, and each morning the instructions are followed exactly and the results recorded in triplicate.",
+      "upgrades": [
+        {
+          "id": "fax_oracle_tower_upgrade_01",
+          "name": "Blank Ruling Multiplier",
+          "level": 1,
+          "cost": {
+            "paperwork": 48,
+            "stamps": 3
+          },
+          "ability": {
+            "kind": "output",
+            "name": "Authority Of The Blank Page",
+            "description": "Blank rulings of great authority raise the tower's approval output by 18% without adding a single word.",
+            "params": {
+              "resource": "approvals",
+              "percent": 18
+            }
+          },
+          "effects": [
+            "+1 approvals/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The blank page is the highest form of guidance. It is followed exactly, and the results are recorded in triplicate."
+        },
+        {
+          "id": "fax_oracle_tower_upgrade_02",
+          "name": "Jam-To-Ruling Cycle",
+          "level": 2,
+          "cost": {
+            "paperwork": 70,
+            "stamps": 4
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Scheduled Paper Jam",
+            "description": "Every 9 ticks the oracle jams in the approved configuration and emits 4 approvals as a complex ruling.",
+            "params": {
+              "resource": "approvals",
+              "amount": 4,
+              "ticks": 9
+            }
+          },
+          "effects": [
+            "+4 approvals/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The jam is scheduled for the same time each cycle. A scribe has been promoted for predicting it accurately."
+        },
+        {
+          "id": "fax_oracle_tower_upgrade_03",
+          "name": "Unreadable Directive",
+          "level": 3,
+          "cost": {
+            "paperwork": 95,
+            "stamps": 6
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Script Nobody Reads",
+            "description": "Enemy units within 3 hexes lose 2 attack while trying to interpret a directive in a language nobody reads.",
+            "params": {
+              "stat": "attack",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Enemy units lose 2 attack within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The directive is in a script nobody can read. The clergy insist it is a ruling; the engineers insist it is a weather report from a region that does not exist."
+        },
+        {
+          "id": "fax_oracle_tower_upgrade_04",
+          "name": "Oracle's Fax Reach",
+          "level": 4,
+          "cost": {
+            "paperwork": 125,
+            "stamps": 8
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Transmission Sightline",
+            "description": "The oracle's line, connected to nothing, reveals enemy movements within 4 hexes as if the enemy had faxed them in.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The line is not connected to anything. Enemy positions arrive anyway, printed in the same unreadable script, and are acted upon."
+        },
+        {
+          "id": "fax_oracle_tower_upgrade_05",
+          "name": "Blank Authority Ward",
+          "level": 5,
+          "cost": {
+            "paperwork": 190,
+            "stamps": 12,
+            "career_points": 3
+          },
+          "ability": {
+            "kind": "ward",
+            "name": "Ward Of The Unanswered Question",
+            "description": "The tower's blank authority regenerates 10 reality_integrity per tick by declining to define anything too precisely.",
+            "params": {
+              "amount": 10
+            }
+          },
+          "effects": [
+            "+2 reality_integrity/tick"
+          ],
+          "tone": "surreal",
+          "lore": "Ask the oracle what it means and it produces a second identical sheet. The ambiguity is considered a protective seal."
+        }
+      ]
+    },
+    {
+      "id": "replica_committee",
+      "name": "Replica Committee",
+      "tier": 3,
+      "cost": {
+        "paperwork": 110,
+        "approvals": 20
+      },
+      "produces": {
+        "approvals": 2
+      },
+      "effects": [
+        "Meeting is visually identical to a real meeting",
+        "Decisions are mimed but never written down"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Adjacent to the Fake Registry, so approvals can be handed from one empty desk to another.",
+      "animation_hooks": [
+        "nodding in unison",
+        "chair scuff",
+        "identical silence"
+      ],
+      "tone": "deadpan",
+      "lore": "Six chairs, six folders, six identical expressions. The minutes are taken and filed and consist of a single word repeated until the page is full.",
+      "upgrades": [
+        {
+          "id": "replica_committee_upgrade_01",
+          "name": "Unanimous Minutes",
+          "level": 1,
+          "cost": {
+            "paperwork": 50,
+            "approvals": 4
+          },
+          "ability": {
+            "kind": "output",
+            "name": "One Word Repeated",
+            "description": "The minutes consist of one word repeated until the page is full, raising approval output by 12%.",
+            "params": {
+              "resource": "approvals",
+              "percent": 12
+            }
+          },
+          "effects": [
+            "+1 approvals/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The minutes are taken and filed. They record that a meeting took place, which is the committee's principal achievement."
+        },
+        {
+          "id": "replica_committee_upgrade_02",
+          "name": "Nodding In Unison",
+          "level": 2,
+          "cost": {
+            "paperwork": 72,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Synchronised Agreement",
+            "description": "Friendly units within 3 hexes gain +2 defense while nodding in perfect unison at the committee's mimed decisions.",
+            "params": {
+              "stat": "defense",
+              "amount": 2,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+2 defense within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "Six chairs, six folders, six identical expressions. One chair has been left deliberately askew so future historians will know the discussion was lively."
+        },
+        {
+          "id": "replica_committee_upgrade_03",
+          "name": "Identical Silence",
+          "level": 3,
+          "cost": {
+            "paperwork": 98,
+            "approvals": 7
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Calm Of The Empty Agenda",
+            "description": "The committee's identical silence regenerates 10 patience per tick across the complex.",
+            "params": {
+              "amount": 10
+            }
+          },
+          "effects": [
+            "+3 patience/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "Nobody has spoken for four hours and everyone agrees the meeting has been extremely productive. The silence is minuted."
+        },
+        {
+          "id": "replica_committee_upgrade_04",
+          "name": "Mimed Decision",
+          "level": 4,
+          "cost": {
+            "paperwork": 128,
+            "approvals": 10
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Decision Performed, Not Written",
+            "description": "A decision is mimed but never written down, marking friendly units within 2 hexes as decoys for enemy targeting.",
+            "params": {
+              "radius": 2
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 2 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "The mime is so complete that enemy scouts report a binding resolution. No resolution exists, but it has the correct posture."
+        },
+        {
+          "id": "replica_committee_upgrade_05",
+          "name": "Minutes Apprenticeship",
+          "level": 5,
+          "cost": {
+            "paperwork": 200,
+            "approvals": 15,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "xp_boost",
+            "name": "Learn By Attending",
+            "description": "Units within 3 hexes gain 30% more xp simply by having attended the meeting, regardless of what happened in it.",
+            "params": {
+              "percent": 30,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+3 xp/tick within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "Attendance is recorded in a register that is itself a copy of the register from the previous meeting. Experience accrues automatically."
+        }
+      ]
+    },
+    {
+      "id": "fake_ministry",
+      "name": "Fake Ministry",
+      "tier": 3,
+      "cost": {
+        "paperwork": 150,
+        "approvals": 40,
+        "stamps": 20
+      },
+      "produces": {},
+      "effects": [
+        "Confers no authority",
+        "Confuses enemy targeting and capture logic"
+      ],
+      "hex_footprint": 3,
+      "blueprint_hint": "Built on or directly beside a real Ministry Seat, where its resemblance is most useful.",
+      "animation_hooks": [
+        "grand door opening to nothing",
+        "flag salute",
+        "disappointed officials"
+      ],
+      "tone": "surreal",
+      "lore": "An exact replica of a Ministry, down to the brass lettering and the slight squeak in the third drawer. Officials who enter emerge moments later with the same expression and no new powers.",
+      "upgrades": [
+        {
+          "id": "fake_ministry_upgrade_01",
+          "name": "Borrowed Letterhead",
+          "level": 1,
+          "cost": {
+            "paperwork": 55,
+            "approvals": 5
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Correct Official Header",
+            "description": "The Ministry's more-convincing-than-real letterhead marks friendly units within 3 hexes as decoys that enemy troops hesitate to fire on.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "deadpan",
+          "lore": "Enemy troops regularly decline to fire on a building bearing the correct letterhead, even while it is shooting at them."
+        },
+        {
+          "id": "fake_ministry_upgrade_02",
+          "name": "Third-Drawer Squeak",
+          "level": 2,
+          "cost": {
+            "paperwork": 78,
+            "approvals": 7
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Squeak In A Key No Ministry Uses",
+            "description": "The exact squeak of the third drawer carries through the complex and reveals enemy movements within 4 hexes.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The squeak is in a key no real ministry uses, and the clergy have declared it the truest part of the replica. A neighbouring ministry has begun routing correspondence here by mistake."
+        },
+        {
+          "id": "fake_ministry_upgrade_03",
+          "name": "No Such Authority",
+          "level": 3,
+          "cost": {
+            "paperwork": 102,
+            "approvals": 9
+          },
+          "ability": {
+            "kind": "aura_debuff",
+            "name": "Confers No Powers",
+            "description": "Enemy units within 3 hexes lose 3 defense after entering the Ministry and emerging with the same faces and no new powers.",
+            "params": {
+              "stat": "defense",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Enemy units lose 3 defense within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "Officials enter the grand door and emerge moments later with the same expression and no new powers. The disappointment is itself replicated on the second floor."
+        },
+        {
+          "id": "fake_ministry_upgrade_04",
+          "name": "Ceremonial Door Shield",
+          "level": 4,
+          "cost": {
+            "paperwork": 135,
+            "approvals": 12
+          },
+          "ability": {
+            "kind": "shield",
+            "name": "Grand Door Opens To Nothing",
+            "description": "The grand door opens onto an empty room that nevertheless grants friendly units within 2 hexes a 5-point shield pool.",
+            "params": {
+              "amount": 5,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+5 defense within 2 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The door is opened with great ceremony each morning. Behind it is a carefully maintained nothing, which has its own cleaning rota."
+        },
+        {
+          "id": "fake_ministry_upgrade_05",
+          "name": "Letterhead Exemption",
+          "level": 5,
+          "cost": {
+            "paperwork": 220,
+            "approvals": 18,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "immunity",
+            "name": "Too Official To Lock",
+            "description": "The Ministry's flawless letterhead exempts it from the Mandatory Meeting lock; no clerk will lock a building that looks this sanctioned.",
+            "params": {}
+          },
+          "effects": [
+            "Ignores the Mandatory Meeting lock"
+          ],
+          "tone": "deadpan",
+          "lore": "When the Mandatory Meeting begins, the Ministry is always found to be already in a more important meeting. Nobody has ever checked its calendar."
+        }
+      ]
+    },
+    {
+      "id": "replica_stamp_mill",
+      "name": "Replica Stamp Mill",
+      "tier": 3,
+      "cost": {
+        "paperwork": 120,
+        "stamps": 10
+      },
+      "produces": {
+        "stamps": 1
+      },
+      "effects": [
+        "Stamp rises and falls with great solemnity",
+        "Output disputed by everyone including the machine"
+      ],
+      "hex_footprint": 2,
+      "blueprint_hint": "Fed by the Fake Registry; its single genuine stamp is kept under glass and never used.",
+      "animation_hooks": [
+        "thunderous stamp",
+        "tiny stamp",
+        "collective wince"
+      ],
+      "tone": "slapstick",
+      "lore": "The mill produces one stamp per cycle, which the clergy insist is a miracle and the engineers insist is a clerical error. Both are correct in their own framing.",
+      "upgrades": [
+        {
+          "id": "replica_stamp_mill_upgrade_01",
+          "name": "Miraculous Stamp Multiplier",
+          "level": 1,
+          "cost": {
+            "paperwork": 50,
+            "stamps": 3
+          },
+          "ability": {
+            "kind": "output",
+            "name": "One Stamp, Denominated Faithfully",
+            "description": "The clergy's miracle and the engineers' clerical error combine to raise stamp output by 14%.",
+            "params": {
+              "resource": "stamps",
+              "percent": 14
+            }
+          },
+          "effects": [
+            "+1 stamps/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The mill produces one stamp per cycle. Both the clergy and the engineers are correct in their own framing, and both have filed a report."
+        },
+        {
+          "id": "replica_stamp_mill_upgrade_02",
+          "name": "Under-Glass Burst",
+          "level": 2,
+          "cost": {
+            "paperwork": 74,
+            "stamps": 5
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "The Genuine Stamp Agitation",
+            "description": "Every 11 ticks the stamp kept under glass is briefly displayed and 3 stamps are produced by sheer reverence.",
+            "params": {
+              "resource": "stamps",
+              "amount": 3,
+              "ticks": 11
+            }
+          },
+          "effects": [
+            "+3 stamps/tick"
+          ],
+          "tone": "slapstick",
+          "lore": "The one genuine stamp is kept under glass and never used. It is taken out eleven times a cycle to be looked at, which counts as use."
+        },
+        {
+          "id": "replica_stamp_mill_upgrade_03",
+          "name": "Thunderous Stamp",
+          "level": 3,
+          "cost": {
+            "paperwork": 100,
+            "stamps": 7
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Emboldened By The Thunder",
+            "description": "The thunderous stamp emboldens friendly units within 2 hexes, granting +3 attack.",
+            "params": {
+              "stat": "attack",
+              "amount": 3,
+              "radius": 2
+            }
+          },
+          "effects": [
+            "+3 attack within 2 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The stamp rises and falls with great solemnity. The crew have learned to time their cheers to the impact, which is the only part that works."
+        },
+        {
+          "id": "replica_stamp_mill_upgrade_04",
+          "name": "Tiny Stamp Decoy",
+          "level": 4,
+          "cost": {
+            "paperwork": 132,
+            "stamps": 10
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Smallest Impression",
+            "description": "A tiny stamp is pressed into empty forms that mark friendly units within 3 hexes as decoys for enemy targeting.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "The tiny stamp produces the smallest impression in the ministry. The collective wince that follows is audible in three departments."
+        },
+        {
+          "id": "replica_stamp_mill_upgrade_05",
+          "name": "Clerical Error Rebate",
+          "level": 5,
+          "cost": {
+            "paperwork": 210,
+            "stamps": 15,
+            "career_points": 4
+          },
+          "ability": {
+            "kind": "discount",
+            "name": "Error Credited To The Mill",
+            "description": "A persistent clerical error is finally credited to the mill, reducing the paperwork cost of all later upgrades by 20%.",
+            "params": {
+              "percent": 20
+            }
+          },
+          "effects": [
+            "Reduces paperwork cost of upgrades by 20%"
+          ],
+          "tone": "deadpan",
+          "lore": "The error has been reproduced so faithfully that the treasury has accepted it as a legitimate credit. The engineers have stopped objecting."
+        }
+      ]
+    },
+    {
+      "id": "airstrip_of_intent",
+      "name": "Airstrip of Intent",
+      "tier": 4,
+      "cost": {
+        "paperwork": 200,
+        "approvals": 60
+      },
+      "produces": {},
+      "effects": [
+        "Shortens the delay on the next agenda shipment",
+        "Attracts nothing but draws beautifully"
+      ],
+      "hex_footprint": 4,
+      "blueprint_hint": "Built on the largest flat hex available, with painted markings that are themselves considered cargo.",
+      "animation_hooks": [
+        "wind sock panic",
+        "imaginary landing",
+        "wave of painted flags"
+      ],
+      "tone": "surreal",
+      "lore": "A perfectly painted landing strip for aircraft that have never existed and are expected any day. The paint is renewed before each era advancement, because faded intent is intent that has stopped working.",
+      "upgrades": [
+        {
+          "id": "airstrip_of_intent_upgrade_01",
+          "name": "Imaginary Landing Sightline",
+          "level": 1,
+          "cost": {
+            "paperwork": 60,
+            "approvals": 6
+          },
+          "ability": {
+            "kind": "vision",
+            "name": "Watch The Empty Sky",
+            "description": "The welcoming party scans the sky from the painted strip and reveals enemy movements within 4 hexes.",
+            "params": {
+              "radius": 4
+            }
+          },
+          "effects": [
+            "Reveals enemy movements within 4 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The sky has been empty for generations, but it is watched with the discipline of an air traffic controller. The reports are filed as arrivals."
+        },
+        {
+          "id": "airstrip_of_intent_upgrade_02",
+          "name": "Imaginary Cargo Arrival",
+          "level": 2,
+          "cost": {
+            "paperwork": 85,
+            "approvals": 8
+          },
+          "ability": {
+            "kind": "automation",
+            "name": "Crate That Is Expected Any Day",
+            "description": "Every 12 ticks the strip's ceremony concludes with the arrival of 5 paperwork inside a crate that was painted on the tarmac.",
+            "params": {
+              "resource": "paperwork",
+              "amount": 5,
+              "ticks": 12
+            }
+          },
+          "effects": [
+            "+5 paperwork/tick"
+          ],
+          "tone": "surreal",
+          "lore": "The crate is swept, flagged and stamped 'arrived' before anyone notices it is only a painted outline. The cargo is inside regardless."
+        },
+        {
+          "id": "airstrip_of_intent_upgrade_03",
+          "name": "Painted Convoy",
+          "level": 3,
+          "cost": {
+            "paperwork": 112,
+            "approvals": 10
+          },
+          "ability": {
+            "kind": "decoy_field",
+            "name": "Markings That Are Themselves Cargo",
+            "description": "Painted vehicle markings on the strip mark friendly units within 3 hexes as decoys for enemy targeting.",
+            "params": {
+              "radius": 3
+            }
+          },
+          "effects": [
+            "Confuses enemy targeting within 3 hexes"
+          ],
+          "tone": "slapstick",
+          "lore": "A painted convoy crosses the strip each dawn at exactly the walking pace of real traffic. Enemy scouts report heavy armour with excellent discipline."
+        },
+        {
+          "id": "airstrip_of_intent_upgrade_04",
+          "name": "Immaculate Landing Confidence",
+          "level": 4,
+          "cost": {
+            "paperwork": 145,
+            "approvals": 14
+          },
+          "ability": {
+            "kind": "aura_buff",
+            "name": "Perfect Pose, No Aircraft",
+            "description": "Units within 3 hexes gain +3 move after witnessing a flawless landing from an aircraft that is not there.",
+            "params": {
+              "stat": "move",
+              "amount": 3,
+              "radius": 3
+            }
+          },
+          "effects": [
+            "+3 move within 3 hexes"
+          ],
+          "tone": "surreal",
+          "lore": "The landing is always perfect and the landing is always the point. Units have begun practising the dismount from a parachute that is only described."
+        },
+        {
+          "id": "airstrip_of_intent_upgrade_05",
+          "name": "Welcoming Party",
+          "level": 5,
+          "cost": {
+            "paperwork": 250,
+            "approvals": 20,
+            "career_points": 5
+          },
+          "ability": {
+            "kind": "morale",
+            "name": "Red Carpet For The Expected",
+            "description": "An expanded welcoming party regenerates 16 patience per tick while it waits for cargo expected any day.",
+            "params": {
+              "amount": 16
+            }
+          },
+          "effects": [
+            "+5 patience/tick"
+          ],
+          "tone": "deadpan",
+          "lore": "The welcoming party has been issued a red carpet and a clerk whose only duty is to stamp the empty sky 'arrived.' Nobody has thought to ask him to stop."
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "mime_clerk",
+      "name": "Mime Clerk",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 15
+      },
+      "stats": {
+        "hp": 40,
+        "attack": 5,
+        "defense": 3,
+        "move": 4,
+        "upkeep": 1,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Exact Replication",
+        "description": "Copies the attack animation and stance of the nearest enemy infantry unit."
+      },
+      "counters": [
+        "recon"
+      ],
+      "countered_by": [
+        "heavy",
+        "siege"
+      ],
+      "animation_hooks": [
+        "mirrored stance",
+        "silent filing"
+      ],
+      "tone": "deadpan",
+      "lore": "Dressed in the exact uniform of the enemy clerk, including an expression borrowed from the enemy clerk's own face. It files nothing but does so with great conviction."
+    },
+    {
+      "id": "replica_guard",
+      "name": "Replica Guard",
+      "role": "infantry",
+      "cost": {
+        "paperwork": 25
+      },
+      "stats": {
+        "hp": 70,
+        "attack": 7,
+        "defense": 8,
+        "move": 3,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Borrowed Posture",
+        "description": "Mimics the defensive formation of the nearest enemy unit, gaining a small defense bonus while it holds the pose."
+      },
+      "counters": [
+        "infantry"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "stiff salute",
+        "impressed shuffle"
+      ],
+      "tone": "slapstick",
+      "lore": "Its armour is painted on both sides so that it looks armoured from every angle. A small team follows it repainting the parts that chip off in combat."
+    },
+    {
+      "id": "empty_form_bearer",
+      "name": "Empty Form Bearer",
+      "role": "support",
+      "cost": {
+        "paperwork": 30
+      },
+      "stats": {
+        "hp": 50,
+        "attack": 2,
+        "defense": 4,
+        "move": 4,
+        "upkeep": 1,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Present Blank",
+        "description": "Hands a completely blank form to an ally, temporarily confusing enemy target selection."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "recon"
+      ],
+      "animation_hooks": [
+        "outstretched arm",
+        "earnest nod"
+      ],
+      "tone": "deadpan",
+      "lore": "Carries a clipboard containing a form so blank that enemies have been known to salute it. The bearer has never been asked what should be on the form."
+    },
+    {
+      "id": "fax_acolyte",
+      "name": "Fax Acolyte",
+      "role": "support",
+      "cost": {
+        "paperwork": 40,
+        "stamps": 3
+      },
+      "stats": {
+        "hp": 45,
+        "attack": 3,
+        "defense": 3,
+        "move": 5,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Read the Jam",
+        "description": "Interprets a paper jam as a ruling that grants a random small buff or a random small confusion."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "screech",
+        "paper shower",
+        "reverent recoil"
+      ],
+      "tone": "surreal",
+      "lore": "An attendant who walks backwards so as not to turn away from the Fax Oracle. Occasionally receives an instruction to attack an ally, which it does without complaint."
+    },
+    {
+      "id": "clipboard_warden",
+      "name": "Clipboard Warden",
+      "role": "heavy",
+      "cost": {
+        "paperwork": 70,
+        "approvals": 10
+      },
+      "stats": {
+        "hp": 140,
+        "attack": 12,
+        "defense": 14,
+        "move": 2,
+        "upkeep": 4,
+        "headcount": 2
+      },
+      "ability": {
+        "name": "Wrong Angle",
+        "description": "Tilts the clipboard exactly one degree off holy and absorbs the first hit aimed at a nearby replica."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "siege",
+        "leader"
+      ],
+      "animation_hooks": [
+        "shield tilt",
+        "hit taken stoically",
+        "quiet outrage"
+      ],
+      "tone": "deadpan",
+      "lore": "A large official who guards the Clipboard by standing directly in front of it and complaining about the angle. Has never actually been assigned to guard anything."
+    },
+    {
+      "id": "wooden_tank",
+      "name": "Wooden Tank",
+      "role": "heavy",
+      "cost": {
+        "paperwork": 90,
+        "stamps": 8
+      },
+      "stats": {
+        "hp": 160,
+        "attack": 10,
+        "defense": 18,
+        "move": 2,
+        "upkeep": 5,
+        "headcount": 4
+      },
+      "ability": {
+        "name": "Front Profile",
+        "description": "Presents a convincing tank silhouette from one direction; from all others it is plainly a shed."
+      },
+      "counters": [
+        "infantry"
+      ],
+      "countered_by": [
+        "siege",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "creak",
+        "plank drop",
+        "optimistic engine noise"
+      ],
+      "tone": "slapstick",
+      "lore": "A tank built to the enemy's exact specifications from the front, which is the direction from which the enemy is expected to look. Its crew of four operates an imaginary turret with visible enthusiasm."
+    },
+    {
+      "id": "shadow_painter",
+      "name": "Shadow Painter",
+      "role": "recon",
+      "cost": {
+        "paperwork": 35
+      },
+      "stats": {
+        "hp": 35,
+        "attack": 3,
+        "defense": 2,
+        "move": 6,
+        "upkeep": 2,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Paint Load-Bearing",
+        "description": "Paints a fake shadow under a replica building, increasing its apparent solidity and confusing enemy targeting."
+      },
+      "counters": [
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "airborne"
+      ],
+      "animation_hooks": [
+        "brush stroke",
+        "squint",
+        "satisfied step back"
+      ],
+      "tone": "slapstick",
+      "lore": "A scout who carries a bucket of dark paint and applies it beneath structures so they will look substantial. Has been promoted twice for the quality of a shadow."
+    },
+    {
+      "id": "parachuting_ritualist",
+      "name": "Parachuting Ritualist",
+      "role": "airborne",
+      "cost": {
+        "paperwork": 55,
+        "approvals": 5
+      },
+      "stats": {
+        "hp": 40,
+        "attack": 6,
+        "defense": 3,
+        "move": 6,
+        "upkeep": 3,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Perfect Landing",
+        "description": "Drops from an aircraft that is not there and lands in a flawless pose that briefly stuns enemies who witnessed it."
+      },
+      "counters": [
+        "siege",
+        "support"
+      ],
+      "countered_by": [
+        "infantry",
+        "recon"
+      ],
+      "animation_hooks": [
+        "silent descent",
+        "immaculate landing",
+        "windless parachute"
+      ],
+      "tone": "surreal",
+      "lore": "Descends from a completely empty sky with a parachute that is only described, never seen. The landing is always perfect and the landing is always the point."
+    },
+    {
+      "id": "replica_catapult",
+      "name": "Replica Catapult",
+      "role": "siege",
+      "cost": {
+        "paperwork": 80,
+        "stamps": 12
+      },
+      "stats": {
+        "hp": 90,
+        "attack": 22,
+        "defense": 6,
+        "move": 1,
+        "upkeep": 5,
+        "headcount": 3
+      },
+      "ability": {
+        "name": "Mimed Payload",
+        "description": "Hurls an invisible projectile that nevertheless causes reduced but genuine damage."
+      },
+      "counters": [
+        "heavy",
+        "support"
+      ],
+      "countered_by": [
+        "airborne",
+        "recon"
+      ],
+      "animation_hooks": [
+        "violent heave",
+        "empty arc",
+        "concerned crew"
+      ],
+      "tone": "slapstick",
+      "lore": "Built to the enemy's siege blueprint, the catapult swings its arm with a force that suggests a stone is being thrown. There is no stone. The wall disagrees about this."
+    },
+    {
+      "id": "high_replica",
+      "name": "High Replica",
+      "role": "leader",
+      "cost": {
+        "paperwork": 120,
+        "approvals": 25
+      },
+      "stats": {
+        "hp": 180,
+        "attack": 16,
+        "defense": 16,
+        "move": 3,
+        "upkeep": 7,
+        "headcount": 1
+      },
+      "ability": {
+        "name": "Be the Ministry",
+        "description": "Copies the visual authority of the nearest enemy leader, including a borrowed title that lasts until the effect ends."
+      },
+      "counters": [
+        "infantry",
+        "support"
+      ],
+      "countered_by": [
+        "leader",
+        "siege"
+      ],
+      "animation_hooks": [
+        "borrowed swagger",
+        "title change",
+        "confused salute"
+      ],
+      "tone": "deadpan",
+      "lore": "An official who has copied so many ranks that none of them fit. Subordinates report that the High Replica is extremely authoritative and impossible to follow."
+    }
+  ],
+  "heroes": [
+    {
+      "id": "fax_knight",
+      "name": "The Fax Knight",
+      "title": "Knight of the Perpetual Ring",
+      "branches": [
+        {
+          "name": "Ritual",
+          "abilities": [
+            {
+              "name": "Ritual Dial",
+              "description": "Dials a number that has never answered and gains a shield from the disappointment."
+            },
+            {
+              "name": "Perpetual Ring",
+              "description": "Declares the current combat an official ceremony, slowing enemies who refuse to interrupt it."
+            }
+          ]
+        },
+        {
+          "name": "Replication",
+          "abilities": [
+            {
+              "name": "Borrowed Arms",
+              "description": "Temporarily copies the weapon of the strongest nearby enemy unit."
+            },
+            {
+              "name": "Second Impression",
+              "description": "Creates a hollow copy of himself that absorbs the next projectile."
+            }
+          ]
+        },
+        {
+          "name": "Divination",
+          "abilities": [
+            {
+              "name": "Read the Jam",
+              "description": "Turns a paper jam into a random buff, occasionally a correct one."
+            },
+            {
+              "name": "Blank Verdict",
+              "description": "Declares an enemy unit officially undefined, preventing it from being targeted or promoted."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Oracle Handset",
+          "description": "A telephone receiver that only transmits the sound of dialling."
+        },
+        {
+          "name": "Jammed Toner of Destiny",
+          "description": "A cartridge whose blockages are consulted before every major decision."
+        },
+        {
+          "name": "Certificate of Almost",
+          "description": "A document certifying that something nearly happened, signed and sealed."
+        }
+      ],
+      "death_flavor": "Reassembled from the paper jam within the hour. Insists he was never gone and produces a blank form to prove it.",
+      "tone": "surreal",
+      "lore": "A knight who rides a fax machine into battle at the speed of a slow transmission. His armour is the correct uniform of an office that does not exist, and he has never once received a message, though he has sent many."
+    },
+    {
+      "id": "secretary_of_simulacra",
+      "name": "Secretary of Simulacra",
+      "title": "Undersecretary of Exact Appearances",
+      "branches": [
+        {
+          "name": "Fidelity",
+          "abilities": [
+            {
+              "name": "Correct Letterhead",
+              "description": "Makes a group of replicas appear official, causing enemies to hesitate before attacking."
+            },
+            {
+              "name": "Paint the Shadow",
+              "description": "Adds a painted shadow beneath allied buildings, increasing their apparent durability."
+            }
+          ]
+        },
+        {
+          "name": "Pageantry",
+          "abilities": [
+            {
+              "name": "Mandatory Rehearsal",
+              "description": "Forces nearby allies to practise the same motion, synchronising their attacks."
+            },
+            {
+              "name": "Perfect Filing",
+              "description": "Rearranges the battlefield into neat rows, briefly improving ally defence."
+            }
+          ]
+        },
+        {
+          "name": "Authority (Simulated)",
+          "abilities": [
+            {
+              "name": "Borrowed Seal",
+              "description": "Applies an impressive seal to an allied unit, granting a temporary stat increase."
+            },
+            {
+              "name": "No Such Office",
+              "description": "Invents a department on the spot that has the power to delay one enemy unit."
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "name": "Clipboard of the First Form",
+          "description": "Holds a form that has never been filled in and is considered the original of all forms."
+        },
+        {
+          "name": "Rubber Stamp of Almost",
+          "description": "Approves things almost completely, which is often enough."
+        },
+        {
+          "name": "Mirror Desk",
+          "description": "A desk that reflects the correct office no matter which office you are actually in."
+        }
+      ],
+      "death_flavor": "Laid out in a perfect replica of a coffin. The real coffin declines to attend the ceremony.",
+      "tone": "deadpan",
+      "lore": "The Confederacy's most accurate official, able to reproduce any superior's posture, signature and mild disappointment from memory. Competitors have been known to salute him before realising he is saluting them back a second too late."
+    }
+  ],
+  "agenda_cards": [
+    {
+      "id": "emergency_replica",
+      "name": "Emergency Replica",
+      "tier": 1,
+      "shipment_delay_seconds": 20,
+      "effect": "Spawns a hollow copy of the nearest friendly building that looks more impressive than it functions.",
+      "tone": "slapstick",
+      "lore": "Approved in an emergency meeting that was itself a replica of an emergency meeting. The emergency was also copied."
+    },
+    {
+      "id": "form_that_was_lost",
+      "name": "Form That Was Lost",
+      "tier": 1,
+      "shipment_delay_seconds": 25,
+      "effect": "Grants a burst of paperwork as a discarded form is finally recognized and filed.",
+      "tone": "deadpan",
+      "lore": "The form had been lost for four eras. It is returned without explanation and with all its original creases, which are considered proof of authenticity."
+    },
+    {
+      "id": "fax_from_the_oracle",
+      "name": "Fax From the Oracle",
+      "tier": 1,
+      "shipment_delay_seconds": 30,
+      "effect": "Delivers a random buff chosen by the Fax Oracle, which may be precisely what was needed or a weather report.",
+      "tone": "surreal",
+      "lore": "A single sheet arrives, legible and authoritative and about a completely unrelated matter. It is implemented immediately and in full."
+    },
+    {
+      "id": "mandatory_rehearsal",
+      "name": "Mandatory Rehearsal",
+      "tier": 2,
+      "shipment_delay_seconds": 35,
+      "effect": "All units briefly practise their combat animation, synchronising their next attack.",
+      "tone": "slapstick",
+      "lore": "The rehearsal is held in an empty field at dawn. Nobody knows what is being rehearsed and attendance is compulsory."
+    },
+    {
+      "id": "ministry_cosplay_drill",
+      "name": "Ministry Cosplay Drill",
+      "tier": 2,
+      "shipment_delay_seconds": 40,
+      "effect": "Grants a temporary illusion of official authority around the capital, slowing enemy advances.",
+      "tone": "surreal",
+      "lore": "The entire capital dresses as a Ministry. Enemy scouts report a Ministry. Enemy commanders decide to wait for a directive that never arrives."
+    },
+    {
+      "id": "shadow_painting_detail",
+      "name": "Shadow Painting Detail",
+      "tier": 2,
+      "shipment_delay_seconds": 20,
+      "effect": "Sends painters to reinforce the shadows beneath buildings, temporarily increasing their durability.",
+      "tone": "slapstick",
+      "lore": "A detail of painters is assigned to make every structure look load-bearing. Their work is inspected by a second detail of painters."
+    },
+    {
+      "id": "double_file",
+      "name": "Double File",
+      "tier": 2,
+      "shipment_delay_seconds": 30,
+      "effect": "Files the same paperwork twice, creating a convincing duplicate that confuses enemy targeting.",
+      "tone": "deadpan",
+      "lore": "The second filing is considered the more official of the two, despite being identical in every respect including the error."
+    },
+    {
+      "id": "the_cargo_arrives",
+      "name": "The Cargo Arrives",
+      "tier": 3,
+      "shipment_delay_seconds": 60,
+      "effect": "A grand shipment is announced with great ceremony and delivers a modest amount of approvals.",
+      "tone": "surreal",
+      "lore": "The airstrip is swept, the flags are raised, and a crate is placed at the centre of the field. Inside is more paper. This is considered a resounding success."
+    },
+    {
+      "id": "instant_experience",
+      "name": "Instant Experience",
+      "tier": 3,
+      "shipment_delay_seconds": 45,
+      "effect": "Grants xp to nearby heroes as they watch an enemy perform a complex action and copy it.",
+      "tone": "deadpan",
+      "lore": "Experience is awarded for observation rather than action. A hero who merely watched a battle is considered to have fought it extremely well."
+    },
+    {
+      "id": "ritual_overtime",
+      "name": "Ritual Overtime",
+      "tier": 3,
+      "shipment_delay_seconds": 50,
+      "effect": "Units work late copying the enemy's forms, increasing paperwork output at the cost of patience.",
+      "tone": "slapstick",
+      "lore": "Everyone stays late to reproduce a document nobody needs. The lights are left on so the emptiness of the office is clearly visible from outside."
+    }
+  ],
+  "events": [
+    {
+      "id": "the_fax_speaks",
+      "title": "The Fax Speaks",
+      "description": "The Fax Oracle emits a sheet of dense instructions in a script nobody can read. The clergy insist it is a ruling. The engineers point out it is a weather report from a region that does not exist.",
+      "lore": "A junior scribe has been promoted for correctly identifying a comma in the transmission, which was in fact a smudge on the glass. The smudge is now worn in a locket and consulted before every major vote.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Obey the ruling exactly.",
+          "effects": {
+            "approvals": 8,
+            "patience": -4
+          },
+          "outcome": "A bizarre procedure is carried out perfectly. Everyone agrees it was meaningful."
+        },
+        {
+          "text": "File it for later interpretation.",
+          "effects": {
+            "paperwork": 10,
+            "xp": 2
+          },
+          "outcome": "The ruling is filed beneath a ruling that was filed beneath another ruling. Authority accumulates."
+        },
+        {
+          "text": "Ask the fax to clarify.",
+          "effects": {
+            "patience": 3,
+            "reality_integrity": -2
+          },
+          "outcome": "The fax produces a second identical sheet, then a third. The clarification is considered complete."
+        }
+      ]
+    },
+    {
+      "id": "a_perfect_ministry",
+      "title": "A Perfect Ministry",
+      "description": "A Ministry has been built to the last detail, including a letterhead that is, if anything, more convincing than the original. Officials enter and emerge with the same faces they went in with.",
+      "lore": "The building's third drawer squeaks in a key no real ministry uses, and the clergy have declared the squeak the truest part of the replica. A neighbouring ministry has begun routing its own correspondence here by mistake, which is considered proof of superiority.",
+      "weight": 2,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Insist it is a real Ministry.",
+          "effects": {
+            "approvals": 12,
+            "reality_integrity": -3
+          },
+          "outcome": "The claim is entered into the record. The record declines to grant any powers."
+        },
+        {
+          "text": "Build a replica of the disappointment.",
+          "effects": {
+            "paperwork": 15,
+            "patience": -5
+          },
+          "outcome": "A small exact copy of the feeling of surprise is constructed and displayed in the lobby."
+        },
+        {
+          "text": "Dismantle it and start again.",
+          "effects": {
+            "paperwork": -10,
+            "stamps": 5
+          },
+          "outcome": "The Ministry is rebuilt with even greater accuracy. Nothing has changed except the dust."
+        }
+      ]
+    },
+    {
+      "id": "the_meeting_that_decided_nothing",
+      "title": "The Meeting That Decided Nothing",
+      "description": "A meeting has concluded after four hours with the exact posture, notes and outcome of a real meeting. No decision was reached and this is considered extremely professional.",
+      "lore": "The minutes record that everyone agreed a meeting had taken place, and that this agreement was the meeting's principal achievement. One chair has been left deliberately askew so future historians will know the discussion was lively.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Hold the meeting again to confirm.",
+          "effects": {
+            "patience": -6,
+            "approvals": 5
+          },
+          "outcome": "The second meeting confirms that the first meeting occurred. This is recorded as progress."
+        },
+        {
+          "text": "Copy the minutes into a fresh folder.",
+          "effects": {
+            "paperwork": 12,
+            "xp": 3
+          },
+          "outcome": "The minutes, which consist of one word repeated, are now preserved in a more official folder."
+        },
+        {
+          "text": "Let everyone leave early.",
+          "effects": {
+            "patience": 8,
+            "reality_integrity": -4
+          },
+          "outcome": "Nobody can recall what the meeting was for, and the empty chairs are rumoured to have continued without them."
+        }
+      ]
+    },
+    {
+      "id": "the_clipboard_is_tilted",
+      "title": "The Clipboard Is Tilted",
+      "description": "The Clipboard has been found at a three-degree angle rather than the sanctioned two. A committee has been formed to determine whether the form might return under the new conditions.",
+      "lore": "A dissenting faction has begun holding its clipboards at two and a half degrees and refers to the orthodox as 'flat-handers.' The form, should it ever return, is expected to find the whole situation embarrassing.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Restore the correct angle.",
+          "effects": {
+            "approvals": 6,
+            "patience": -2
+          },
+          "outcome": "The Clipboard is corrected with ceremonial care. The form does not return."
+        },
+        {
+          "text": "Declare the new angle holy.",
+          "effects": {
+            "reality_integrity": -3,
+            "xp": 5
+          },
+          "outcome": "A second orthodoxy is established. Both factions of clergy now hold clipboards at different, correct angles."
+        },
+        {
+          "text": "Place a blank form on it.",
+          "effects": {
+            "paperwork": 8,
+            "stamps": -3
+          },
+          "outcome": "The blank form is treated as a visitor from the other side and given a seat at the meeting."
+        }
+      ]
+    },
+    {
+      "id": "the_chutes_are_empty",
+      "title": "The Chutes Are Empty",
+      "description": "Every chute in the replica production line is making the correct noise and carrying nothing. A technician has produced a report confirming this with the same noise.",
+      "lore": "A gauge has been installed to weigh the invisible cargo and it reads 'heavy' at all hours, including the night shift when nothing is scheduled. The gauge is itself fed by an empty chute and has never been questioned.",
+      "weight": 3,
+      "trigger": "saturation_high",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Add more chutes.",
+          "effects": {
+            "paperwork": -8,
+            "patience": 5
+          },
+          "outcome": "The complex now has twice as many empty chutes and is considered twice as productive."
+        },
+        {
+          "text": "Investigate the invisible cargo.",
+          "effects": {
+            "xp": 6,
+            "reality_integrity": -2
+          },
+          "outcome": "The technician reports that the cargo is present but declined to be visible. The report is accepted."
+        },
+        {
+          "text": "Ignore it entirely.",
+          "effects": {
+            "approvals": 4,
+            "paperwork": 3
+          },
+          "outcome": "Output is recorded as excellent. The numbers are copied from the previous excellent numbers."
+        }
+      ]
+    },
+    {
+      "id": "enemy_blueprints_acquired",
+      "title": "Enemy Blueprints Acquired",
+      "description": "A perfect set of enemy building blueprints has been recovered. The Confederacy is delighted, because it means they can now build the enemy's buildings more accurately than the enemy does.",
+      "lore": "The blueprints are so accurate that the enemy has started using the Confederacy's copies as its own reference, creating a small loop in which both sides now reproduce the same mistake. Neither side has noticed, and both consider the other derivative.",
+      "weight": 4,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Build immediately.",
+          "effects": {
+            "paperwork": -12,
+            "stamps": 6
+          },
+          "outcome": "A copy rises identical to the original and immediately begins producing almost nothing."
+        },
+        {
+          "text": "File the blueprints reverently.",
+          "effects": {
+            "paperwork": 10,
+            "xp": 4
+          },
+          "outcome": "The blueprints are placed in a shrine where nobody may unfold them, which is considered proper use."
+        },
+        {
+          "text": "Improve on the design.",
+          "effects": {
+            "reality_integrity": -3,
+            "approvals": 7
+          },
+          "outcome": "An extra fictitious floor is added to the plans. The building is constructed with a floor that is only described."
+        }
+      ]
+    },
+    {
+      "id": "the_wooden_tank_reports",
+      "title": "The Wooden Tank Reports",
+      "description": "A wooden tank has returned from reconnaissance having been mistaken for a real tank by an entire enemy column, which saluted it for eleven minutes.",
+      "lore": "The crew has begun saluting back with painted hands, and the enemy column has begun saluting the salute. A plank fell off during the parade and was saluted separately, then promoted.",
+      "weight": 2,
+      "trigger": "combat_won",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Award it a medal.",
+          "effects": {
+            "approvals": 9,
+            "patience": 3
+          },
+          "outcome": "A medal is painted on the tank's wooden side. The saluting continues when it is parked in view."
+        },
+        {
+          "text": "Send it back out.",
+          "effects": {
+            "paperwork": 5,
+            "xp": 5
+          },
+          "outcome": "The tank returns with a second salute and a small dent that everyone agrees is combat damage."
+        },
+        {
+          "text": "Repaint the front.",
+          "effects": {
+            "stamps": -4,
+            "reality_integrity": -2
+          },
+          "outcome": "The silhouette is perfected. From the front it is now indistinguishable from a tank that exists."
+        }
+      ]
+    },
+    {
+      "id": "a_form_is_discovered",
+      "title": "A Form Is Discovered",
+      "description": "A genuine filled-in form has been found buried in the Archives. It is perfectly ordinary and ecstatically received.",
+      "lore": "It records the purchase of three paperclips in an era nobody remembers, and has been declared the most complete historical document in Confederacy history. Pilgrims queue for hours to read the word 'three.'",
+      "weight": 2,
+      "trigger": "creep_cleared",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Display it as scripture.",
+          "effects": {
+            "approvals": 15,
+            "reality_integrity": -3
+          },
+          "outcome": "Thousands gather to look at a form with a name and a date on it. Several faint."
+        },
+        {
+          "text": "Copy it a thousand times.",
+          "effects": {
+            "paperwork": 20,
+            "patience": -4
+          },
+          "outcome": "The copies are distributed. Each is considered an original because the copier was in a state of grace."
+        },
+        {
+          "text": "Ask what it was for.",
+          "effects": {
+            "xp": 3,
+            "patience": 2
+          },
+          "outcome": "Nobody knows. This is declared the most important question in the Confederacy and shelved."
+        }
+      ]
+    },
+    {
+      "id": "patience_at_zero",
+      "title": "The Mandatory Meeting Begins",
+      "description": "Patience has collapsed and the Mandatory Meeting has locked the buildings. The chairs are arranged in a perfect circle so that nobody can be seen to be leading.",
+      "lore": "The circle is so exact that several officials have spent the meeting quietly admiring its geometry. A replica has been placed in the centre to represent whoever would have chaired it, and has been given the floor.",
+      "weight": 5,
+      "trigger": "patience_zero",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Attend in full.",
+          "effects": {
+            "patience": 12,
+            "paperwork": -10
+          },
+          "outcome": "The meeting ends when everyone stands up at once. Nobody has spoken."
+        },
+        {
+          "text": "Hold a meeting about the meeting.",
+          "effects": {
+            "patience": -5,
+            "approvals": 8
+          },
+          "outcome": "The second meeting is declared more productive because it had an agenda consisting of the first meeting."
+        },
+        {
+          "text": "Send a replica in your place.",
+          "effects": {
+            "reality_integrity": -4,
+            "xp": 6
+          },
+          "outcome": "The replica sits perfectly still, nodding at the correct intervals. No one notices the substitution."
+        }
+      ]
+    },
+    {
+      "id": "the_shadows_are_painted",
+      "title": "The Shadows Are Painted",
+      "description": "Every replica building in the capital has been given a rich, convincing shadow. The structures still produce nothing, but they now look extremely expensive.",
+      "lore": "A painter has been promoted for a particularly convincing wedge of darkness that the building plainly cannot cast. Rival scouts now report that the entire capital is probably underground.",
+      "weight": 3,
+      "trigger": "saturation_high",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Paint deeper shadows.",
+          "effects": {
+            "reality_integrity": -3,
+            "approvals": 6
+          },
+          "outcome": "The shadows are now darker than the structures can account for. Enemy scouts report heavy industry."
+        },
+        {
+          "text": "Charge for the painting.",
+          "effects": {
+            "paperwork": 14,
+            "patience": -3
+          },
+          "outcome": "A fee is levied for each shadow. The fee is itself painted onto a wall."
+        },
+        {
+          "text": "Remove the shadows.",
+          "effects": {
+            "patience": 5,
+            "paperwork": -6
+          },
+          "outcome": "The buildings are revealed to be flat and unconvincing. The workmen are quietly reassigned to painting them back."
+        }
+      ]
+    },
+    {
+      "id": "the_oracle_jams",
+      "title": "The Oracle Jams",
+      "description": "The Fax Oracle has jammed in a configuration never before seen. The head clergy have gathered to observe the jam and are taking turns describing it.",
+      "lore": "The jam has been named and given a small office where it receives visitors. One scribe has begun describing the previous description rather than the jam itself, which is considered a more accurate tradition.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Interpret the jam.",
+          "effects": {
+            "xp": 8,
+            "reality_integrity": -3
+          },
+          "outcome": "The jam is declared a complex ruling about patience. Everyone becomes more patient and less able to act."
+        },
+        {
+          "text": "Clear the jam.",
+          "effects": {
+            "paperwork": 6,
+            "approvals": -4
+          },
+          "outcome": "The machine is unjammed and immediately produces a blank sheet of unsurpassed authority."
+        },
+        {
+          "text": "Build a shrine around it.",
+          "effects": {
+            "paperwork": -14,
+            "reality_integrity": -5
+          },
+          "outcome": "A small marble structure is erected around the jam. The fax is now considered too holy to operate."
+        }
+      ]
+    },
+    {
+      "id": "the_airstrip_is_swept",
+      "title": "The Airstrip Is Swept",
+      "description": "The Airstrip of Intent has been swept and the flags raised in anticipation of cargo. The sky is completely empty and has been for generations.",
+      "lore": "A fresh batch of windsocks has been installed and all of them point in different directions, which is recorded as a consensus. The welcoming party has been issued a red carpet and a clerk whose only duty is to stamp the empty sky 'arrived.'",
+      "weight": 2,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Redouble the welcoming party.",
+          "effects": {
+            "patience": -4,
+            "approvals": 10
+          },
+          "outcome": "More officials are assigned to watch the sky. The cargo is expected any day and has been for a while."
+        },
+        {
+          "text": "Declare the paint to be cargo.",
+          "effects": {
+            "paperwork": 12,
+            "reality_integrity": -4
+          },
+          "outcome": "The landing markings are reclassified as delivered goods. The airstrip is now full of cargo that cannot leave."
+        },
+        {
+          "text": "Paint a second airstrip.",
+          "effects": {
+            "paperwork": -10,
+            "xp": 5
+          },
+          "outcome": "A second, more accurate airstrip is built beside the first. The two compete for the same nonexistent aircraft."
+        }
+      ]
+    },
+    {
+      "id": "boss_the_great_filing_cabinet",
+      "title": "The Great Filing Cabinet Speaks",
+      "description": "The Great Filing Cabinet has opened one of its drawers and spoken in stamps. The sound is unmistakably a directive, though the content is simply the word for Tuesday repeated.",
+      "lore": "The Cabinet has begun issuing drawers at random, each containing the same Tuesday and a slightly different stamp. Subordinates have started filing things into the drawer that spoke, on the grounds that it is clearly open to suggestions.",
+      "weight": 3,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Obey the stamped word.",
+          "effects": {
+            "approvals": 18,
+            "reality_integrity": -6
+          },
+          "outcome": "Tuesday is briefly reinstated across the continent. Several buildings file complaints."
+        },
+        {
+          "text": "File the sound away.",
+          "effects": {
+            "paperwork": 16,
+            "xp": 8
+          },
+          "outcome": "The stampnoise is transcribed and filed. It remains audible from inside the drawer."
+        },
+        {
+          "text": "Stamp back at it.",
+          "effects": {
+            "stamps": -10,
+            "patience": 6
+          },
+          "outcome": "A stamp duel ensues. The Cabinet wins by having more drawers."
+        }
+      ]
+    },
+    {
+      "id": "the_copy_outdoes_the_original",
+      "title": "The Copy Outdoes the Original",
+      "description": "A replica building has somehow produced slightly more than the building it was copied from. The clergy call it a miracle. The engineers call it a rounding error. Both want it investigated by committee.",
+      "lore": "The surplus has been traced to a clerk who left a form on the scales, and both factions agree this proves their point. The building has been issued its own clipboard so it can sign for its achievements.",
+      "weight": 2,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Worship the anomaly.",
+          "effects": {
+            "reality_integrity": -4,
+            "approvals": 12
+          },
+          "outcome": "The building is given a holiday and a small altar. Its output drops to normal immediately."
+        },
+        {
+          "text": "Copy the copy.",
+          "effects": {
+            "paperwork": 8,
+            "stamps": -3
+          },
+          "outcome": "Nine more replicas are made. None reproduces the miracle, but all reproduce the confidence."
+        },
+        {
+          "text": "Investigate by committee.",
+          "effects": {
+            "patience": -7,
+            "xp": 7
+          },
+          "outcome": "The committee concludes the anomaly is real, then holds a second committee to confirm the conclusion."
+        }
+      ]
+    },
+    {
+      "id": "a_rival_calls_it_fake",
+      "title": "A Rival Calls It Fake",
+      "description": "A rival department has publicly observed that the Confederacy's Ministries are copies. The Confederacy is deeply wounded and has convened a committee to consider the allegation in triplicate.",
+      "lore": "The committee's first act was to copy the rival's letterhead so the rebuttal would carry proper weight. The rebuttal was then rejected by the rival for being insufficiently original.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Take offence formally.",
+          "effects": {
+            "approvals": -5,
+            "patience": -3,
+            "xp": 4
+          },
+          "outcome": "A strongly worded blank form is sent. The rival salutes it by mistake."
+        },
+        {
+          "text": "Copy the accusation.",
+          "effects": {
+            "paperwork": 10,
+            "reality_integrity": -3
+          },
+          "outcome": "The Confederacy accuses itself in exactly the rival's words. The matter is considered closed."
+        },
+        {
+          "text": "Build a bigger replica.",
+          "effects": {
+            "paperwork": -16,
+            "stamps": 8
+          },
+          "outcome": "A larger Ministry rises overnight. It confers no authority but is extremely convincing at distance."
+        }
+      ]
+    },
+    {
+      "id": "the_parachutists_arrive",
+      "title": "The Parachutists Arrive",
+      "description": "A unit has descended from an empty sky and landed perfectly in the middle of the parade ground. Nobody saw a plane and nobody considers this worth mentioning.",
+      "lore": "The unit has requested a receipt for its parachute and one has been issued describing an object nobody present can see. The landing is rehearsed each dawn from a ladder that is itself a careful replica of a ladder.",
+      "weight": 2,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Welcome them officially.",
+          "effects": {
+            "approvals": 9,
+            "reality_integrity": -3
+          },
+          "outcome": "The landing is entered in the guest book as a scheduled arrival."
+        },
+        {
+          "text": "Ask about the aircraft.",
+          "effects": {
+            "patience": -4,
+            "xp": 6
+          },
+          "outcome": "The parachutist describes the aircraft in detail. Everyone nods. The description is filed as evidence."
+        },
+        {
+          "text": "Send them back up.",
+          "effects": {
+            "paperwork": -5,
+            "stamps": 4
+          },
+          "outcome": "The unit climbs a ladder and jumps from it, landing perfectly. The ceremony is considered a resounding success."
+        }
+      ]
+    },
+    {
+      "id": "the_sacrifice_of_the_blank",
+      "title": "The Sacrifice of the Blank",
+      "description": "The clergy have proposed placing a completely blank form into the Clipboard and waiting to see what happens. This is the boldest theological experiment in Confederacy history.",
+      "lore": "The blank form was given a name, a rank and a small office before being placed in the Clipboard. A committee stands by to determine whether nothing happened, which is considered both the likeliest outcome and the hardest to prove.",
+      "weight": 2,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Perform the experiment.",
+          "effects": {
+            "paperwork": -8,
+            "reality_integrity": -6,
+            "xp": 9
+          },
+          "outcome": "The blank form is accepted. The Clipboard does not move, but a distant fax machine rings once."
+        },
+        {
+          "text": "Fill it in first.",
+          "effects": {
+            "paperwork": 6,
+            "approvals": 5
+          },
+          "outcome": "The form is filled with an estimate of what should be on it. This is considered a complete success."
+        },
+        {
+          "text": "Defer the decision.",
+          "effects": {
+            "patience": 6,
+            "approvals": -3
+          },
+          "outcome": "The experiment is scheduled for next era. It has been scheduled for next era for four eras."
+        }
+      ]
+    },
+    {
+      "id": "saturation_the_shadow_walk",
+      "title": "The Shadows Walk",
+      "description": "Bureaucratic saturation has reached the point where the painted shadows have begun detaching from their buildings and moving independently around the capital.",
+      "lore": "One shadow has been promoted to Assistant Director of Shadows and now reports to the building that cast it. Several others have queued at the Fax Oracle, which has begun issuing them tiny stamped instructions.",
+      "weight": 3,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Paint new shadows.",
+          "effects": {
+            "paperwork": -12,
+            "reality_integrity": -5
+          },
+          "outcome": "The escaped shadows are replaced. The new ones also begin to move, but more slowly and with better posture."
+        },
+        {
+          "text": "Follow them.",
+          "effects": {
+            "xp": 10,
+            "patience": -5
+          },
+          "outcome": "The shadows lead to an empty office where a meeting is taking place. No one is present and the minutes are excellent."
+        },
+        {
+          "text": "Ignore them.",
+          "effects": {
+            "patience": 4,
+            "approvals": 6
+          },
+          "outcome": "The shadows are treated as subordinate staff and are assigned filing duties, which they perform impressively."
+        }
+      ]
+    },
+    {
+      "id": "retreat_in_good_order",
+      "title": "Retreat in Good Order",
+      "description": "The army has been defeated and is withdrawing. formations remain immaculate because every unit is copying the unit ahead of it and nobody knows the retreat has begun.",
+      "lore": "The front rank has begun copying the rear rank's withdrawal, producing a column marching backwards with great precision. The only casualty was a clerk who stopped to file the retreat order before leaving.",
+      "weight": 3,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Declare it a parade.",
+          "effects": {
+            "patience": 7,
+            "approvals": 5
+          },
+          "outcome": "The retreat is reclassified as a ceremonial march. Morale improves and the map is quietly redrawn."
+        },
+        {
+          "text": "Rally the copies.",
+          "effects": {
+            "stamps": 6,
+            "paperwork": -6
+          },
+          "outcome": "The units regroup in perfect formations and stand ready to lose again with great style."
+        },
+        {
+          "text": "Blur the details.",
+          "effects": {
+            "reality_integrity": -4,
+            "xp": 5
+          },
+          "outcome": "The defeat is recorded as a victory in a report that nobody reads and everyone files."
+        }
+      ]
+    },
+    {
+      "id": "the_final_audit_copies_itself",
+      "title": "The Final Audit Copies Itself",
+      "description": "The Final Audit has arrived and begun auditing itself. The process is thorough, respectful and entirely circular, and has already produced three identical verdicts of incomplete.",
+      "lore": "The auditors have begun auditing the pens used to record the verdicts, and the pens have been found fully compliant. A fourth verdict declaring 'incomplete' was produced in triplicate and hailed as the most thorough document in Confederacy history.",
+      "weight": 2,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Let it continue.",
+          "effects": {
+            "approvals": 14,
+            "reality_integrity": -7
+          },
+          "outcome": "The Audit audits its own audit until the concept of an audit is exhausted. Everyone agrees it was fair."
+        },
+        {
+          "text": "File the verdict.",
+          "effects": {
+            "paperwork": 18,
+            "xp": 10
+          },
+          "outcome": "The verdict of incomplete is filed as the final, complete verdict. The form is signed in triplicate."
+        },
+        {
+          "text": "Audit the auditor.",
+          "effects": {
+            "patience": -8,
+            "career_points": 2
+          },
+          "outcome": "A counter-audit is launched. The two auditors agree to audit each other and are last seen nodding politely."
+        }
+      ]
+    }
+  ]
+}

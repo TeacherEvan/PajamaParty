@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "id": "missions",
+  "name": "Missions of the Real-Time Continent",
+  "description": "Twelve objectives the simulation can plausibly track without needing a cutscene. Every mission is measured in seconds and events, not turns: kills, buildings placed, stamps filed, replicas completed, hexes explored, seasons survived, and technologies researched. Rewards are paid out in the standard seven resources, usually after a form is filed.",
+  "entries": [
+    {
+      "id": "first_filing",
+      "name": "First Filing",
+      "objective": "stamps_filed",
+      "target_count": 5,
+      "reward": {
+        "paperwork": 20
+      },
+      "unlock_condition": "none",
+      "description": "Stamp five documents. They need not be important; they need only be stamped.",
+      "tone": "deadpan",
+      "lore": "Every career begins with a single impression. This mission exists to teach new clerks that the stamp is real, the paper is real, and the approval is whatever the stamp says it is. Completion grants a small allowance of paperwork and the quiet confidence of someone who has filed something without being asked.",
+      "kind": "stamp"
+    },
+    {
+      "id": "cubicle_cluster",
+      "name": "A Cluster of Cubicles",
+      "objective": "buildings_placed",
+      "target_count": 3,
+      "reward": {
+        "paperwork": 30,
+        "approvals": 2
+      },
+      "unlock_condition": "first_filing",
+      "description": "Place three buildings on the map, preferably adjacent so that nobody has to walk far between meetings.",
+      "tone": "slapstick",
+      "lore": "The institution's expansion policy is to place one cubicle, then another cubicle beside it, and then a third cubicle to hold the meeting about the first two. This mission formalizes that policy. Surveyors note that three buildings constitute a district, four constitute a committee, and five constitute a problem.",
+      "kind": "building"
+    },
+    {
+      "id": "edge_of_the_map",
+      "name": "Edge of the Map",
+      "objective": "hexes_explored",
+      "target_count": 10,
+      "reward": {
+        "xp": 5,
+        "paperwork": 10
+      },
+      "unlock_condition": "none",
+      "description": "Explore ten previously unseen hexes. The map will not comment on this, though it has been known to file complaints.",
+      "tone": "deadpan",
+      "lore": "Exploration is the act of discovering terrain that was already on the map but had not been approved for looking at. Ten hexes is considered a thorough survey by the standards of the Office of Minimal Effort, which notes that the other one hundred and seven hexes are presumably rumours.",
+      "kind": "explore"
+    },
+    {
+      "id": "paperwork_purge",
+      "name": "Paperwork Purge",
+      "objective": "kills",
+      "target_count": 10,
+      "reward": {
+        "xp": 6
+      },
+      "unlock_condition": "first_filing",
+      "description": "Defeat ten hostile creatures. Neutral fauna do not take this personally; they are simply in the way of a more efficient filing system.",
+      "tone": "slapstick",
+      "lore": "A purge is any reduction in the number of things that require forms. Ten creatures is enough to clear a sector, assuming they do not reproduce while you are filling out the victory report. Field reports indicate that Fax Swarms specifically do reproduce while you are filling out the victory report.",
+      "kind": "kill"
+    },
+    {
+      "id": "replica_run",
+      "name": "Replica Run",
+      "objective": "replicas_completed",
+      "target_count": 3,
+      "reward": {
+        "career_points": 5,
+        "paperwork": 15
+      },
+      "unlock_condition": "cubicle_cluster",
+      "description": "Complete three replicas. A replica is a copy that is close enough to be accepted and different enough to be noticed only by an auditor.",
+      "tone": "surreal",
+      "lore": "Replication is the institution's answer to the question of how to be in two meetings at once. A completed replica is indistinguishable from its source for administrative purposes, which is the only purpose that counts. Three replicas are enough to staff a small department and hold a vote in which the result is known in advance.",
+      "kind": "replica"
+    },
+    {
+      "id": "stamp_typhoon",
+      "name": "Stamp Typhoon",
+      "objective": "stamps_filed",
+      "target_count": 25,
+      "reward": {
+        "stamps": 12,
+        "approvals": 4
+      },
+      "unlock_condition": "first_filing",
+      "description": "File twenty-five stamps in a single match. Quantity is the goal; legibility is a separate department.",
+      "tone": "slapstick",
+      "lore": "At twenty-five stamps, the arm begins to tire and the impression quality drops. The institution has ruled that a faint stamp is still a stamp, provided it was made with the correct amount of enthusiasm. Typhoon conditions are declared whenever a clerk stamps faster than the paperwork can arrive, a state that is considered ideal in most regional offices.",
+      "kind": "stamp"
+    },
+    {
+      "id": "seasonal_turn",
+      "name": "A Turn of the Season",
+      "objective": "seasons_survived",
+      "target_count": 1,
+      "reward": {
+        "patience": 12,
+        "xp": 3
+      },
+      "unlock_condition": "edge_of_the_map",
+      "description": "Survive one full season. Survival means continuing to exist while the calendar changes its mind about what day it is.",
+      "tone": "deadpan",
+      "lore": "Seasons are measured in ticks, and ticks are measured in the time it takes a clerk to say 'just one more form.' Surviving one season is a real achievement, because most seasons are designed to be survived rather than enjoyed. The reward is patience, which is the resource most commonly spent on surviving the next one.",
+      "kind": "season"
+    },
+    {
+      "id": "tech_dabbler",
+      "name": "Technologically Literate",
+      "objective": "technologies_researched",
+      "target_count": 2,
+      "reward": {
+        "approvals": 6,
+        "xp": 4
+      },
+      "unlock_condition": "cubicle_cluster",
+      "description": "Research two technologies. Nobody will ask what they do, only whether the requisition forms were completed.",
+      "tone": "deadpan",
+      "lore": "Two technologies is the point at which a clerk becomes dangerous: they now know two ways to avoid a decision instead of one. The first is usually Procedural Delegation; the second is usually a meeting. Research rewards are paid only after the completion form is stamped, which is itself a technology.",
+      "kind": "technology"
+    },
+    {
+      "id": "archive_expansion",
+      "name": "Expansion of the Archive",
+      "objective": "buildings_placed",
+      "target_count": 8,
+      "reward": {
+        "paperwork": 50,
+        "career_points": 4
+      },
+      "unlock_condition": "replica_run",
+      "description": "Place eight buildings. Eight is the number at which a district becomes a campus and a campus becomes a matter for a committee.",
+      "tone": "slapstick",
+      "lore": "The archive expands by absorption: one building becomes two, two become a corridor, and the corridor becomes a department with its own letterhead. At eight buildings, the campus is considered self-governing and begins referring to itself in the plural. Construction crews are advised to leave one hex free for the inevitable meeting room.",
+      "kind": "building"
+    },
+    {
+      "id": "survivor_of_frost",
+      "name": "Survivor of the Frost",
+      "objective": "seasons_survived",
+      "target_count": 4,
+      "reward": {
+        "reality_integrity": 8,
+        "patience": 10
+      },
+      "unlock_condition": "seasonal_turn",
+      "description": "Survive all four seasons, including Eternal Review Frost, during which seconds must be requisitioned before they may be spent.",
+      "tone": "surreal",
+      "lore": "To survive four seasons is to have been an intern, an auditor, a drought victim, and a witness to the suspension of Tuesday, all within one administrative year. The reward is reality integrity, which is carefully measured and returned in a sealed envelope. Veterans of the Frost rarely speak of it, except in the mandatory debriefing, which continue indefinitely.",
+      "kind": "season"
+    },
+    {
+      "id": "full_curriculum",
+      "name": "The Full Curriculum",
+      "objective": "technologies_researched",
+      "target_count": 12,
+      "reward": {
+        "career_points": 20,
+        "xp": 15
+      },
+      "unlock_condition": "tech_dabbler",
+      "description": "Research all twelve technologies, from Procedural Delegation to Self-Auditing Reality, and receive the promotion that has been pending since the first one.",
+      "tone": "surreal",
+      "lore": "Completing the full curriculum grants a promotion to a title so long it requires its own filing cabinet. The graduate is now qualified to approve anything, including the curriculum, which they immediately do. Their first act is to schedule a meeting about what to do with all this authority, and their second is to delegate the meeting to themselves.",
+      "kind": "technology"
+    },
+    {
+      "id": "legendary_bureaucrat",
+      "name": "Legendary Bureaucrat",
+      "objective": "kills",
+      "target_count": 50,
+      "reward": {
+        "career_points": 15,
+        "reality_integrity": 5
+      },
+      "unlock_condition": "paperwork_purge",
+      "description": "Defeat fifty hostile creatures in one match. Command will describe this as decisive leadership and file it under routine administration.",
+      "tone": "slapstick",
+      "lore": "Fifty is the number at which the institution stops calling you an employee and starts calling you a department. The title of Legendary Bureaucrat comes with a corner office, a larger stamp, and the responsibility to attend every meeting you have ever scheduled. Most recipients accept the promotion, then spend the rest of the match looking for a form that will let them leave.",
+      "kind": "kill"
+    }
+  ]
+}

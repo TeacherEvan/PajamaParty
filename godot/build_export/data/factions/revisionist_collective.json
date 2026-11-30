@@ -1,0 +1,773 @@
+{
+  "schema_version": 2,
+  "id": "revisionist_collective",
+  "name": "The Revisionist Collective",
+  "epithet": "The Archive of What We Have Decided Happened",
+  "motto": "It Was Always Like This, Starting Yesterday",
+  "capital": "Archive City (currently located wherever the current edition says it is)",
+  "signature_mechanic": "Spend paperwork and approvals to amend recent turns, retroactively undoing damage, recalculating bonuses and reclassifying defeats at the cost of reality_integrity.",
+  "sigils": ["⟲", "▤", "✎", "⌛"],
+  "tone_tags": ["deadpan", "slapstick", "surreal"],
+  "lore": {
+    "origin": "The Collective was founded when a junior archivist corrected a typo in the official history of a minor border incident and discovered the correction meant the incident had never happened. Its participants were informed they had been reassigned to a training exercise that had also never happened. Within a week, the archive had issued Edition 2, in which it had always been the archive. Edition 2 has since been superseded nine thousand times.",
+    "deity_or_principle": "They serve The Current Edition, a document that is never wrong because it is rewritten whenever reality raises an objection. Its margins contain footnotes referring to footnotes that have not yet been written. The only serious heresy is citing an older edition out loud, an offence known as 'dated speech' and treated with quiet concern.",
+    "military_doctrine": "Historians outrank generals. A historian can win a battle by filing the official account of it before the battle begins, then listing the casualties as draft material. The army's signature manoeuvre is the retroactive advance, in which troops arrive at a position they have not yet left and are decorated for it.",
+    "economy": "The economy runs on reprints. Yesterday's resources are recalled, corrected, and reissued at a modest administrative profit. A province that produces a great deal of paperwork is rewarded with another edition of itself, which produces slightly more paperwork.",
+    "relationship_to_time": "Time is a document with revision history. The past is editable until it is published, and publication is postponed indefinitely. Tuesday has been removed from the current edition; anyone who remembers it is asked to submit a memory correction form in triplicate.",
+    "signature_absurdity": "Their capital has been in eleven different places, all of them simultaneously correct. The current edition states it was always in the Ink Marshes. The Ink Marshes have been asked to confirm this and have declined to comment."
+  },
+  "resources": {
+    "paperwork": "The paper on which the past is printed, corrected, reprinted, and quietly shredded.",
+    "approvals": "Signatures authorising the new version of yesterday. Nothing is true without them.",
+    "patience": "How long the public will tolerate the phrase 'as previously established'.",
+    "career_points": "Historian seniority, earned by being the first to cite the newest edition.",
+    "reality_integrity": "How much of the timeline still agrees with itself. Low values cause Tuesdays to overlap and generals to doubt their own births."
+  },
+  "traits": [
+    {
+      "id": "patch_notes_are_law",
+      "name": "Patch Notes Are Law",
+      "effect": "At the start of each era, amend one event from the last three turns. All bonuses, losses and territorial changes from it are recalculated.",
+      "tone": "deadpan",
+      "lore": "The patch notes are read aloud at dawn with the same gravity as a declaration of war. Nobody is permitted to point out that the previous patch notes said something else."
+    },
+    {
+      "id": "defeat_never_happened",
+      "name": "Yesterday's Defeat Never Happened",
+      "effect": "After losing a battle, 40% chance the loss is reclassified as a training exercise. All lost units return at full HP with no memory of the defeat.",
+      "tone": "slapstick",
+      "lore": "The survivors of reclassified defeats are famously cheerful. They often salute the very enemy that destroyed them, having been told they were merely observing drills."
+    },
+    {
+      "id": "historian_supremacy",
+      "name": "Historian Supremacy",
+      "effect": "Historians function as siege units and can capture a tile by writing about it in the past tense.",
+      "tone": "deadpan",
+      "lore": "A general may hold a hill with artillery; a historian need only write 'the hill was ours'. The hill has never successfully appealed."
+    },
+    {
+      "id": "capital_was_always_elsewhere",
+      "name": "Capital Was Always Elsewhere",
+      "effect": "Your capital relocates retroactively each turn. Enemies attacking the former site find an empty field and a plaque reading 'never here'.",
+      "tone": "surreal",
+      "lore": "The capital has moved eleven times without anything being physically carried. Cartographers resolve this by drawing a small arrow that says 'assume'."
+    },
+    {
+      "id": "footnote_cascade",
+      "name": "Footnote Cascade",
+      "effect": "Each citation grants 1 paperwork but costs 1 reality_integrity. At zero integrity, all your units are certain they have always won.",
+      "tone": "slapstick",
+      "lore": "Footnote forty-seven cites footnote forty-eight, which was added to support footnote forty-seven. The circle is considered 'a robust evidentiary structure'."
+    }
+  ],
+  "buildings": [
+    {
+      "id": "ministry_of_current_editions",
+      "name": "Ministry of Current Editions",
+      "tier": 1,
+      "cost": {"paperwork": 40, "approvals": 2},
+      "produces": {"paperwork": 5, "approvals": 2},
+      "effects": ["+1 paperwork per turn for each edition published this era", "Older editions must be stored where nobody can cite them"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Anchor building: place it centrally so every later correction appears to have originated here.",
+      "animation_hooks": ["pages shuffle", "edition number ticks up", "clerk denies earlier version"],
+      "tone": "deadpan",
+      "lore": "The Ministry publishes a new edition every morning at six. Yesterday's edition is declared a draft on the strength of a single comma, and its readers are issued corrected memories."
+    },
+    {
+      "id": "archive_of_revised_yesterdays",
+      "name": "Archive of Revised Yesterdays",
+      "tier": 1,
+      "cost": {"paperwork": 35, "reality_integrity": 1},
+      "produces": {"paperwork": 3, "reality_integrity": -1},
+      "effects": ["Undo up to 3 damage on a friendly building per turn", "Any damage undone here is described as 'a printing error'"],
+      "hex_footprint": 1,
+      "blueprint_hint": "Keep it one tile behind the front line so recent defeats can be corrected before they are widely discussed.",
+      "animation_hooks": ["shelves slide", "ink blots reverse", "guard forgets an attack"],
+      "tone": "surreal",
+      "lore": "The archive holds every version of every yesterday, including several that were never printed. Librarians are instructed to avoid the section marked 'Tuesdays, withdrawn'."
+    },
+    {
+      "id": "correction_press",
+      "name": "Correction Press",
+      "tier": 2,
+      "cost": {"paperwork": 70, "approvals": 3},
+      "produces": {"paperwork": 6, "career_points": 2},
+      "effects": ["Unlocks retcon abilities for historians", "Each press run adds +1 paperwork but -1 reality_integrity"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Place adjacent to the Ministry so corrected history needs only a short walk to become official.",
+      "animation_hooks": ["rollers thunder", "headline changes mid-print", "ink refuses to dry"],
+      "tone": "slapstick",
+      "lore": "The press runs so fast that an edition can be printed, disproved, and reprinted before the ink is dry. The ink has requested a slower schedule."
+    },
+    {
+      "id": "footnote_foundry",
+      "name": "Footnote Foundry",
+      "tier": 2,
+      "cost": {"paperwork": 60, "career_points": 2},
+      "produces": {"paperwork": 4, "career_points": 2},
+      "effects": ["+2 defence for units with an active citation", "Each footnote grants 1 paperwork and costs 1 reality_integrity"],
+      "hex_footprint": 1,
+      "blueprint_hint": "Build near your historians so their citations have a short route to the front page.",
+      "animation_hooks": ["superscript pops", "brackets multiply", "page numbers argue"],
+      "tone": "deadpan",
+      "lore": "It forges footnotes in small, perfectly argued batches. Footnote 9,001 is rumoured to prove the existence of footnotes 9,000 and 9,002 simultaneously."
+    },
+    {
+      "id": "chronology_court",
+      "name": "Chronology Court",
+      "tier": 2,
+      "cost": {"paperwork": 80, "approvals": 4},
+      "produces": {"approvals": 4, "patience": -2},
+      "effects": ["Disputes about what happened are resolved by whoever cites the newest edition", "Enemy units in range lose 1 attack while uncertain of the date"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Place on a contested border so both sides can argue about the battle while it is still being fought.",
+      "animation_hooks": ["gavel strikes", "calendar pages fly", "witness forgets testimony"],
+      "tone": "slapstick",
+      "lore": "The court has never reached a verdict, because a verdict would require choosing an edition and then stopping. Proceedings are adjourned to last week."
+    },
+    {
+      "id": "museum_of_things_that_never_happened",
+      "name": "Museum of Things That Never Happened",
+      "tier": 3,
+      "cost": {"paperwork": 110, "career_points": 4},
+      "produces": {"career_points": 4, "paperwork": 3},
+      "effects": ["Enemy units viewing their own defeat exhibit lose 2 attack", "Captured territory is displayed here and declared always to have been yours"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Place where marching enemies will see it. The exhibits are arranged to be visible from the battlefield.",
+      "animation_hooks": ["enemy stops to read", "plaque rewrites itself", "guide smiles too much"],
+      "tone": "surreal",
+      "lore": "Its greatest exhibit is a diorama of a battle that is currently being fought. Visitors complain that the smoke is late. The curator assures them it is historically accurate."
+    },
+    {
+      "id": "retroactive_barracks",
+      "name": "Retroactive Barracks",
+      "tier": 2,
+      "cost": {"paperwork": 75, "approvals": 2},
+      "produces": {"xp": 4, "paperwork": 2},
+      "effects": ["New units start with 4 xp and a service record from a war that has not occurred", "Units produced here cannot be credited to a specific enlistment date"],
+      "hex_footprint": 1,
+      "blueprint_hint": "Place beside the Archive so recruits can be given a past before they are given a uniform.",
+      "animation_hooks": ["boot prints appear backwards", "roll call answers early", "medals self-attach"],
+      "tone": "slapstick",
+      "lore": "Recruits arrive already decorated. A recent intake was awarded a medal for a campaign that will begin in eight turns, and is taking the matter very seriously."
+    },
+    {
+      "id": "index_of_forgotten_tuesdays",
+      "name": "Index of Forgotten Tuesdays",
+      "tier": 3,
+      "cost": {"paperwork": 120, "reality_integrity": 2},
+      "produces": {"reality_integrity": 2, "paperwork": 4},
+      "effects": ["Units that remember nothing gain +2 movement", "Removed days may be restored once per era at a cost of 3 approvals"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Build at the edge of your territory where the missing days can be stored without causing overlap.",
+      "animation_hooks": ["calendar hiccup", "day card flutters out", "nobody notices"],
+      "tone": "surreal",
+      "lore": "The index contains four hundred and twelve Tuesdays, all formally withdrawn. They are kept in alphabetical order, which is difficult because they are all named Tuesday."
+    },
+    {
+      "id": "department_of_preemptive_apologies",
+      "name": "Department of Preemptive Apologies",
+      "tier": 3,
+      "cost": {"paperwork": 100, "approvals": 6},
+      "produces": {"approvals": 5, "patience": 3},
+      "effects": ["Apologise for future actions; enemy units deal -1 damage for two turns", "The apology becomes binding retroactively after the action occurs"],
+      "hex_footprint": 1,
+      "blueprint_hint": "Place behind your lines so apologies can be delivered before any unfortunate incident is formally denied.",
+      "animation_hooks": ["envelope floats", "enemy lowers weapon politely", "clerk winces"],
+      "tone": "deadpan",
+      "lore": "The department has apologised for eleven atrocities that have not yet been committed. It is currently drafting a warm note about next spring."
+    },
+    {
+      "id": "perpetual_erratum",
+      "name": "Perpetual Erratum",
+      "tier": 3,
+      "cost": {"paperwork": 140, "reality_integrity": 3},
+      "produces": {"paperwork": 10, "reality_integrity": 1},
+      "effects": ["Each turn, amend one of your own previous orders", "+10% capture speed on tiles whose history has been recently corrected"],
+      "hex_footprint": 2,
+      "blueprint_hint": "Capstone: place near the Correction Press so the errata can keep up with the editions they correct.",
+      "animation_hooks": ["notice nailed up", "notice amended", "notice amended again"],
+      "tone": "surreal",
+      "lore": "The erratum corrects the edition, which corrects the previous erratum, which corrects the edition again. The building's own construction date has been revised nineteen times today."
+    }
+  ],
+  "units": [
+    {
+      "id": "field_archivist",
+      "name": "Field Archivist",
+      "role": "infantry",
+      "cost": {"paperwork": 12},
+      "stats": {"hp": 32, "attack": 5, "defense": 7, "move": 2, "upkeep": 1, "headcount": 2},
+      "ability": {"name": "Correct the Record", "description": "Once per battle, undo the last damage instance on an adjacent friendly unit and describe it as a misprint."},
+      "counters": ["support", "siege"],
+      "countered_by": ["airborne", "heavy"],
+      "animation_hooks": ["eraser swipe", "page turns back"],
+      "tone": "deadpan",
+      "lore": "Carries a satchel of corrected receipts and a pencil sharp enough to alter the past. Has never admitted to being present at a defeat."
+    },
+    {
+      "id": "footnote_clerk",
+      "name": "Footnote Clerk",
+      "role": "support",
+      "cost": {"paperwork": 18, "career_points": 1},
+      "stats": {"hp": 24, "attack": 3, "defense": 8, "move": 2, "upkeep": 2, "headcount": 1},
+      "ability": {"name": "Cite Appendix", "description": "Grant an ally +2 defence and 1 paperwork by citing an appendix that was added this morning."},
+      "counters": ["infantry"],
+      "countered_by": ["recon", "airborne"],
+      "animation_hooks": ["superscript leap", "tiny bracket shield"],
+      "tone": "slapstick",
+      "lore": "Can footnote anything, including the ground. The ground has begun to wonder whether it actually exists."
+    },
+    {
+      "id": "revisionist_historian",
+      "name": "Revisionist Historian",
+      "role": "siege",
+      "cost": {"paperwork": 90, "approvals": 5, "career_points": 4},
+      "stats": {"hp": 80, "attack": 22, "defense": 12, "move": 1, "upkeep": 5, "headcount": 1},
+      "ability": {"name": "Retcon Battle", "description": "Rewrite the result of a battle from the last three turns. Losses become victories and fallen units are restored, at a cost of 3 reality_integrity."},
+      "counters": ["heavy", "siege", "leader"],
+      "countered_by": ["airborne", "recon"],
+      "animation_hooks": ["ink reversal", "casualty list shrinks", "general applauds"],
+      "tone": "surreal",
+      "lore": "The most powerful unit in the army. Outmatches artillery by writing a short, well-sourced paragraph and then refusing to discuss editions."
+    },
+    {
+      "id": "index_runner",
+      "name": "Index Runner",
+      "role": "recon",
+      "cost": {"paperwork": 20},
+      "stats": {"hp": 23, "attack": 4, "defense": 4, "move": 4, "upkeep": 1, "headcount": 1},
+      "ability": {"name": "Next Week's Index", "description": "Reveal hidden enemies by reading next week's index, then report where they were last Tuesday."},
+      "counters": ["recon", "airborne"],
+      "countered_by": ["heavy"],
+      "animation_hooks": ["page-flutter sprint", "finger points ahead"],
+      "tone": "slapstick",
+      "lore": "Has never been late, because lateness was removed from the current edition. Arrives at appointments before they are scheduled."
+    },
+    {
+      "id": "erratum_drone",
+      "name": "Erratum Drone",
+      "role": "airborne",
+      "cost": {"paperwork": 26, "approvals": 1},
+      "stats": {"hp": 21, "attack": 7, "defense": 3, "move": 5, "upkeep": 2, "headcount": 1},
+      "ability": {"name": "Correction Slip", "description": "Drop a slip that rewrites an enemy order into a delivery note. The enemy unit wastes a turn checking the paperwork."},
+      "counters": ["siege", "infantry"],
+      "countered_by": ["airborne", "support"],
+      "animation_hooks": ["slips rain down", "orders go blank"],
+      "tone": "deadpan",
+      "lore": "Carries three thousand correction slips, none of which correct the drone's own flight path. It has never once arrived where it intended."
+    },
+    {
+      "id": "general_never_born",
+      "name": "The General Who Was Never Born",
+      "role": "heavy",
+      "cost": {"paperwork": 70, "reality_integrity": 2},
+      "stats": {"hp": 98, "attack": 18, "defense": 14, "move": 1, "upkeep": 4, "headcount": 1},
+      "ability": {"name": "Never Exist", "description": "Cannot be targeted until an enemy writes a birth record for you. Writing one costs them 2 paperwork and is considered impolite."},
+      "counters": ["infantry", "support", "heavy"],
+      "countered_by": ["siege", "leader"],
+      "animation_hooks": ["portrait fades in", "salute from nowhere"],
+      "tone": "surreal",
+      "lore": "Has commanded every campaign in the current edition despite having no entry in any registry. His birthday is celebrated quietly and cannot be located."
+    },
+    {
+      "id": "tuesday_enforcement_officer",
+      "name": "Tuesday Enforcement Officer",
+      "role": "infantry",
+      "cost": {"paperwork": 16, "patience": 1},
+      "stats": {"hp": 36, "attack": 8, "defense": 6, "move": 3, "upkeep": 1, "headcount": 2},
+      "ability": {"name": "Enforce Tuesday", "description": "Restore one removed day for a turn. All friendly units gain +2 move and a faint sense of obligation."},
+      "counters": ["infantry", "recon"],
+      "countered_by": ["heavy", "siege"],
+      "animation_hooks": ["calendar snaps back", "officer checks watch"],
+      "tone": "slapstick",
+      "lore": "Tasked with enforcing the existence of a day that officially does not exist. Carries a warrant nobody will sign and a very loud whistle."
+    },
+    {
+      "id": "version_control_golem",
+      "name": "Version Control Golem",
+      "role": "heavy",
+      "cost": {"paperwork": 55, "approvals": 2},
+      "stats": {"hp": 88, "attack": 16, "defense": 15, "move": 1, "upkeep": 3, "headcount": 1},
+      "ability": {"name": "Revert", "description": "Return to an earlier, more flattering stat block for two turns, then discover that the earlier version was also a draft."},
+      "counters": ["heavy", "infantry"],
+      "countered_by": ["siege", "airborne"],
+      "animation_hooks": ["rollback shudder", "armour reconstructs"],
+      "tone": "deadpan",
+      "lore": "Built from the salvaged chassis of a predecessor that was retroactively never built. It remembers being scrapped with great fondness."
+    },
+    {
+      "id": "oral_tradition_choir",
+      "name": "Oral Tradition Choir",
+      "role": "support",
+      "cost": {"paperwork": 30, "career_points": 2},
+      "stats": {"hp": 46, "attack": 4, "defense": 9, "move": 2, "upkeep": 2, "headcount": 5},
+      "ability": {"name": "Sing the New Version", "description": "Heal 7 HP on nearby allies by declaring their wounds a rumour spread by an older edition."},
+      "counters": ["support", "infantry"],
+      "countered_by": ["siege", "airborne"],
+      "animation_hooks": ["harmony rises", "bandages unwrap"],
+      "tone": "surreal",
+      "lore": "Sings the official account in four parts. The bass section has been written out of the edition but continues to attend rehearsals."
+    },
+    {
+      "id": "chief_editor_of_reality",
+      "name": "The Chief Editor of Reality",
+      "role": "leader",
+      "cost": {"paperwork": 190, "approvals": 10, "career_points": 6},
+      "stats": {"hp": 155, "attack": 23, "defense": 19, "move": 2, "upkeep": 8, "headcount": 1},
+      "ability": {"name": "Publish", "description": "Apply the current patch notes to the whole battlefield. All allies gain +2 attack; reality_integrity drops by 2 and the previous draft is denied."},
+      "counters": ["leader", "siege"],
+      "countered_by": ["airborne", "recon"],
+      "animation_hooks": ["red pencil raised", "battlefield repaginated"],
+      "tone": "deadpan",
+      "lore": "Has final authority over what occurred. Has never once admitted to making a mistake, having corrected the record before the mistake was committed."
+    }
+  ],
+  "heroes": [
+    {
+      "id": "editor_of_yesterday",
+      "name": "The Editor of Yesterday",
+      "title": "Keeper of the Current Edition",
+      "branches": [
+        {
+          "name": "Corrections",
+          "abilities": [
+            {"name": "Blue Pencil", "description": "Strike one enemy attack from the record before it lands, restoring the target to full HP."},
+            {"name": "Recall Edition", "description": "Restore an older version of a friendly unit's stats for two turns, despite all copies having been shredded."}
+          ]
+        },
+        {
+          "name": "Footnotes",
+          "abilities": [
+            {"name": "Add a Citation", "description": "Gain 3 paperwork and 1 career_points, then note that the gain has always been true."},
+            {"name": "Circular Reference", "description": "Confuse an enemy hero for one turn by citing a footnote that cites itself."}
+          ]
+        },
+        {
+          "name": "Publication",
+          "abilities": [
+            {"name": "Morning Edition", "description": "Publish a new edition of the battlefield, renewing all friendly buffs and erasing one enemy buff."},
+            {"name": "Withdraw the Record", "description": "Remove the last turn from the official account. Territory held then is still considered yours."}
+          ]
+        }
+      ],
+      "items": [
+        {"name": "The Red Pencil of Revision", "description": "Strikes out any single event, including events that have not yet occurred."},
+        {"name": "Master Copy, Edition 9001", "description": "The only correct version of history. It is replaced every morning and is never wrong twice in the same way."}
+      ],
+      "death_flavor": "Died in a previous edition. The current edition reports that he is visiting his mother and will return when the footnotes are sorted.",
+      "tone": "deadpan",
+      "lore": "Arrives before the battles he covers and leaves after they have been corrected. Carries a pencil, a stopwatch, and a small notebook labelled 'things that must not be written down'."
+    },
+    {
+      "id": "archivist_who_was_always_right",
+      "name": "The Archivist Who Was Always Right",
+      "title": "Curator of Events Not Yet Denied",
+      "branches": [
+        {
+          "name": "Indexing",
+          "abilities": [
+            {"name": "File Under Victory", "description": "Reclassify a lost tile as a victory in waiting. It is returned to you at the end of the turn."},
+            {"name": "Cross-Reference", "description": "Link two unrelated battles so damage to one is treated as a clerical error in the other."}
+          ]
+        },
+        {
+          "name": "Futures",
+          "abilities": [
+            {"name": "Next Tuesday", "description": "Borrow a day from the future, granting all allies +1 move and creating a scheduling complaint."},
+            {"name": "Advance Review", "description": "Read the enemy's next order and issue a correction before they have written it."}
+          ]
+        },
+        {
+          "name": "Denial",
+          "abilities": [
+            {"name": "Never Happened", "description": "Remove one enemy hero from the current edition for a turn. Their troops continue saluting the empty space."},
+            {"name": "Official Ignorance", "description": "Declare a battlefield feature nonexistent. It remains visible but is no longer considered to be there."}
+          ]
+        }
+      ],
+      "items": [
+        {"name": "Index Card from Next Tuesday", "description": "Lists everyone who will be present at a meeting that has been cancelled retroactively."},
+        {"name": "Stamp reading ALWAYS WAS", "description": "Turns any recent change into an ancient fact. The ink is still wet, which nobody is permitted to mention."}
+      ],
+      "death_flavor": "His death was removed from the record before it occurred. He continues to attend meetings and has been promoted twice since.",
+      "tone": "surreal",
+      "lore": "Has never been wrong in any edition, which is achieved by checking which edition is current shortly after making any statement."
+    }
+  ],
+  "agenda_cards": [
+    {
+      "id": "push_the_patch_notes",
+      "name": "Push the Patch Notes",
+      "tier": 1,
+      "shipment_delay_seconds": 20,
+      "effect": "Rewrite one buff from the previous turn and gain 3 paperwork.",
+      "tone": "deadpan",
+      "lore": "The patch notes announce that yesterday's defeat was intended behaviour. Players who reported it as a bug are sent a form apologising for their expectations."
+    },
+    {
+      "id": "recall_yesterday_victory",
+      "name": "Recall Yesterday's Victory",
+      "tier": 1,
+      "shipment_delay_seconds": 30,
+      "effect": "Gain 5 approvals and 2 career_points; lose 1 reality_integrity.",
+      "tone": "slapstick",
+      "lore": "A victory is recalled and replaced with a more agreeable one. The parade route is adjusted while the parade is already on the street."
+    },
+    {
+      "id": "issue_edition_9002",
+      "name": "Issue Edition 9002",
+      "tier": 1,
+      "shipment_delay_seconds": 25,
+      "effect": "Gain 8 paperwork; all earlier editions become inadmissible evidence.",
+      "tone": "deadpan",
+      "lore": "Edition 9002 is identical to 9001 except for a footnote saying it is identical. This is considered a substantial improvement."
+    },
+    {
+      "id": "footnote_the_whole_army",
+      "name": "Footnote the Whole Army",
+      "tier": 2,
+      "shipment_delay_seconds": 15,
+      "effect": "All units gain +2 defence for one turn; gain 1 paperwork per unit and lose 2 reality_integrity.",
+      "tone": "slapstick",
+      "lore": "Every soldier receives a superscript number. Nobody knows what it refers to, but the enemy stops firing out of respect for academia."
+    },
+    {
+      "id": "move_capital_retroactively",
+      "name": "Move the Capital Retroactively",
+      "tier": 2,
+      "shipment_delay_seconds": 40,
+      "effect": "Relocate your capital one tile to any previously owned position; enemies there lose their attack this turn.",
+      "tone": "surreal",
+      "lore": "The capital moves without anything being carried. A family arrives for a scheduled audience and finds only a plaque saying they were never expected."
+    },
+    {
+      "id": "retire_tuesday",
+      "name": "Retire Tuesday",
+      "tier": 2,
+      "shipment_delay_seconds": 35,
+      "effect": "Remove a day from the calendar: gain 4 patience and 2 paperwork, lose 2 reality_integrity.",
+      "tone": "surreal",
+      "lore": "Tuesday is thanked for its service and given a small pension. All meetings scheduled for it are declared to have always happened on Wednesday."
+    },
+    {
+      "id": "correct_a_typo_in_the_battle",
+      "name": "Correct a Typo in the Battle",
+      "tier": 2,
+      "shipment_delay_seconds": 20,
+      "effect": "Undo the last 5 damage taken by a friendly unit and describe it as a printing error.",
+      "tone": "slapstick",
+      "lore": "A single misplaced comma restored three battalions. The comma has since been removed from the alphabet pending review."
+    },
+    {
+      "id": "commission_an_official_account",
+      "name": "Commission an Official Account",
+      "tier": 3,
+      "shipment_delay_seconds": 45,
+      "effect": "Gain 6 career_points and 5 approvals; your last battle is rewritten as a decisive victory.",
+      "tone": "deadpan",
+      "lore": "The official account is nine volumes long and concludes that the battle was won before anyone thought to fight it. The enemy receives a copy and is asked to agree."
+    },
+    {
+      "id": "reindex_the_archive",
+      "name": "Reindex the Archive",
+      "tier": 3,
+      "shipment_delay_seconds": 50,
+      "effect": "Gain 10 paperwork; reveal the last three enemy moves as historical facts.",
+      "tone": "deadpan",
+      "lore": "The archive is reindexed overnight. Everything is now filed under the wrong letter, which is corrected in a supplement issued before dawn."
+    },
+    {
+      "id": "publish_final_draft_of_war",
+      "name": "Publish the Final Draft of the War",
+      "tier": 3,
+      "shipment_delay_seconds": 60,
+      "effect": "Declare the current battlefield state final: +3 attack for all units, but no further amendments for two eras.",
+      "tone": "surreal",
+      "lore": "The war is declared finished in writing. Fighting continues, but is now classified as a rehearsal for a war that has concluded."
+    }
+  ],
+  "events": [
+    {
+      "id": "tuesday_retconned_out",
+      "title": "Tuesday Has Been Retconned Out",
+      "description": "The current edition contains no Tuesday. All appointments formerly scheduled for it have been moved to Wednesday and then back again. A citizen has produced a diary entry from a Tuesday and has been charged with dated speech.",
+      "lore": "The retired Tuesday was granted a pension of three cancelled meetings and an office that does not exist. It sends a thank-you note every week, always dated Wednesday.",
+      "weight": 10,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Accept the new calendar and file the diary as fiction.", "effects": {"paperwork": 15, "patience": -4}, "outcome": "Tuesday is formally retired. Everyone agrees it was always a slow day and is relieved to be rid of it."},
+        {"text": "Restore Tuesday at great administrative cost.", "effects": {"paperwork": -18, "reality_integrity": 3}, "outcome": "Tuesday returns for one day. It is immediately overbooked and withdrawn again by evening."},
+        {"text": "Rename Wednesday to Tuesday.", "effects": {"reality_integrity": -3, "career_points": 5}, "outcome": "Wednesday objects. Both days now claim the same appointments and are litigating in the Chronology Court."}
+      ]
+    },
+    {
+      "id": "battle_edited_while_fought",
+      "title": "A Battle Being Edited While It Is Fought",
+      "description": "Historians have begun annotating the battle in real time. A charge that failed eleven minutes ago has been rewritten as a successful withdrawal. The units involved are unsure whether to keep charging or applaud.",
+      "lore": "A squad rewritten mid-charge now salutes its own footnote before advancing. The historian's pencil has been promoted to brigadier and is considering a run for the Ministry.",
+      "weight": 9,
+      "trigger": "combat_won",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Let the historians finish the account.", "effects": {"career_points": 6, "reality_integrity": -3}, "outcome": "The battle ends in a documented victory. The enemy is informed they participated in a training exercise and leaves quietly."},
+        {"text": "Order the army to fight the real battle.", "effects": {"patience": 5, "approvals": -3}, "outcome": "For six minutes, reality and the official account disagree. Nobody is permitted to describe what happened."},
+        {"text": "Edit the battle yourself, live.", "effects": {"paperwork": -12, "career_points": 3}, "outcome": "You rewrite the current charge as a victory. The troops win, but are now confused about which direction victory faces."}
+      ]
+    },
+    {
+      "id": "event_general_never_born",
+      "title": "A General Who Was Never Born",
+      "description": "A general has arrived to take command. Registry records show no birth, childhood, or previous employment, but an impressive number of victories. He explains that his mother is currently being written.",
+      "lore": "His mother is on her fourth draft and has requested a less disappointing middle name. At roll call, his troops answer on his behalf and have been promoted for it.",
+      "weight": 8,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Accept his command without records.", "effects": {"career_points": 4, "reality_integrity": -2}, "outcome": "He wins three battles by being impossible to target. His mother is finished in time for the victory dinner."},
+        {"text": "Demand a birth certificate.", "effects": {"paperwork": 14, "patience": -5}, "outcome": "A certificate is produced, dated tomorrow. The general is now six hours old and deeply respected."},
+        {"text": "File him under 'pending' and ignore him.", "effects": {"approvals": 3, "patience": 4}, "outcome": "He continues to issue orders from a filing cabinet. The army obeys, because the cabinet outranks everyone."}
+      ]
+    },
+    {
+      "id": "capital_always_elsewhere",
+      "title": "The Capital Was Always in the Ink Marshes",
+      "description": "The current edition states that the capital has always been located in the Ink Marshes. The previous eleven editions stated otherwise. A delegation has been sent to inform the marshes, which are currently underwater and unavailable for comment.",
+      "lore": "A delegation of cartographers found the marshes freshly drained and furious about the flag. The plaque reading 'never here' has itself been moved three times and is now certain it belongs somewhere else.",
+      "weight": 8,
+      "trigger": "era_advance",
+      "tone": "deadpan",
+      "choices": [
+        {"text": "Move all government functions there at once.", "effects": {"paperwork": -20, "approvals": 4}, "outcome": "The marshes accept their new status and immediately request drainage, a flag, and a larger army."},
+        {"text": "Declare the old capital a museum.", "effects": {"career_points": 4, "patience": 3}, "outcome": "Visitors tour the empty government buildings and are told they are seeing the capital as it never was."},
+        {"text": "Publish an edition with both capitals.", "effects": {"reality_integrity": -2, "paperwork": 12}, "outcome": "The empire now has two capitals, each insisting the other is a administrative error."}
+      ]
+    },
+    {
+      "id": "defeat_reclassified",
+      "title": "Yesterday's Defeat Reclassified as a Training Exercise",
+      "description": "A crushing defeat has been reclassified as a scheduled drill. The fallen have been restored to their units and informed they performed 'very credibly'. The enemy has received a certificate of participation.",
+      "lore": "The certificate is printed on the back of the casualty list, which has been reprinted as an attendance sheet. A restored soldier has begun thanking the enemy in writing for the 'instructive drill' and is awaiting a reply.",
+      "weight": 9,
+      "trigger": "combat_won",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Accept the reclassification.", "effects": {"paperwork": 10, "patience": 6}, "outcome": "Morale soars. The restored units salute the enemy, who are confused but flattered by the certificate."},
+        {"text": "Insist on recording the loss honestly.", "effects": {"reality_integrity": 2, "career_points": -3}, "outcome": "The honest record is filed and immediately declared libellous against the army. You are asked to rewrite it."},
+        {"text": "Reclassify it twice for extra credit.", "effects": {"career_points": 5, "reality_integrity": -3}, "outcome": "The drill was itself a drill. Every soldier now holds two medals for the same non-event."}
+      ]
+    },
+    {
+      "id": "patch_notes_contradict",
+      "title": "The Patch Notes Contradict Themselves",
+      "description": "Today's patch notes say historians may not change the past. The footnote to that line says historians may change the past. The footnote was added by a historian during the reading of the patch notes.",
+      "lore": "The footnote's author was promoted for outstanding initiative and demoted by the main text in the same breath. Both versions of his job title are currently being paid.",
+      "weight": 8,
+      "trigger": "era_advance",
+      "tone": "deadpan",
+      "choices": [
+        {"text": "Enforce the main text.", "effects": {"approvals": 5, "career_points": -4}, "outcome": "All historians are briefly powerless. Within an hour, a new edition restores them with back pay."},
+        {"text": "Enforce the footnote.", "effects": {"paperwork": 15, "reality_integrity": -2}, "outcome": "The past is changed so that the footnote was always the main text. The contradiction was removed retroactively."},
+        {"text": "Publish a clarification.", "effects": {"paperwork": -10, "patience": 4}, "outcome": "The clarification contradicts both. It is declared the clearest document in imperial history."}
+      ]
+    },
+    {
+      "id": "historian_outtranks_general",
+      "title": "A Historian Outtranks the Chain of Command",
+      "description": "A historian has issued a correction to a general's battle plan, changing the outcome before the plan is executed. The general objects, then discovers the objection has already been edited out of the record.",
+      "lore": "The objection survives only as a footnote to a footnote, where it reads 'see above' in his own handwriting. His troops have started citing him instead of saluting, and he has begun to enjoy it.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Back the historian completely.", "effects": {"career_points": 5, "approvals": -2}, "outcome": "The general is demoted to a footnote. His former troops are unsure whether to salute or cite him."},
+        {"text": "Back the general.", "effects": {"patience": 5, "reality_integrity": -2}, "outcome": "The historian is sent to the archive. The battle plan fails exactly as originally written and everyone pretends it was a success."},
+        {"text": "Promote both to the same rank.", "effects": {"paperwork": 12, "career_points": 2}, "outcome": "Neither will defer to the other. The army is now governed by a memo that nobody can find."}
+      ]
+    },
+    {
+      "id": "museum_acquires_future_event",
+      "title": "The Museum Acquires an Event That Has Not Happened",
+      "description": "A new wing has opened containing artefacts from a victory scheduled for next month. The exhibits include a trophy, a signed surrender, and a cake that is still baking. Curators insist the acquisition is complete.",
+      "lore": "The cake has been placed in a climate-controlled case and is now older than the victory it depicts. The surrender was signed with a pen that has not yet been manufactured, which the curator calls 'provenance'.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Display the future victory now.", "effects": {"patience": 5, "career_points": 3}, "outcome": "The army sees the exhibit and fights with the confidence of units who have already won. The cake arrives on time."},
+        {"text": "Return everything to the future.", "effects": {"reality_integrity": 2, "paperwork": -8}, "outcome": "The trophy vanishes. The surrender document un-signs itself. The cake is still warm somewhere."},
+        {"text": "Declare the museum the site of the victory.", "effects": {"approvals": 4, "reality_integrity": -2}, "outcome": "The battle is relocated to the gift shop. The enemy is given a tour and asked not to make a scene."}
+      ]
+    },
+    {
+      "id": "footnote_cites_itself",
+      "title": "Footnote Forty-Seven Refers to Itself",
+      "description": "Footnote forty-seven has begun citing footnote forty-seven. Legal has ruled this 'sufficiently sourced'. A second footnote has been added to confirm the first, and it also cites itself.",
+      "lore": "The circular footnote has started citing itself in the future tense and is expecting a reply. Legal has further ruled the circle 'legally indistinguishable from a straight line'.",
+      "weight": 8,
+      "trigger": "saturation_high",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Accept the circular citation.", "effects": {"paperwork": 12, "career_points": 4, "reality_integrity": -2}, "outcome": "Any claim supported by the footnote becomes unquestionable. Historians begin using it for everything."},
+        {"text": "Add a footnote to resolve it.", "effects": {"paperwork": -10, "patience": -3}, "outcome": "Footnote forty-eight cites forty-seven, which now cites forty-eight. The circle is praised for its elegance."},
+        {"text": "Delete both footnotes.", "effects": {"reality_integrity": 3, "approvals": -3}, "outcome": "The main text is suddenly unsupported. It is declared true anyway, on the authority of a blank margin."}
+      ]
+    },
+    {
+      "id": "enemy_wins_then_told_they_didnt",
+      "title": "The Enemy Wins, Then Is Told They Didn't",
+      "description": "The enemy has won a clear victory and occupied your forward position. A historian has issued a short correction stating the position was never actually lost. The enemy commander is reading it twice.",
+      "lore": "The enemy commander has begun annotating his own triumph in the margin with the word 'allegedly'. His soldiers still salute the occupied position, which is now officially a scenic overlook.",
+      "weight": 9,
+      "trigger": "combat_won",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Stand firm on the correction.", "effects": {"reality_integrity": -3, "career_points": 5}, "outcome": "The position returns to you. The enemy withdraws, protesting that they are 'still in the building'."},
+        {"text": "Concede privately, deny publicly.", "effects": {"paperwork": 10, "patience": 4}, "outcome": "Two accounts circulate. The public believes the denial. The enemy believes the concession and is now confusingly grateful."},
+        {"text": "Invite them to correct the record themselves.", "effects": {"approvals": 4, "reality_integrity": -1}, "outcome": "The enemy edits their own victory into a defeat. They request a medal for sportsmanship, which is granted."}
+      ]
+    },
+    {
+      "id": "court_adjourns_to_last_week",
+      "title": "The Chronology Court Adjourns to Last Week",
+      "description": "A dispute over when the war began has been adjourned to last week. The lawyers have arrived early. The judge has asked for a transcript of a session that has not yet been held and has been handed one.",
+      "lore": "The bailiff has been instructed to escort a witness who was not subpoenaed until tomorrow and was last seen in the future. The stenographer is transcribing a silence that occurred yesterday.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Proceed with the future transcript.", "effects": {"career_points": 4, "paperwork": 8}, "outcome": "The ruling is issued before the argument. Everyone agrees this saves a great deal of time."},
+        {"text": "Demand a transcript from an older edition.", "effects": {"reality_integrity": 2, "approvals": -3}, "outcome": "The older transcript says the war has not started. Court recesses until it does."},
+        {"text": "Declare the court a permanent session.", "effects": {"patience": -8, "career_points": 6}, "outcome": "The court now sits in all weeks at once. Nobody can leave, because leaving has been reclassified as arriving."}
+      ]
+    },
+    {
+      "id": "erratum_for_an_erratum",
+      "title": "An Erratum Issued for an Erratum",
+      "description": "A correction to a correction has corrected the correction. The original error has been restored for balance. The Ministry insists the final text is clearer, although it is now three paragraphs of 'see above'.",
+      "lore": "The 'see above' paragraphs have begun referring to each other, so the document now ends three pages before it begins. A junior clerk who tried to read it aloud was corrected mid-sentence.",
+      "weight": 8,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {"text": "Publish the corrected correction.", "effects": {"paperwork": 14, "approvals": 3}, "outcome": "Everything is now wrong in a consistent way, which the Ministry calls 'a stable timeline'."},
+        {"text": "Revert to the first version.", "effects": {"reality_integrity": 2, "career_points": -2}, "outcome": "The first version was also an erratum. Historians are quietly thrilled by the depth of the archive."},
+        {"text": "Replace everything with 'see above'.", "effects": {"paperwork": -8, "patience": 5}, "outcome": "All official documents now point upward. The sky has been asked to clarify and has declined."}
+      ]
+    },
+    {
+      "id": "editors_coffee_was_always_cold",
+      "title": "The Chief Editor's Coffee Was Always Cold",
+      "description": "An assistant has corrected the temperature of the Chief Editor's coffee in the official account. It was hot. The new edition says it was always cold. The Chief Editor has been drinking it happily for six years without noticing.",
+      "lore": "The Chief Editor keeps a thermometer in the record, but it was also edited and now reads 'traditional'. His assistant has been promoted to Keeper of Beverage History and takes the role far too seriously.",
+      "weight": 6,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Keep the coffee cold.", "effects": {"patience": 4, "career_points": 3}, "outcome": "The Chief Editor praises the new warmth of the cold coffee. Nobody corrects him."},
+        {"text": "Restore the hot coffee.", "effects": {"reality_integrity": 2, "paperwork": -6}, "outcome": "For one morning, the truth is served steaming. The Chief Editor calls it 'an unsettling innovation'."},
+        {"text": "Issue an edition where coffee has no temperature.", "effects": {"paperwork": 12, "reality_integrity": -2}, "outcome": "Beverages across the empire lose all thermal properties. The Ministry of Warmth is dissolved and then re-formed."}
+      ]
+    },
+    {
+      "id": "index_misplaced",
+      "title": "The Index of Forgotten Tuesdays Is Misplaced",
+      "description": "The index containing four hundred and twelve withdrawn Tuesdays has gone missing. It was last seen being used as a coaster. The archive cannot search for it because searching requires an index.",
+      "lore": "The coaster has been promoted to Acting Index and has begun filing Tuesdays under 'liquids'. A search party has been dispatched to look for the search party.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Rebuild the index from memory.", "effects": {"paperwork": 18, "patience": -4}, "outcome": "The new index contains six hundred Tuesdays, most of which are invented and all of which are official."},
+        {"text": "Declare Tuesday never existed at all.", "effects": {"reality_integrity": -3, "career_points": 5}, "outcome": "All Tuesday-dependent events are moved to a day that is 'structurally similar'. Calendars across the empire surrender."},
+        {"text": "Ask the coaster.", "effects": {"reality_integrity": 1, "patience": 3}, "outcome": "The coaster confirms it has been holding Tuesdays all along and requests a raise."}
+      ]
+    },
+    {
+      "id": "unit_reports_early",
+      "title": "A Unit Reports for Duty Three Years Early",
+      "description": "A recruit has arrived for a campaign that will begin in three years. Their uniform is still in production and their medal has not been designed. The barracks has accepted them because their paperwork is impeccable.",
+      "lore": "The uniform has been designed, retired, and reissued as a historical costume. Their medal arrived before they did and has already been presented twice.",
+      "weight": 7,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Deploy them immediately.", "effects": {"paperwork": -10, "career_points": 4}, "outcome": "They fight with the knowledge of a veteran and the equipment of a draft. Both are declared sufficient."},
+        {"text": "Send them back to the future.", "effects": {"reality_integrity": 2, "patience": 4}, "outcome": "They return with a note saying the campaign was a success. The note is filed as evidence."},
+        {"text": "Promote them for punctuality.", "effects": {"career_points": 5, "approvals": -2}, "outcome": "They are now a general in a war that has not begun. Their subordinates will be assigned retroactively."}
+      ]
+    },
+    {
+      "id": "parade_before_battle",
+      "title": "The Victory Parade Is Moved to Before the Battle",
+      "description": "To save time, the victory parade has been scheduled before the battle. The marching bands are ready. The troops have not yet won, but the official account says they have, so the distinction is considered procedural.",
+      "lore": "The band has learned a victory tune for a battle that has not been scheduled and plays it with great confidence. The elephants have filed a formal complaint about the route's chronology.",
+      "weight": 6,
+      "trigger": "combat_won",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Hold the parade as planned.", "effects": {"patience": 6, "approvals": -2}, "outcome": "The battle begins mid-parade. Both sides pause for the drums, then resume, with your troops noticeably inspired."},
+        {"text": "Move it back after the battle.", "effects": {"paperwork": 10, "patience": -3}, "outcome": "The parade is held later. The route has changed four times, and the elephants refuse to follow it."},
+        {"text": "Hold both parades.", "effects": {"career_points": 4, "reality_integrity": -2}, "outcome": "Two parades are held for one victory. The second one is considered the original and the first is withdrawn."}
+      ]
+    },
+    {
+      "id": "official_story_needs_story",
+      "title": "The Official Story Requires an Official Story",
+      "description": "The official account of the war refers to a second official account, which has not been written. A historian has been assigned to write the history of the missing history. It is already 300 pages long and mostly footnotes.",
+      "lore": "The footnotes have been subcontracted to a historian who does not yet exist. Page three hundred is a single footnote directing the reader to page three hundred and one.",
+      "weight": 7,
+      "trigger": "saturation_high",
+      "tone": "deadpan",
+      "choices": [
+        {"text": "Commission the missing account.", "effects": {"paperwork": 20, "career_points": 3}, "outcome": "The account is published and immediately requires an account of its publication. The cycle is declared 'self-sustaining'."},
+        {"text": "Declare the missing account unnecessary.", "effects": {"approvals": 4, "reality_integrity": -1}, "outcome": "The reference is deleted. The main account now cites nothing and is considered more authoritative for it."},
+        {"text": "Replace all accounts with a single sentence.", "effects": {"paperwork": -12, "patience": 6}, "outcome": "The sentence is 'we won'. It is entered into every edition thereafter and is never questioned again."}
+      ]
+    },
+    {
+      "id": "master_copy_blank",
+      "title": "Someone Found the Master Copy and It's Blank",
+      "description": "The Master Copy of history has been located. Every page is empty. Scholars are divided between those who believe history has been completed and those who believe it has not started. The Chief Editor has asked for a pen.",
+      "lore": "The pen ran out instantly, which has been recorded as the first entry in the new edition. A scholar has declared the blankness a masterpiece and published a nine-hundred-page commentary on it.",
+      "weight": 6,
+      "trigger": "boss_defeated",
+      "tone": "surreal",
+      "choices": [
+        {"text": "Write the war into the blank pages.", "effects": {"career_points": 6, "reality_integrity": -3}, "outcome": "The war is written in one afternoon. Reality catches up over the following three turns and complains."},
+        {"text": "Declare the blankness intentional.", "effects": {"approvals": 5, "patience": 5}, "outcome": "History is now a minimalist work. All battles are declared 'spiritually won' and no further records are required."},
+        {"text": "Publish the blank pages as a new edition.", "effects": {"paperwork": 15, "reality_integrity": -2}, "outcome": "Edition 9002 is distributed. Everyone agrees it contains everything that matters."}
+      ]
+    },
+    {
+      "id": "too_many_versions_of_one_battle",
+      "title": "Too Many Versions of the Same Battle",
+      "description": "The archive now holds fourteen thousand accounts of one battle, each contradicting the last. The historians have begun fighting each other over which version is official. The battle itself is still waiting for permission to continue.",
+      "lore": "Still waiting, the battle has begun filing its own competing account. Two historians have already been promoted for refuting it with a version they wrote this morning.",
+      "weight": 9,
+      "trigger": "saturation_high",
+      "tone": "slapstick",
+      "choices": [
+        {"text": "Choose the longest account as official.", "effects": {"paperwork": 25, "career_points": 4}, "outcome": "The official version runs to nine volumes. Nobody reads it, so it cannot be disputed."},
+        {"text": "Choose the shortest account.", "effects": {"patience": 6, "reality_integrity": 1}, "outcome": "The official account is one word: 'won'. The lost detail is donated to a museum."},
+        {"text": "Publish all of them.", "effects": {"paperwork": -15, "reality_integrity": -3}, "outcome": "Fourteen thousand editions circulate. Every soldier now believes a different version and salutes accordingly."}
+      ]
+    },
+    {
+      "id": "final_draft_final_again",
+      "title": "The Final Draft Is Declared Final for the Sixth Time",
+      "description": "The Chief Editor has declared the final draft final. A seventh draft has already been prepared in case the sixth was insufficiently final. The archivists are asking whether the seventh must be declared final before it can replace the sixth.",
+      "lore": "The Final Draft has been enthroned and now hears confessions from lower editions, which it absolves on condition they never be cited. The seventh has begun drafting an eighth to confirm that the finality was final.",
+      "weight": 6,
+      "trigger": "boss_defeated",
+      "tone": "deadpan",
+      "choices": [
+        {"text": "Declare the seventh draft final.", "effects": {"approvals": 6, "paperwork": -10}, "outcome": "The seventh is final. An eighth is commissioned to confirm the seventh's finality. The war is considered concluded."},
+        {"text": "Freeze the sixth draft forever.", "effects": {"reality_integrity": 2, "career_points": -3}, "outcome": "History stops changing for one full turn. The population finds this deeply unsettling and requests an edition."},
+        {"text": "Declare all drafts final simultaneously.", "effects": {"paperwork": 18, "reality_integrity": -3}, "outcome": "All seven drafts are now canon. The war is won seven times in seven different ways, each equally official."}
+      ]
+    }
+  ]
+}

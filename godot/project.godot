@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+
+config/name="Prince Parody - Phase 1 Codex"
+config/description="Phase 1 deliverable: data + codex only. Real-time parody strategy game; no simulation yet."
+run/main_scene="res://scenes/map.tscn"
+config/features=PackedStringArray("4.2")
+
+[autoload]
+
+FactionDatabase="*res://autoload/faction_database.gd"
+MetaProgress="*res://autoload/meta_progress.gd"
+AudioDirector="*res://autoload/audio_director.gd"
+
+[display]
+
+display/window/size/viewport_width=1280
+display/window/size/viewport_height=720
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

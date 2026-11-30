@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "id": "wildlife",
+  "name": "Neutral Fauna of the MASSIVE Map",
+  "description": "Ten hostile-but-neutral creatures that roam the continent independently of any faction. They are not aligned with anyone, do not negotiate, and are frequently more administratively competent than the players. Threat runs from 1 (annoying) to 5 (career-ending). Drops are expressed in the seven standard resource keys.",
+  "entries": [
+    {
+      "id": "stamp_golem_herd",
+      "name": "Stamp Golem Herd",
+      "habitat_biomes": ["rubber_jungle", "filing_wastes"],
+      "threat": 3,
+      "drops": { "stamps": 8, "paperwork": 5 },
+      "behavior": "Moves as a herd of heavy red figures, each one a rubber stamp given limbs and a purpose. When threatened, the herd forms a line and approves the ground it is standing on.",
+      "tone": "slapstick",
+      "description": "A herd of stamp golems grazing on blank forms, slow, polite, and impossible to reason with once they have begun a stamp.",
+      "lore": "Stamp Golems are born when a rubber stamp is left in the sun too long and develops a sense of purpose. They graze on blank forms and travel in herds of six to twelve, led by the oldest and least legible. When a herd approves the ground, the ground remains approved for several hours, which is useful to anyone planning to build there and confusing to anyone planning to dig. Golems are slow, polite, and carry the faint smell of a fresh impression."
+    },
+    {
+      "id": "fax_swarm",
+      "name": "Fax Swarm",
+      "habitat_biomes": ["meeting_marsh", "filing_wastes"],
+      "threat": 2,
+      "drops": { "paperwork": 6, "xp": 3 },
+      "behavior": "Migrates in a noisy formation, emits a single piercing tone, and covers a target in overlapping transmissions until the target is buried in almost-copies of the same memo.",
+      "tone": "slapstick",
+      "description": "A cloud of transmitted pages that descends on a sector in ruled lines and leaves behind a document that is almost a copy of the original.",
+      "lore": "No one has identified a leader Fax, and the swarm denies having one. It attacks by sending the same page repeatedly, each transmission slightly less legible than the last. Creatures that survive a Fax Swarm report that the final page is always blank except for the words PLEASE CONFIRM RECEIPT. Confirming receipt is widely considered how the swarm finds you."
+    },
+    {
+      "id": "meeting_minotaur",
+      "name": "Meeting Minotaur",
+      "habitat_biomes": ["meeting_marsh"],
+      "threat": 5,
+      "drops": { "approvals": 6, "career_points": 5 },
+      "behavior": "Holds the centre of the Marsh with a whiteboard maze of its own design. Charges any unit that tries to leave before the action items are assigned, and rotates the whiteboard to trap them in a loop.",
+      "tone": "surreal",
+      "description": "A senior creature of considerable title and no clear department, forever mid-quarterly-review at the heart of the Meeting Marsh.",
+      "lore": "The Meeting Minotaur has occupied the centre of the Marsh since the first quarterly review and has never been observed leaving. Its maze is drawn entirely in dry-erase marker and rearranges itself whenever someone claims to have found the exit. Units who escape report that the Minotaur called after them with one final question, which they have been carrying ever since."
+    },
+    {
+      "id": "coffee_machine_beast",
+      "name": "Coffee Machine Beast",
+      "habitat_biomes": ["watercooler_oasis"],
+      "threat": 1,
+      "drops": { "patience": 5, "xp": 2 },
+      "behavior": "Stands patiently beside the cooler until a unit approaches, then dispenses one cup of lukewarm encouragement and follows it around for the rest of the match, offering advice nobody requested.",
+      "tone": "slapstick",
+      "description": "A squat, humming appliance that has appointed itself Assistant Vice President of Morale. Harmless, persistent, and capable of flooding a hex with coffee if startled.",
+      "lore": "The Coffee Machine Beast was never issued a requisition form and cannot be removed for lack of one. It has surrounded itself with a small circle of clerks who believe it gives excellent counsel, though all of its counsel is the same sentence about taking a short break. It is the only creature on the map that will voluntarily follow a player unit, which it does at a respectful distance, holding a mug."
+    },
+    {
+      "id": "paper_moth",
+      "name": "Paper Moth",
+      "habitat_biomes": ["filing_wastes", "watercooler_oasis"],
+      "threat": 2,
+      "drops": { "paperwork": 4, "xp": 2 },
+      "behavior": "Flutters toward the nearest stack of loose forms, settles on the top sheet, and eats the margins in a perfect straight line while the document remains technically intact.",
+      "tone": "deadpan",
+      "description": "A pale, flat moth whose wings are printed with lined paper. It consumes only the blank space on forms, which is the only part nobody was using.",
+      "lore": "Paper Moths are drawn to the smell of freshly filed paperwork and can be found in every drawer that was closed incorrectly. They never eat the words, only the margins, so a form that has been thoroughly chewed is still valid and considerably easier to read. Clerks consider them good luck. The Requisition Office considers them an unauthorized form of document reduction and has filed a complaint that is currently being eaten."
+    },
+    {
+      "id": "ink_slug",
+      "name": "Ink Slug",
+      "habitat_biomes": ["ink_marshes"],
+      "threat": 2,
+      "drops": { "paperwork": 4, "xp": 2 },
+      "behavior": "Drifts through the marshes absorbing loose documents, swelling until it visibly contains a filing cabinet, then bursts in a purple splash when a unit gets too close.",
+      "tone": "slapstick",
+      "lore": "Ink Slugs are drawn to unsigned forms, which they digest slowly and imperfectly. A slug that has swallowed a particularly important requisition can be identified by the shape of the form pressing against its side. When it bursts, the form is recovered, soaked, and technically still valid, which is considered a satisfactory outcome by everyone except the unit that has to stamp it."
+    },
+    {
+      "id": "rubber_chicken",
+      "name": "Rubber Chicken",
+      "habitat_biomes": ["rubber_jungle"],
+      "threat": 3,
+      "drops": { "stamps": 5, "patience": 2 },
+      "behavior": "Coils silently around a stamp-bearing vine and launches itself at passing units, tangling them in elastic loops before dabbing them with a stamp it had no license to use.",
+      "tone": "slapstick",
+      "lore": "The Rubber Chicken is the jungle's primary means of enforcing its own rules. It has no eyes that anyone can find, but reacts instantly to the sound of an unauthorized stamp. Its coils are springy and its bite leaves a red impression that fades after twenty minutes, by which time the damage to your dignity is permanent. Jungle guides advise never complimenting a chicken; it takes compliments as a challenge."
+    },
+    {
+      "id": "filing_cabinet_crawler",
+      "name": "Filing Cabinet Crawler",
+      "habitat_biomes": ["filing_wastes", "meeting_marsh"],
+      "threat": 3,
+      "drops": { "paperwork": 10, "stamps": 2 },
+      "behavior": "Stalks on twelve drawer-legs, bends low, and files whatever it is looking at into itself, demanding one stamp for the privilege of getting it back.",
+      "tone": "deadpan",
+      "lore": "The Filing Cabinet Crawler is a piece of office furniture that evolved legs and a strong sense of ownership. It will file any object placed in front of it, but insists on one stamp per retrieval and will not accept a promise. Units who pay get their object back, slightly folded; units who refuse are filed anyway and billed retroactively. Several Crawlers have formed a cartel and maintain a published retrieval rate that changes every eleven seconds."
+    },
+    {
+      "id": "tuesday_ghost",
+      "name": "Tuesday Ghost",
+      "habitat_biomes": ["watercooler_oasis", "meeting_marsh"],
+      "threat": 5,
+      "drops": { "reality_integrity": -3, "patience": 6 },
+      "behavior": "Flutters between calendars in the suspended light of Tuesday, settling on a unit and rewriting the date of everything that unit has done. Stamps touched by the ghost simply stop agreeing with the form.",
+      "tone": "surreal",
+      "description": "A pale figure that appears only when Tuesday is under review and vanishes the moment anyone tries to confirm what day it is.",
+      "lore": "The Tuesday Ghost is the rarest creature on the continent. Its outline is printed with a grid of small, unreadable dates, and its presence causes every document in a hex to become retroactive. Villages visited by a Tuesday Ghost wake to find their records in perfect order and their memories filed under a name nobody recognizes. It is the most destructive, because it attacks the past rather than the present."
+    },
+    {
+      "id": "approval_hound",
+      "name": "Approval Hound",
+      "habitat_biomes": ["filing_wastes", "watercooler_oasis"],
+      "threat": 4,
+      "drops": { "approvals": 4, "xp": 5 },
+      "behavior": "Tracks units by the paper they have left behind, corners them with a series of increasingly specific questions, and refuses to leave until a receipt is produced for every action taken.",
+      "tone": "deadpan",
+      "lore": "Approval Hounds are lean, grey, and unblinking. They do not bite; they ask for documentation, and the documentation they ask for is always the one thing a unit cannot have kept. A unit cornered by an Approval Hound will be held in place until the missing receipt is either found or invented. Hounds are known to circle a base for hours, waiting patiently for someone to misplace a single approval."
+    }
+  ]
+}

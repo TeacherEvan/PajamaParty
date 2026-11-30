@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "id": "biomes",
+  "name": "Hex Continents of the Paperwork Hegemony",
+  "description": "Five terrain types for a real-time strategy map. Each biome produces a resource, changes how units move or fight in real time, and can occasionally do something that should not be possible. Palettes are provided as Godot-friendly hex colours.",
+  "entries": [
+    {
+      "id": "filing_wastes",
+      "name": "Filing Wastes",
+      "description": "An endless grey desert of overflowing cabinets, loose manila folders, and the wind that reorganizes them into arrangements nobody requested. The horizon is a wall of drawers. Somewhere in there is the file you need, currently being filed by someone else.",
+      "resource_node": {
+        "name": "Orphaned Case File",
+        "yields": {
+          "paperwork": 6
+        },
+        "respawn_seconds": 18,
+        "harvest_rule": "A unit must stand still for 2 seconds to open a drawer; most drawers are empty and the rest contain a referral to another drawer."
+      },
+      "environmental_rule": "Loose paper reduces unit move speed by 20%. Every 30 seconds of real-time play a gust reshuffles the terrain, re-randomising nearby resource nodes and occasionally swapping two units' positions without warning.",
+      "visual_palette": {
+        "ground": "#C9BFA6",
+        "accent": "#8A7350",
+        "highlight": "#E8DCC0",
+        "hazard": "#4A3B2A"
+      },
+      "slapstick_hazard": "A clerk trips over an untied file string, dumps four hundred documents down a stairwell, and spends three seconds re-alphabetising them while an enemy unit walks politely past.",
+      "surreal_event": "A drawer opens onto last Tuesday. Anything filed there this turn is retroactively already approved, including things that have not been written yet.",
+      "lore": "The Wastes were created when the Ministry of Red Tape ran out of building and decided that the paperwork could simply be outside. Cartographers mark it as uninhabited, which is untrue but convenient. Explorers who go too deep report hearing the sound of a stamp, though there is no stamp and no hand to hold it. The soil is mostly paper and a small amount of regret."
+    },
+    {
+      "id": "ink_marshes",
+      "name": "Ink Marshes",
+      "description": "A glossy purple wetland of overflowing inkwells, saturated blotters, and puddles that reflect documents that do not exist. The air smells faintly of a deadline. Nothing here dries, including the arguments.",
+      "resource_node": {
+        "name": "Inkwell Bloom",
+        "yields": {
+          "paperwork": 3,
+          "stamps": 1
+        },
+        "respawn_seconds": 24,
+        "harvest_rule": "Harvesting soaks the unit's stamps, giving 1 free stamp on the next approval at the cost of a visible stain that lasts 20 seconds."
+      },
+      "environmental_rule": "Standing ink slows units by 35% and stains them; stained units cannot be promoted until they visit a Watercooler Oasis. Ink creeps one hex toward the nearest stationary unit every 20 seconds of real-time play.",
+      "visual_palette": {
+        "ground": "#3B2C5A",
+        "accent": "#6D4AA7",
+        "highlight": "#B9A3E0",
+        "hazard": "#1B1530"
+      },
+      "slapstick_hazard": "A clerk slips on a fresh ink slick, face-plants into an open ledger, and stands up with a valid signature they did not authorize and cannot explain.",
+      "surreal_event": "The ink starts spelling out the name of a form that has not been invented yet. Reading the whole name grants xp but drains patience, and the form becomes mandatory the following turn.",
+      "lore": "The Marshes are fed by a leak in the Great Filing Cabinet that no one is allowed to fix without a work order. The work order is stored in the Marshes. Local wildlife consists of fountain pens that migrate in formation and a single extremely confident blotter. Villages here have been built on layers of rejected signatures, and every one of them is legally binding."
+    },
+    {
+      "id": "rubber_jungle",
+      "name": "Rubber Jungle",
+      "description": "A dense green tangle of elastic ferns, spring-loaded vines, and approval stamps growing on trees like fruit. The canopy bounces. The ground bounces. Morale bounces, mostly downward.",
+      "resource_node": {
+        "name": "Stamp Rubber Vine",
+        "yields": {
+          "stamps": 4
+        },
+        "respawn_seconds": 15,
+        "harvest_rule": "Harvesting requires a running jump; failed jumps launch the unit into an adjacent hex and cost 2 patience."
+      },
+      "environmental_rule": "Vines catapult units forward 2 hexes every 20 seconds of real-time play. Units launched this way arrive with 1 less patience, because their dignity was left behind in the undergrowth.",
+      "visual_palette": {
+        "ground": "#2F6B4F",
+        "accent": "#4FA374",
+        "highlight": "#E0B341",
+        "hazard": "#1C3D2E"
+      },
+      "slapstick_hazard": "A clerk bounces off a rubber fern through a superior's office window, salutes mid-flight, and is promoted for initiative before landing in a pot of ink.",
+      "surreal_event": "The jungle begins stamping itself. Every vine grows a small hand holding an approval stamp, and by turn's end the terrain has approved its own existence twice.",
+      "lore": "The Jungle is where the Requisition Office sends anything it does not want to look at. It grows three percent larger each audit and has begun to enclose two provinces and a regional director. The fruit is a stamp that only works when nobody is watching. Survival tips from the field guide: do not grab the vines, do not compliment the vines, and never accept a stamp offered by a vine."
+    },
+    {
+      "id": "meeting_marsh",
+      "name": "Meeting Marsh",
+      "description": "A lukewarm swamp of ergonomic chairs, projector screens, and whiteboards someone forgot to erase. Shallow water reflects the faces of people who have agreed to circle back. Nothing sinks, but everything stalls.",
+      "resource_node": {
+        "name": "Standing Agenda Node",
+        "yields": {
+          "approvals": 2,
+          "career_points": 1
+        },
+        "respawn_seconds": 40,
+        "harvest_rule": "A unit must attend a 3-second stand-up before harvesting; if three or more units attend together, the stand-up becomes a quarterly review."
+      },
+      "environmental_rule": "Units entering the Marsh are held for 3 seconds before they may move again. Groups of 3 or more generate a free meeting, draining 5 patience per minute of real-time play but granting 1 career point at the end of every 60 seconds.",
+      "visual_palette": {
+        "ground": "#6B7A85",
+        "accent": "#9FB0B8",
+        "highlight": "#F2E86B",
+        "hazard": "#3D4951"
+      },
+      "slapstick_hazard": "A clerk sinks slowly into a comfortable chair while the meeting continues without them. They are marked present, promoted for attendance, and cannot be reached until the action items are distributed.",
+      "surreal_event": "A meeting with no attendees concludes that it was extremely productive and files a victory report, which is then scheduled for a follow-up meeting.",
+      "lore": "The Marsh is fed by the Eternal Meeting Room overflow. Its waters are warm, beige, and surprisingly opinionated about process. No one has ever left the Meeting Marsh without a action item, which is a form of leaving that does not count as leaving. Survey teams sent to map it returned with a consensus and no map."
+    },
+    {
+      "id": "watercooler_oasis",
+      "name": "Watercooler Oasis",
+      "description": "A small patch of calm in the procedural waste: a bubbling cooler, a clean mug, a plant that is genuinely alive, and the only place on the map where someone says something that is not in a memo. Rumours grow here like moss.",
+      "resource_node": {
+        "name": "Cooler of Small Talk",
+        "yields": {
+          "patience": 5,
+          "xp": 2
+        },
+        "respawn_seconds": 30,
+        "harvest_rule": "A unit must rest for 2 seconds and make eye contact with the cooler; a second unit arriving during this window starts a rumour."
+      },
+      "environmental_rule": "Friendly terrain: stationary units recover 2 patience per second and clear ink stains. Any two units resting here for 5 seconds spawn a rumour that spreads 1 hex per second of real-time play, granting listeners xp but also a temporary approval penalty.",
+      "visual_palette": {
+        "ground": "#D9E4DA",
+        "accent": "#5AB4AC",
+        "highlight": "#F6F1DC",
+        "hazard": "#A8C4B8"
+      },
+      "slapstick_hazard": "A clerk laughs too hard at a colleague's joke, sprays coffee across a server rack, and is promoted for crisis leadership while the cooler quietly forwards the joke to the entire department.",
+      "surreal_event": "The cooler dispenser begins offering unsolicited advice, is promoted to Assistant Vice President of Hydration, and immediately schedules a meeting about itself.",
+      "lore": "The Oasis is the only terrain that can be described as pleasant, which makes command suspicious of it. Generations of clerks have risked their careers for five minutes beside the cooler, and no one has ever regretted it. The plant is rumored to be the last surviving original employee. Strategists agree the Oasis must be defended at all costs, though they disagree about whether that costs paperwork."
+    }
+  ]
+}

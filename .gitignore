@@ -1,0 +1,19 @@
+# Godot editor cache / imported resources (regenerated locally)
+.godot/
+
+# Build artefacts (regenerable via export; PCK + native binary are large)
+build/
+*.pck
+*.x86_64
+
+# Python bytecode (pipeline scripts are stdlib; never commit caches)
+__pycache__/
+*.py[cod]
+
+# Transient / probe output
+*.tmp
+*.log
+*.swp
+.DS_Store
+
+# Keep Godot 4.4+ *.uid files TRACKED: scenes reference them via uid://.

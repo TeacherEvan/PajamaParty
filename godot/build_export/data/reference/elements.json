@@ -1,0 +1,63 @@
+{
+  "schema_version": 2,
+  "id": "elements",
+  "name": "Elemental Forces of the Bureaucratic Continent",
+  "description": "Five binding forces that determine which creature, unit, or filing substance has the upper hand in a given biome. They form a closed loop: paper defeats fax, fax defeats Tuesday, Tuesday defeats stamp-resin, stamp-resin defeats ink, and ink defeats paper. The loop is considered a closed system by the Office of Circular Logic and therefore requires no further review.",
+  "entries": [
+    {
+      "id": "paper",
+      "name": "Paper",
+      "biome_ids": ["filing_wastes", "watercooler_oasis"],
+      "strength": "fax",
+      "weakness": "ink",
+      "damage_multiplier": 1.25,
+      "description": "The baseline substance of the continent. Dry, light, and able to bury an opponent under several metres of correctly formatted documentation.",
+      "tone": "deadpan",
+      "lore": "Paper is the most abundant element on the map, which is surprising given that it is constantly being filed somewhere else. It is strong against Fax because a printed copy always outranks a transmitted one, a rule the Fax Swarm has never accepted. It is weak against Ink, which turns a pristine form into a legally confusing blot. Field guides advise carrying a dry spare."
+    },
+    {
+      "id": "ink",
+      "name": "Ink",
+      "biome_ids": ["ink_marshes", "meeting_marsh"],
+      "strength": "paper",
+      "weakness": "stamp_resin",
+      "damage_multiplier": 1.35,
+      "description": "A glossy, permanent medium that soaks into paper and rewrites whatever was written there, usually with a better signature.",
+      "tone": "surreal",
+      "lore": "Ink is less a liquid than an opinion that has been given a colour. It flows from the Marshes in slow purple tides and has been known to spell out the names of forms that do not exist yet. It defeats Paper by making everything on it binding, including the parts nobody meant to write. Stamp-Resin defeats Ink because a good impression seals the blot in place and renders it merely decorative."
+    },
+    {
+      "id": "stamp_resin",
+      "name": "Stamp-Resin",
+      "biome_ids": ["rubber_jungle", "filing_wastes"],
+      "strength": "ink",
+      "weakness": "tuesday",
+      "damage_multiplier": 1.2,
+      "description": "A springy red compound harvested from the rubber vines, prized for its ability to leave an impression that survives both audit and argument.",
+      "tone": "slapstick",
+      "lore": "Stamp-Resin grows on trees in the Rubber Jungle and bounces when dropped, which makes harvesting it an aerobic activity. It is the only substance that can seal wet Ink, and several departments have built their entire legitimacy on a single well-cured impression. It is helpless against Tuesday, because an impression dated the wrong day is an impression of nothing. The Requisition Office insists this is a feature."
+    },
+    {
+      "id": "fax",
+      "name": "Fax",
+      "biome_ids": ["meeting_marsh", "filing_wastes"],
+      "strength": "tuesday",
+      "weakness": "paper",
+      "damage_multiplier": 1.3,
+      "description": "Transmission without original intent. Fax travels through the air in neatly ruled lines and arrives slightly warmer and considerably less trustworthy than it left.",
+      "tone": "slapstick",
+      "lore": "Fax is the element most commonly encountered in swarms, which descend on a sector, emit a tone, and leave behind a document that is almost a copy. It is strong against Tuesday because a fax can arrive from a day that has been suspended. Paper defeats Fax by existing physically, an advantage the Paper faction considers decisive and the Fax Swarm considers rude."
+    },
+    {
+      "id": "tuesday",
+      "name": "Tuesday",
+      "biome_ids": ["meeting_marsh", "watercooler_oasis"],
+      "strength": "stamp_resin",
+      "weakness": "fax",
+      "damage_multiplier": 1.5,
+      "description": "A day that has been placed under formal review and now exists as a force rather than a time. It unravels stamps by questioning their dates.",
+      "tone": "surreal",
+      "lore": "Tuesday is the most powerful and least reliable element on the continent. When Tuesday is in force, no stamp carries a valid date, and every impression made with Stamp-Resin is retroactively considered premature. Units exposed to Tuesday for long periods stop aging and start filing expenses. The Calendar Office maintains that Tuesday has been reinstated retroactively, which is why nobody can agree whether it is currently Tuesday."
+    }
+  ]
+}

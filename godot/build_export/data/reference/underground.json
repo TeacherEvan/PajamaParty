@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "id": "underground",
+  "name": "Subterranean Filing Layers",
+  "description": "Two diggable layers beneath the hex continent. Digging is a real-time action with progress, not a turn: a clerk with a shovel keeps digging while the rest of the bureaucracy continues to fail upward.",
+  "entries": [
+    {
+      "id": "the_archives",
+      "name": "The Archives",
+      "depth": 1,
+      "era_required": 2,
+      "dig_seconds": 4.0,
+      "tone": "deadpan",
+      "yield": { "paperwork": 30, "stamps": 2 },
+      "unlocks": ["Deeper shafts", "Forgotten caches", "Complaint tunnels"],
+      "lore": "The Archives are where paperwork goes when even the Archive of Denials refuses responsibility. The corridors are lined with shelves of forms nobody has read and nobody may remove. Surveyors report that the shelves occasionally re-shelve themselves overnight, which is considered a good sign."
+    },
+    {
+      "id": "deep_filing",
+      "name": "The Deep Filing",
+      "depth": 2,
+      "era_required": 3,
+      "dig_seconds": 7.0,
+      "tone": "surreal",
+      "yield": { "approvals": 5, "reality_integrity": -2, "career_points": 3 },
+      "unlocks": ["Ancient vaults", "Surreal zones", "The bottom of the org chart"],
+      "lore": "Below the Archives the floor stops pretending to be a floor. Files drift in slow orbits, each containing the memo that would have changed everything had it been stamped before the deadline. Miners are paid in promotions that take effect retroactively, provided they never actually arrive."
+    },
+    {
+      "id": "paper_fibre_seam",
+      "name": "Paper Fibre Seam",
+      "depth": 1,
+      "dig_seconds": 2.0,
+      "tone": "deadpan",
+      "yield": { "paperwork": 45 },
+      "unlocks": ["Formsprint feedstock"],
+      "lore": "A seam of compressed memoranda so dense it has its own grain. Geologists insist it formed over centuries; the forms inside are dated tomorrow."
+    },
+    {
+      "id": "ink_vein",
+      "name": "Ink Vein",
+      "depth": 1,
+      "dig_seconds": 3.0,
+      "tone": "slapstick",
+      "yield": { "stamps": 6 },
+      "unlocks": ["Permanent stain"],
+      "lore": "The ink vein bursts whenever anyone says the word 'final'. Cleanup crews are contractually forbidden from using the word 'again'."
+    },
+    {
+      "id": "stamp_resin_pocket",
+      "name": "Stamp Resin Pocket",
+      "depth": 2,
+      "dig_seconds": 5.0,
+      "tone": "slapstick",
+      "yield": { "stamps": 14, "patience": -3 },
+      "unlocks": ["Ceremonial stamp replicas"],
+      "lore": "A pocket of resin that hardens into an official seal at the touch of a middle manager. It never authenticates anything, but it looks extremely authoritative in photographs."
+    },
+    {
+      "id": "forgotten_cache",
+      "name": "Forgotten Cache",
+      "depth": 2,
+      "dig_seconds": 6.0,
+      "tone": "surreal",
+      "yield": { "career_points": 8, "xp": 20 },
+      "unlocks": ["A promotion nobody remembers authorising"],
+      "lore": "A cache containing the performance reviews of every employee who ever left before their promotion paperwork cleared. Reading it grants a profound sense of closure and a need to lie down."
+    }
+  ]
+}

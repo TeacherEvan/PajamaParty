@@ -1,0 +1,434 @@
+{
+  "schema_version": 2,
+  "id": "global_events",
+  "name": "Global Events of the Paperwork Hegemony",
+  "description": "Twelve faction-neutral events for any real-time match. Most begin as ordinary administrative absurdity and end by altering the rules of reality slightly. All choices are mechanical and all consequences are somebody else's problem.",
+  "entries": [
+    {
+      "id": "urgent_meeting_could_be_memo",
+      "title": "The Urgent Meeting That Could Have Been a Memo",
+      "description": "A meeting has been called at zero notice about a memo that has not been written. The invite says it is optional, then says it is mandatory, then says it has been cancelled,then says the cancellation was a test.",
+      "weight": 5,
+      "trigger": "any_time",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Attend in person and nod gravely at nothing.",
+          "effects": {
+            "approvals": 2,
+            "patience": -8,
+            "xp": 1
+          },
+          "outcome": "You gain the respect of people who were also not listening. Your units stand very still and look productive."
+        },
+        {
+          "text": "Send a memo instead, typed twice for confidence.",
+          "effects": {
+            "paperwork": -10,
+            "xp": 3
+          },
+          "outcome": "The memo is forwarded to six people who reply all with one word each. Productivity is technically unchanged."
+        },
+        {
+          "text": "Schedule a meeting about whether the meeting should be a memo.",
+          "effects": {
+            "career_points": 2,
+            "patience": -5,
+            "reality_integrity": -2
+          },
+          "outcome": "A second calendar invitation appears, written in a handwriting nobody recognizes. It is already in progress."
+        }
+      ]
+    },
+    {
+      "id": "stamp_runs_dry",
+      "title": "The Stamp Runs Dry",
+      "description": "The last viable stamp is down to a faint smudge. The Requisition Office reports that replacement stamps are available, provided you submit Form 12B in triplicate using a stamp.",
+      "weight": 4,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Requisition a replacement through the proper channels.",
+          "effects": {
+            "paperwork": -15,
+            "stamps": 10,
+            "patience": -3
+          },
+          "outcome": "A new stamp arrives, still in its packaging, with a note explaining that the packaging must be retained for audit."
+        },
+        {
+          "text": "Improvise with a potato and excellent confidence.",
+          "effects": {
+            "stamps": 6,
+            "reality_integrity": -4,
+            "xp": 2
+          },
+          "outcome": "The potato stamp is accepted by everyone who does not look closely. By midday it has developed a title and a subordinate."
+        },
+        {
+          "text": "Declare the old stamp sacred and retire it with honours.",
+          "effects": {
+            "approvals": 4,
+            "xp": -2,
+            "career_points": 1
+          },
+          "outcome": "A small ceremony is held. The stamp is placed in a drawer that immediately locks itself."
+        }
+      ]
+    },
+    {
+      "id": "form_zero_reappears",
+      "title": "Form 0 Returns for Clarification",
+      "description": "Form 0, the Authorization of Self, has resurfaced in the inbox. It is filled out correctly except for the signature, which is yours, and the date, which is tomorrow.",
+      "weight": 3,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Approve it, because refusing it would require authorization.",
+          "effects": {
+            "approvals": 5,
+            "reality_integrity": -6
+          },
+          "outcome": "You are now authorized by yourself, twice. A third copy of you appears to witness the signing and asks for a chair."
+        },
+        {
+          "text": "File it under Pending and hope the folder is deep.",
+          "effects": {
+            "paperwork": -8,
+            "patience": 4
+          },
+          "outcome": "The folder closes over the form with a sound like a satisfied sigh. Somewhere, a drawer records a grain of patience."
+        },
+        {
+          "text": "Destroy every copy, including the memory of it.",
+          "effects": {
+            "xp": 4,
+            "stamps": -3,
+            "reality_integrity": 3
+          },
+          "outcome": "For one beautiful moment there is no Form 0. Then a clerk asks what form they should use to request a form."
+        }
+      ]
+    },
+    {
+      "id": "promotion_without_portfolio",
+      "title": "Promotion Without Portfolio",
+      "description": "You have been promoted to Assistant Regional Oversight Coordinator of Activities Yet To Be Determined. The title is real. The department is not. The badge arrives before the news does.",
+      "weight": 4,
+      "trigger": "combat_won",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Accept with dignity and no clear duties.",
+          "effects": {
+            "career_points": 5,
+            "paperwork": 10
+          },
+          "outcome": "Your new office has a desk, a phone, and a substantial amount of filing you are not qualified to audit."
+        },
+        {
+          "text": "Decline politely, in writing, on a form you cannot obtain.",
+          "effects": {
+            "patience": 6,
+            "xp": -2
+          },
+          "outcome": "The decline is accepted verbally and ignored permanently. You are still promoted, but now with a note in your file about attitude."
+        },
+        {
+          "text": "Invent the department and staff it with clones.",
+          "effects": {
+            "career_points": 3,
+            "reality_integrity": -5
+          },
+          "outcome": "Activities Yet To Be Determined is now a floor of the building. The clones hold their first meeting and elect a subcommittee."
+        }
+      ]
+    },
+    {
+      "id": "photocopier_demands_payment",
+      "title": "The Photocopier Demands Payment",
+      "description": "The photocopier has stopped copying and displayed a polite message: ONE MORE PAGE FOR ONE MORE STAMP. It is not clear who taught it negotiation, but the tone is impeccable.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Pay the stamp and get the page.",
+          "effects": {
+            "stamps": -3,
+            "paperwork": 12
+          },
+          "outcome": "The copier produces one immaculate page and immediately lowers its price for a rival department."
+        },
+        {
+          "text": "Argue with the machine until it blinks first.",
+          "effects": {
+            "patience": -7,
+            "xp": 4
+          },
+          "outcome": "You win an argument with a photocopier. You feel smaller than before. It prints a receipt for the argument."
+        },
+        {
+          "text": "Unplug it and declare a scheduled holiday.",
+          "effects": {
+            "reality_integrity": 4,
+            "paperwork": -6,
+            "approvals": -2
+          },
+          "outcome": "The copier spends the day in a chair by the cooler, smiling at passersby. Nobody can prove it was ever plugged in."
+        }
+      ]
+    },
+    {
+      "id": "tuesday_suspended",
+      "title": "Tuesday Has Been Suspended",
+      "description": "The calendar has placed Tuesday under formal review. All units scheduled for Tuesday are neither early nor late, but suspended in a small administrative limbo with excellent lighting.",
+      "weight": 3,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Observe Monday a second time and take detailed notes.",
+          "effects": {
+            "patience": 7,
+            "xp": 2,
+            "career_points": -1
+          },
+          "outcome": "Monday repeats perfectly, including a mistake you were hoping to avoid. You document the mistake in triplicate."
+        },
+        {
+          "text": "Bribe the calendar with a backdated approval.",
+          "effects": {
+            "stamps": -5,
+            "approvals": 5,
+            "reality_integrity": -3
+          },
+          "outcome": "Tuesday is reinstated retroactively. Every unit now owes Tuesday for time spent not being in it."
+        },
+        {
+          "text": "Ignore the suspension and keep fighting.",
+          "effects": {
+            "career_points": 4,
+            "reality_integrity": -5,
+            "patience": -3
+          },
+          "outcome": "Your units act on Tuesday that officially does not exist. Their victories are logged under a day called Other."
+        }
+      ]
+    },
+    {
+      "id": "map_files_complaint",
+      "title": "The Map Files a Complaint",
+      "description": "The battlefield has submitted a formal grievance concerning troop movement across its terrain. It objects to being walked on, fired upon, and described as a hex. It requests an apology and a chair.",
+      "weight": 4,
+      "trigger": "patience_zero",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Issue a formal apology on company stationery.",
+          "effects": {
+            "paperwork": -12,
+            "approvals": 4,
+            "patience": 3
+          },
+          "outcome": "The map accepts the apology and requests a follow-up apology for the envelope. Terrain becomes briefly cooperative."
+        },
+        {
+          "text": "Redraw the borders until the map is satisfied.",
+          "effects": {
+            "reality_integrity": -7,
+            "xp": 5
+          },
+          "outcome": "Two provinces swap places overnight. Nobody notices except a surveyor, who is promoted for noticing."
+        },
+        {
+          "text": "Ignore the complaint and continue the offensive.",
+          "effects": {
+            "career_points": 3,
+            "patience": -6
+          },
+          "outcome": "The map stops filing complaints and starts filing counter-movements. Every hex now has an opinion and a legal team."
+        }
+      ]
+    },
+    {
+      "id": "creep_cleared_paperwork_pending",
+      "title": "Creep Cleared, Victory Pending",
+      "description": "The hostile Fax Swarm has been cleared from the sector. Command has declared the area secure, then remembered that security requires Form 19, which is available only after an area is secure.",
+      "weight": 4,
+      "trigger": "creep_cleared",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Fill out Form 19 with a straight face.",
+          "effects": {
+            "paperwork": -14,
+            "xp": 5
+          },
+          "outcome": "The sector is secure on paper, which is the only kind of secure that counts. A clerk stamps it twice for luck."
+        },
+        {
+          "text": "Lose the form deliberately and move on.",
+          "effects": {
+            "patience": 8,
+            "reality_integrity": -3
+          },
+          "outcome": "The sector remains secure in fact and unsecured in record. The gap between them becomes a small pocket dimension."
+        },
+        {
+          "text": "Photocopy the blank and call it a duplicate original.",
+          "effects": {
+            "stamps": -4,
+            "paperwork": 9,
+            "approvals": -1
+          },
+          "outcome": "You now hold two originals, which is impossible and therefore valid. The Fax Swarm sends a congratulatory fax."
+        }
+      ]
+    },
+    {
+      "id": "all_forms_valid",
+      "title": "All Forms Become Valid",
+      "description": "For ten minutes, every scrap of paper is a legally binding form. A grocery list is a requisition. A napkin sketch is a municipal charter. Someone's grocery list is now in charge of logistics.",
+      "weight": 2,
+      "trigger": "era_advance",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Stamp everything before the window closes.",
+          "effects": {
+            "stamps": -8,
+            "paperwork": 20,
+            "reality_integrity": -6
+          },
+          "outcome": "The entire base is approved, including several things nobody built. A new wing appears, fully staffed and mildly disappointed."
+        },
+        {
+          "text": "Write one perfect form and let the rest rot.",
+          "effects": {
+            "xp": 8,
+            "career_points": 3
+          },
+          "outcome": "The perfect form is so well written that it is immediately archived as a historical artifact and can never be used."
+        },
+        {
+          "text": "Do nothing on principle and watch the clock.",
+          "effects": {
+            "patience": 10,
+            "approvals": -4
+          },
+          "outcome": "The window closes. Every form you declined is now invalid forever, including the ones that would have helped."
+        }
+      ]
+    },
+    {
+      "id": "boss_pending_review",
+      "title": "The Boss Is Pending Review",
+      "description": "The department head has been decisively defeated, but cannot be removed until an exit interview is scheduled with themselves. The requested time slot is currently occupied by their own entrance interview.",
+      "weight": 3,
+      "trigger": "boss_defeated",
+      "tone": "deadpan",
+      "choices": [
+        {
+          "text": "Schedule the exit interview properly.",
+          "effects": {
+            "patience": -9,
+            "approvals": 6,
+            "career_points": 2
+          },
+          "outcome": "The interview runs for four hours. Both parties agree it was useful and neither can say what was discussed."
+        },
+        {
+          "text": "Skip it and redecorate the office immediately.",
+          "effects": {
+            "career_points": 5,
+            "reality_integrity": -4
+          },
+          "outcome": "The office is yours by lunchtime. The former head's name remains on the door, now written in a font that cannot be deleted."
+        },
+        {
+          "text": "Hold a small funeral and file the paperwork after.",
+          "effects": {
+            "paperwork": -10,
+            "xp": 6
+          },
+          "outcome": "The funeral is dignified. The paperwork is not. A eulogy is accidentally submitted as an expense report."
+        }
+      ]
+    },
+    {
+      "id": "inbox_saturation",
+      "title": "Saturation of the Inbox",
+      "description": "The inbox has physically overflowed. Clerks are wading through unread messages that have begun to stack up to the ceiling. A new message arrives with the subject line: regarding the volume of messages.",
+      "weight": 5,
+      "trigger": "saturation_high",
+      "tone": "slapstick",
+      "choices": [
+        {
+          "text": "Archive everything in one heroic afternoon.",
+          "effects": {
+            "paperwork": -18,
+            "patience": 9,
+            "xp": 2
+          },
+          "outcome": "The inbox is empty for eleven seconds. Then a confirmation message arrives for every message archived."
+        },
+        {
+          "text": "Install a second inbox to absorb the overflow.",
+          "effects": {
+            "reality_integrity": -6,
+            "paperwork": 12,
+            "approvals": -2
+          },
+          "outcome": "The second inbox fills instantly and starts forwarding to the first. There is now a third inbox, which was not approved."
+        },
+        {
+          "text": "Read one message carefully and learn its lesson.",
+          "effects": {
+            "xp": 7,
+            "patience": -4
+          },
+          "outcome": "The message is a chain letter from a manager who has not existed since the last era. You reply anyway."
+        }
+      ]
+    },
+    {
+      "id": "org_chart_loop",
+      "title": "The Org Chart Grows a Loop",
+      "description": "You now report to yourself, twice, with a copy to your future self. Your future self has replied: APPROVED, with a question about why you are both in the same meeting.",
+      "weight": 2,
+      "trigger": "any_time",
+      "tone": "surreal",
+      "choices": [
+        {
+          "text": "Embrace the loop and promote yourself twice.",
+          "effects": {
+            "career_points": 8,
+            "reality_integrity": -8
+          },
+          "outcome": "You are now your own superior and your own subordinate. Both evaluate each other as exceeds expectations."
+        },
+        {
+          "text": "File a correction with the org chart committee.",
+          "effects": {
+            "paperwork": -16,
+            "approvals": 5,
+            "patience": -3
+          },
+          "outcome": "The committee confirms the loop is correct and has been correct for years. They request a correction form to confirm the correction."
+        },
+        {
+          "text": "Ask your future self for advice about the loop.",
+          "effects": {
+            "xp": 9,
+            "patience": -6,
+            "reality_integrity": -2
+          },
+          "outcome": "Your future self recommends asking your past self, who has already answered, but the answer was filed under a name you no longer use."
+        }
+      ]
+    }
+  ]
+}

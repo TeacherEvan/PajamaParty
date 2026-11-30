@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "id": "eras",
+  "name": "Eras of Administrative Maturity",
+  "description": "Four escalating stages of the same organization getting worse at the same job. Each era grants new tools, new meetings, and a slightly thicker fog of retroactive approval. Time advances only when the paperwork says it may.",
+  "entries": [
+    {
+      "id": "internship",
+      "name": "Internship",
+      "index": 0,
+      "description": "An era of unpaid forms, borrowed chairs, and the dawning realization that the stamp in your hand is decorative. Every action requires a request to be allowed to request. Promotion is theoretically possible, in theory.",
+      "unlocks": [
+        "Form 0: Authorization of Self",
+        "Intern Clerk (unpaid, tireless, mildly confused)",
+        "Inbox Tier 1: The Tray of Maybe",
+        "Ceremonial Stamp (does not actually stamp)",
+        "Standing Desk (standing only in theory)"
+      ],
+      "requirement": {
+        "building": "paper_mill",
+        "resources": {
+          "paperwork": 25,
+          "approvals": 1
+        }
+      },
+      "era_event": {
+        "title": "Your First Day, Which Is Also Your Last Training Day",
+        "description": "A supervisor who does not exist sends a welcome memo to a mailbox you have not been assigned yet. You are asked to confirm receipt before the message has been sent."
+      },
+      "tone": "deadpan",
+      "lore": "Internship is the foundation upon which nothing is built. It is a period of intense learning in which the intern learns that every door is locked, every lock has a form, and every form must be collected in person from the office that is currently closed for inventory. The intern is not paid, because payment would imply employment, and employment would imply the possibility of a complaint. Their uniform is a lanyard they must purchase themselves. Historians agree the era ended the moment someone stamped a document and something actually happened, which caused three supervisors to resign in protest."
+    },
+    {
+      "id": "middle_management",
+      "name": "Middle Management",
+      "index": 1,
+      "description": "You have a title, a corner cubicle, and exactly enough authority to schedule a meeting about using it. Subordinates now delegate upward, which is technically innovation. Your calendar has a calendar.",
+      "unlocks": [
+        "Quarterly Sync Room (booked in perpetuity)",
+        "Assistant to the Assistant (role inherited, duties pending)",
+        "Delegation Loop: send work up so it comes back as guidance",
+        "Meeting Minotaur (temporary hire, permanent presence)",
+        "Approval Queue with a Queue"
+      ],
+      "requirement": {
+        "building": "meeting_room",
+        "resources": {
+          "paperwork": 120,
+          "stamps": 20,
+          "approvals": 10,
+          "patience": 5
+        }
+      },
+      "era_event": {
+        "title": "The Promotion Nobody Authorized",
+        "description": "You are promoted for a project you did not do, by a department that does not exist, effective last quarter. You accept because refusing would require filling out a refusal form, which would need a manager to sign it."
+      },
+      "tone": "slapstick",
+      "lore": "Middle Management is the golden age of the forwarding address. Authority here is a hot potato that no one will hold for more than eleven seconds, and every decision is improved by adding one more person who was not in the original meeting. The era's great innovation was the standing meeting, invented so that no one could get comfortable enough to finish anything. Middle managers are promoted by the mysterious method of being seen near a successful document. They are rarely seen near a successful person, who is considered a security risk."
+    },
+    {
+      "id": "bureaucratic_maturity",
+      "name": "Bureaucratic Maturity",
+      "index": 2,
+      "description": "The procedures have achieved something like self-awareness. Forms reproduce, the org chart contains loops, and victory must be confirmed on a form that is only available after victory. The archive now audits the auditor.",
+      "unlocks": [
+        "Self-Auditing Archive Wing",
+        "Form Reproduction Chamber (blank forms from blank forms)",
+        "Retroactive Victory Confirmation (apply before winning)",
+        "The Red Tape Hydra (cut a department, two memos grow back)",
+        "Career Ladder with No Rungs, Only Landings"
+      ],
+      "requirement": {
+        "building": "archive_shaft",
+        "resources": {
+          "paperwork": 400,
+          "stamps": 75,
+          "approvals": 50,
+          "career_points": 20
+        }
+      },
+      "era_event": {
+        "title": "The Audit That Audited Itself",
+        "description": "An audit is launched into the audit that launched the audit. Findings are pending findings. All involved parties agree the process has been thorough and request a follow-up process."
+      },
+      "tone": "surreal",
+      "lore": "At Maturity, the institution no longer needs employees; it needs witnesses. Paperwork is generated faster than it can be read and is considered more accurate for never having been read at all. The org chart is now a mobius strip, so every clerk technically reports to themselves with a CC to their own future. The greatest achievement of the era is the Pre-Approved Regret, a form signed in advance so that no one need ever feel anything about a decision. The era is stable, meaning nothing can change without a committee, and nothing can be changed by a committee."
+    },
+    {
+      "id": "eternal_review",
+      "name": "Eternal Review",
+      "index": 3,
+      "description": "A state in which time itself requires approval. A second cannot elapse until a request for its elapsedness has been countersigned. The future is a pending item. The past is under appeal. The present is being reviewed by a committee that has not yet been convened.",
+      "unlocks": [
+        "Chamber of Perpetual Pending",
+        "Timekeeping Requisition Desk (seconds issued on request)",
+        "The Tuesday Suspension Protocol",
+        "Tuesday-Independent Units (do not age, do not apologize)",
+        "Final Review (which is never final, by design)"
+      ],
+      "requirement": {
+        "building": "ministry_seat",
+        "resources": {
+          "paperwork": 1000,
+          "stamps": 200,
+          "approvals": 150,
+          "patience": 100,
+          "reality_integrity": 25
+        }
+      },
+      "era_event": {
+        "title": "The Clock Submits Its Resignation",
+        "description": "The clock hands stop to attend a mandatory training session on punctuality. All units are instructed to wait patiently, using time that has not yet been allocated."
+      },
+      "tone": "surreal",
+      "lore": "Eternal Review is less an era than a held breath. Nothing ends, because ending requires a closing form, and the closing form is currently in review. Generations of clerks work on the same request without ever learning what it requests. The map is rumored to have filed a complaint about being mapped. Reality integrity is maintained by a single tired intern in a windowless room who stamps the word STILL once per hour. When asked what the stamp means, they say it means the meeting is continuing. No one has ever asked a follow-up question, because follow-up questions require an appointment."
+    }
+  ]
+}

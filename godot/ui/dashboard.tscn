@@ -1,0 +1,486 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddashbrd001"]
+
+[ext_resource type="Script" path="res://ui/dashboard.gd" id="1_dashboard"]
+
+[node name="Dashboard" type="Control"]
+layout_mode = 3
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -278.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 568.0
+grow_horizontal = 0
+grow_vertical = 1
+mouse_filter = 0
+script = ExtResource("1_dashboard")
+
+[node name="RefreshTimer" type="Timer" parent="."]
+wait_time = 0.4
+autostart = true
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="VBoxContainer" parent="Panel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="TabBar" type="TabContainer" parent="Panel/Scroll/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 10.0
+tab_align = 0
+
+[node name="FactionSelectTab" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+title = "Faction Select"
+
+[node name="FactionHeader" type="Label" parent="Panel/Scroll/Content/TabBar/FactionSelectTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "=== DEPARTMENT SELECTION ==="
+
+[node name="FactionSubtitle" type="Label" parent="Panel/Scroll/Content/TabBar/FactionSelectTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Choose your bureaucracy. Each faction has unique traits, eras, and agenda cards. Career Points persist across matches."
+
+[node name="FactionList" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/FactionSelectTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="FactionOffline" type="Label" parent="Panel/Scroll/Content/TabBar/FactionSelectTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — FactionDatabase not on file"
+visible = false
+
+[node name="DashboardTab" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+title = "Dashboard"
+
+[node name="Title" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "=== FIELD DASHBOARD ==="
+
+[node name="Season" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Season"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- SEASON (filed in triplicate) ---"
+
+[node name="Name" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Season"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Quarter: pending"
+
+[node name="Meta" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Season"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Quarter #0 | ? | 0 / 0 ticks"
+
+[node name="Bar" type="ProgressBar" parent="Panel/Scroll/Content/TabBar/DashboardTab/Season"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 16)
+show_percentage = false
+max_value = 1.0
+step = 1.0
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Season"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — season unknown"
+visible = false
+
+[node name="Tech" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- TECHNOLOGY (awaiting review) ---"
+
+[node name="Count" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Researched: 0 / 0"
+
+[node name="AvailableLabel" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Available for research:"
+
+[node name="Available" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab/Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Tech"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — research ledger missing"
+visible = false
+
+[node name="Missions" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Missions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- ASSIGNMENTS (in progress) ---"
+
+[node name="Active" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab/Missions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="AvailableLabel" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Missions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open assignments (up to 3):"
+
+[node name="Available" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab/Missions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Missions"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — assignments not issued"
+visible = false
+
+[node name="Wildlife" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Wildlife"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- WILDLIFE (unauthorised fauna) ---"
+
+[node name="Count" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Wildlife"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sightings on file: 0"
+
+[node name="Top" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Wildlife"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Most concerning: nothing. This is unusual."
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Wildlife"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — fauna register sealed"
+visible = false
+
+[node name="Elements" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Elements"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- ELEMENTS (quarterly alignment) ---"
+
+[node name="Name" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Elements"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Element: unspecified"
+
+[node name="Matchups" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Elements"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Strengths and weaknesses pending review."
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Elements"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — element chart absent"
+visible = false
+
+[node name="Era" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Era"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- ERA (promotion pending) ---"
+
+[node name="Name" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Era"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Era: pending"
+
+[node name="Progress" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Era"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Requirement: pending"
+
+[node name="Advance" type="Button" parent="Panel/Scroll/Content/TabBar/DashboardTab/Era"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 26)
+text = "Advance Era"
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Era"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — era ledger missing"
+visible = false
+
+[node name="Agenda" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Agenda"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- AGENDA DECK (10 in triplicate) ---"
+
+[node name="Count" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Agenda"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cards on file: 0"
+
+[node name="Cards" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab/Agenda"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Effects" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Agenda"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Active effects: none"
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Agenda"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — agenda sealed"
+visible = false
+
+[node name="Enemy" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="Header" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Enemy"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- OPPOSITION (unauthorised) ---"
+
+[node name="State" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Enemy"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Enemy actors: 0 | Last: none logged"
+
+[node name="AIToggle" type="Button" parent="Panel/Scroll/Content/TabBar/DashboardTab/Enemy"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+custom_minimum_size = Vector2(0, 26)
+text = "AI oversight: OFF — click to enable"
+
+[node name="Offline" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab/Enemy"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "offline — opposition not on file"
+visible = false
+
+[node name="ResourcesHeader" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- LEDGER ---"
+
+[node name="Resources" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Resources: offline"
+
+[node name="Status" type="Label" parent="Panel/Scroll/Content/TabBar/DashboardTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 11
+text = "offline — no director on file. Awaiting paperwork."
+
+[node name="EraAgendaTab" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+title = "Era & Agenda"
+
+[node name="EraHeader" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "=== ERA PROGRESSION ==="
+
+[node name="EraCurrent" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="EraCurrentName" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/EraCurrent"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Current Era: unknown"
+
+[node name="EraCurrentDesc" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/EraCurrent"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Description pending."
+
+[node name="EraCurrentRequirement" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/EraCurrent"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Requirement: pending"
+
+[node name="EraRoster" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="EraRosterLabel" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/EraRoster"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- ERA ROSTER ---"
+
+[node name="EraRosterList" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/EraRoster"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="AgendaSection" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="AgendaHeader" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/AgendaSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "=== AGENDA DECK DRAW ==="
+
+[node name="AgendaDrawState" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/AgendaSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Advance an era to draw 3 agenda cards. Pick 1 to keep."
+
+[node name="AgendaDrawOptions" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/AgendaSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="AgendaChosen" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/AgendaSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Chosen this match: none"
+
+[node name="MetaProgressSection" type="VBoxContainer" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="MetaProgressHeader" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/MetaProgressSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "=== META PROGRESSION ==="
+
+[node name="CareerPointsLabel" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/MetaProgressSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Career Points: 0"
+
+[node name="AgendaDeckLabel" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab/MetaProgressSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Agenda Deck: 0 cards"
+
+[node name="ResourcesHeader2" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "--- LEDGER ---"
+
+[node name="Resources2" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "Resources: offline"
+
+[node name="Status2" type="Label" parent="Panel/Scroll/Content/TabBar/EraAgendaTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 11
+text = "offline — no director on file. Awaiting paperwork."

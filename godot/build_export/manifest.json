@@ -1,0 +1,12 @@
+{
+  "project": "Prince Parody",
+  "version": "1.0.0",
+  "data_files": 17,
+  "glb_kits": {
+    "kit": 36,
+    "cc_kit": 33,
+    "wildlife_kit": 19,
+    "animation_kit": 16
+  },
+  "total_glbs": 104
+}

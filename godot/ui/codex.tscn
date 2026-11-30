@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3 uid="uid://bcodexprx"]
+
+[ext_resource type="Script" path="res://ui/codex.gd" id="1_codex"]
+
+[node name="Codex" type="MarginContainer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("1_codex")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offset = 360
+
+[node name="Left" type="VBoxContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Search" type="LineEdit" parent="HSplitContainer/Left"]
+layout_mode = 2
+placeholder_text = "Filter codex entries..."
+
+[node name="Entries" type="ItemList" parent="HSplitContainer/Left"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Right" type="PanelContainer" parent="HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetailBox" type="VBoxContainer" parent="HSplitContainer/Right"]
+layout_mode = 2
+
+[node name="Detail" type="RichTextLabel" parent="HSplitContainer/Right/DetailBox"]
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+size_flags_vertical = 3
+text = "Loading..."
+
+[node name="RandomEventButton" type="Button" parent="HSplitContainer/Right/DetailBox"]
+layout_mode = 2
+text = "Draw Random Event"
+
+[node name="EventOutput" type="Label" parent="HSplitContainer/Right/DetailBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "No event drawn yet."

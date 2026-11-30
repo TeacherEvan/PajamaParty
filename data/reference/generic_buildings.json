@@ -1,0 +1,226 @@
+{
+  "schema_version": 2,
+  "id": "generic_buildings",
+  "name": "Generic Building Shells of the Bureaucracy",
+  "description": "Ten shared building shells, one per production role, reused by every faction with a different coat of paint. They form a physical paperwork chain you can walk through: fibre becomes paper, paper becomes forms, forms become stamps, stamps become approvals, and approvals become a meeting about the approvals. Each shell connects to its neighbours through document chutes, and every one of them is technically temporary pending permanent review.",
+  "entries": [
+    {
+      "id": "paper_mill",
+      "name": "Paper Mill",
+      "description": "The first machine in the chain. It presses loose fibre from the Filing Wastes into sheets of paperwork with the solemnity of a birth and the speed of a tired intern. The rollers are stamped APPROVED FOR ROLLING, which is not the same as approved.",
+      "tier": 1,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 10
+      },
+      "produces": {
+        "paperwork": 6
+      },
+      "blueprint_hint": "Place first on or beside a fibre node; output feeds a Registry via one Document Chute. Overfeeding the mill jams the rollers with a single extremely important memo.",
+      "animation_hooks": [
+        "idle_hum",
+        "produce_pulse",
+        "slapstick_jam"
+      ],
+      "tone": "deadpan",
+      "lore": "The mill has never produced a sheet that was not immediately needed by another department. Its official capacity is six sheets per second, but the foreman insists on calling it a suggestion. The machine has one button, labelled DO NOT, which everyone presses."
+    },
+    {
+      "id": "registry",
+      "name": "Registry",
+      "description": "Where paper becomes forms by the simple expedient of being stamped once and then stamped again to confirm the first stamp. It is the second link in the chain and the first place a document acquires a past.",
+      "tier": 1,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 18
+      },
+      "produces": {
+        "paperwork": 4,
+        "xp": 1
+      },
+      "blueprint_hint": "Connect from a Paper Mill by Document Chute; output forms feed a Stamp Mill. Registry throughput halves whenever anyone asks to see the original.",
+      "animation_hooks": [
+        "idle_hum",
+        "stamp_clatter",
+        "slapstick_duplicate"
+      ],
+      "tone": "slapstick",
+      "lore": "The Registry was founded to reduce duplication and has since duplicated itself four times for audit purposes. Each copy maintains that it is the original and that the others are unofficial. Clerks who work here learn to recognize their own handwriting only after it has been filed against them."
+    },
+    {
+      "id": "document_chute",
+      "name": "Document Chute",
+      "description": "A pneumatic tube that moves paperwork between adjacent hexes at a rate determined by how urgently nobody wants to carry it. Finite throughput means a bottleneck here starves everything downstream, exactly as nature intended.",
+      "tier": 1,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 8
+      },
+      "produces": {},
+      "blueprint_hint": "Lay between two adjacent production buildings to link them; a chain is only as fast as its slowest chute. Do not route a chute through a Meeting Room unless you enjoy silence.",
+      "animation_hooks": [
+        "idle_hum",
+        "whoosh",
+        "slapstick_clog"
+      ],
+      "tone": "deadpan",
+      "lore": "The chute network is drawn on a map that no one has updated since the last reshuffle. Documents occasionally arrive folded into origami, which is considered a valid delivery format. A chute that jams is not broken; it is conducting a review."
+    },
+    {
+      "id": "stamp_mill",
+      "name": "Stamp Mill",
+      "description": "Applies resin seals to forms at industrial volume. It can produce thousands of stamps an hour, though every one of them is valid only until someone checks the date, which is always yesterday.",
+      "tier": 2,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 35,
+        "stamps": 5
+      },
+      "produces": {
+        "stamps": 3
+      },
+      "blueprint_hint": "Connect from a Registry by Document Chute; stamped forms feed a Committee. Keep resin flowing or the mill begins stamping blanks and calling them decisions.",
+      "animation_hooks": [
+        "idle_hum",
+        "stamp_thud",
+        "surreal_inverted_stamp"
+      ],
+      "tone": "surreal",
+      "lore": "The mill's stamps are all identical except for one that reads MAYBE and is locked in a drawer nobody will authorize opening. Operators report that the machine sometimes stamps a document before it is inserted. Maintenance is performed by not looking directly at it."
+    },
+    {
+      "id": "committee",
+      "name": "Committee",
+      "description": "Converts forms and stamps into approvals by forming a circle around them and declining to leave. The most efficient building in the chain and the one that consumes the most patience per decision.",
+      "tier": 2,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 45,
+        "stamps": 10
+      },
+      "produces": {
+        "approvals": 2
+      },
+      "blueprint_hint": "Connect from a Stamp Mill by Document Chute; approvals feed an Audit Office or a Ministry Seat. Each approval costs patience, and a committee denied patience simply meets for longer.",
+      "animation_hooks": [
+        "idle_hum",
+        "chair_scrape",
+        "slapstick_circle"
+      ],
+      "tone": "slapstick",
+      "lore": "The committee has twelve seats and no agenda, which it considers an advantage. It once approved a form three years after rejecting it, on the grounds that the form had aged into a different document. Its minutes are longer than its decisions."
+    },
+    {
+      "id": "meeting_room",
+      "name": "Meeting Room",
+      "description": "A dedicated chamber for the kind of meeting that could have been a memo but was not, for reasons that are themselves under review. Generates career points for everyone seen leaving it and drains patience from everyone who entered.",
+      "tier": 2,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 30
+      },
+      "produces": {
+        "approvals": 1,
+        "career_points": 1
+      },
+      "blueprint_hint": "Place anywhere, but never downstream of a Committee unless you want a meeting about an approval. Standing meetings consume no chairs and no patience, which is why they are scheduled most often.",
+      "animation_hooks": [
+        "idle_hum",
+        "chair_scrape",
+        "surreal_recursive_agenda"
+      ],
+      "tone": "surreal",
+      "lore": "The room contains a calendar that books itself for a meeting about the calendar. Its whiteboard holds the same three action items in six different handwritings, none of them current. Anyone who leaves is immediately promoted, then asked to come back and explain why."
+    },
+    {
+      "id": "cubicle_farm",
+      "name": "Cubicle Farm",
+      "description": "Rows of identical workstations that raise headcount and, by a process nobody has explained, the general patience of the workforce. The partitions are tall enough to hide a clerk and short enough to hear them sighing.",
+      "tier": 2,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 25
+      },
+      "produces": {
+        "patience": 3
+      },
+      "blueprint_hint": "Place near production clusters to support headcount; no chute connection required. Overcrowding produces additional clerks and an equal number of complaints, which are filed as patience.",
+      "animation_hooks": [
+        "idle_hum",
+        "chair_scrape",
+        "slapstick_spin"
+      ],
+      "tone": "deadpan",
+      "lore": "Every cubicle is assigned to a clerk who has never met it and cannot locate it on the floor plan. The farm expands by one cubicle each quarter, regardless of how many clerks exist. Its one window looks out onto another cubicle farm."
+    },
+    {
+      "id": "archive_shaft",
+      "name": "Archive Shaft",
+      "description": "A vertical bore into the older layers of the continent, where retired paperwork is still legally active. Digging here yields experience and forms that predate the department that filed them.",
+      "tier": 3,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 80,
+        "approvals": 5
+      },
+      "produces": {
+        "paperwork": 5,
+        "xp": 3
+      },
+      "blueprint_hint": "Place on a diggable hex away from active chutes; output forms can be routed back to a Registry for reprocessing. The deeper the shaft, the more likely it is to surface a form that retroactively approves its own excavation.",
+      "animation_hooks": [
+        "idle_hum",
+        "dig_pulse",
+        "surreal_retroactive_form"
+      ],
+      "tone": "surreal",
+      "lore": "The bottom of the shaft has never been reached because the paperwork down there keeps promoting itself to the top. Archaeologists of the bureau have found forms signed by departments that do not exist yet. The shaft is deeper on Tuesdays."
+    },
+    {
+      "id": "audit_office",
+      "name": "Audit Office",
+      "description": "A small room dedicated to confirming that the approvals were approvals. It converts scrutiny into career points and generates the paperwork needed to prove that the paperwork was necessary.",
+      "tier": 3,
+      "hex_footprint": 1,
+      "cost": {
+        "paperwork": 90,
+        "approvals": 10
+      },
+      "produces": {
+        "career_points": 3
+      },
+      "blueprint_hint": "Connect from a Committee by Document Chute; audits feed a Ministry Seat. An unstaffed audit office audits itself and files the findings under an empty drawer.",
+      "animation_hooks": [
+        "idle_hum",
+        "paper_shuffle",
+        "slapstick_recursive_audit"
+      ],
+      "tone": "deadpan",
+      "lore": "The office employs one auditor, who is currently under audit by a second auditor who reports to the first. No finding has ever been closed, because closing a finding requires a finding that the closure was warranted. The office is proud of this."
+    },
+    {
+      "id": "ministry_seat",
+      "name": "Ministry Seat",
+      "description": "The department head's seat and the largest shared shell, spanning two hexes. It is where reassigned heroes return after a death and where every decision goes to be reviewed by someone arriving shortly.",
+      "tier": 3,
+      "hex_footprint": 2,
+      "cost": {
+        "paperwork": 150,
+        "approvals": 20,
+        "stamps": 40
+      },
+      "produces": {
+        "career_points": 4,
+        "xp": 2
+      },
+      "blueprint_hint": "Place on a two-hex clearing; connect approvals from an Audit Office and stamps from a Stamp Mill. The seat requires a countersignature to occupy, including when the occupant is returning from reassignment.",
+      "animation_hooks": [
+        "idle_hum",
+        "chair_creak",
+        "surreal_countersignature"
+      ],
+      "tone": "surreal",
+      "lore": "The chair is sized for a department head and has never once fit one. It is passed between occupants through a formal handover ceremony in which neither attendee is present. The seat's plaque reads ACTING, and no one has been authorized to change it."
+    }
+  ]
+}
