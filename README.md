@@ -124,7 +124,7 @@ procedure, never a real faith.
 
 In play, **select a unit and press `Y`** to file its next reclassification.
 A deterministic "mandatory reclassification" rule maps each unit id to one of
-the ten tracks (sum of its character codes mod 10), so all 50 upgrades are
+the ten tracks (sum of its UTF-8 bytes mod 10), so all 50 upgrades are
 reachable across the authored units. The HUD's `UNIT RECLASSIFICATION` line
 shows the track, rank `n/5`, next upgrade name and the effective cost;
 already-placed units receive the effect immediately (retroactive, like classic
@@ -146,6 +146,17 @@ captioned with the live sim result. Both are wired into `tests/final_gates.sh`;
 the role files and ornaments are bundled by `godot/tools/sync_bundle.sh` and
 asserted in the PCK by `tests/check_export.sh`. The content validator now
 reports 27 files / 24,603 checks across contracts v2, v3 and v4.
+
+**Behavioural proof (P0 remediation):** `godot/tools/check_unit_behavior.gd`
+buys all 50 ranks, runs three real `Economy.on_tick()` cycles, and asserts that
+every kind still changes the authoritative snapshot afterwards. It caught the
+original inert-upgrade defect (53 failures before the fix) and now prints
+`CHECK_UNIT_BEHAVIOR: PASS (ticks=3, units=10)`. A single pure ledger,
+`godot/sim/unit_upgrade_effects.gd`, is shared by the purchase writer and the
+tick replayer; `Economy` derives upkeep from the replayed units and regenerates
+HP, while `GameDirector.resolve_attacker()` makes Combat read those stats
+instead of a stale caller copy. The original shape gate still documents the
+immediate purchase view; this gate proves the durable one.
 
 ## Second-round improvements
 

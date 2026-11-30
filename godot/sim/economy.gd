@@ -25,6 +25,8 @@ signal building_locked(building_id: String, seconds: float)
 signal building_upgraded(hex: Vector2i, upgrade: Dictionary, level: int)
 
 const EffectSchema = preload("res://sim/effect_schema.gd")
+## Contract v4: one pure ledger dispatcher shared with UnitUpgradeSystem.
+const UnitUpgradeEffects = preload("res://sim/unit_upgrade_effects.gd")
 
 ## Must match SimClock.TICK_RATE_HZ (10). Kept local to avoid a load-order
 ## dependency between simulation scripts.
@@ -234,6 +236,19 @@ func register_unit(unit: Dictionary) -> void:
 		"healed": false,
 		"xp_boost": 0.0,
 		"decoy_field": false,
+		# Contract v4: the registration snapshot is the immutable base every
+		# rank is replayed against; the ledger is the authoritative effect state.
+		"base_stats": stats.duplicate(true),
+		"unit_upgrade_effects": UnitUpgradeEffects.empty(),
+		"unit_upgrade_level": 0,
+		"unit_upgrades": [],
+		"gather_multipliers": {},
+		"build_speed_percent": 0.0,
+		"repair_rate": 0.0,
+		"vision_radius": 0.0,
+		"transport_capacity": 0.0,
+		"morale": 0.0,
+		"unlocked_abilities": [],
 	})
 
 
@@ -272,6 +287,21 @@ func unregister_unit(unit: Dictionary) -> void:
 		_units.remove_at(index)
 
 
+## Contract v4: upkeep is derived from the authoritative unit records, never a
+## cached sum from registration time. An upkeep_relief rank therefore changes
+## the approvals drain on the very next tick.
+func _recompute_upkeep() -> void:
+	var total: float = 0.0
+	for unit in _units:
+		total += _num(_as_dict(unit.get("stats", {})).get("upkeep", 0.0))
+	_upkeep = maxf(0.0, total)
+
+
+## Visible upkeep drain for QA gates and HUD. Always matches the replayed units.
+func get_upkeep() -> float:
+	return _upkeep
+
+
 ## -------------------------------------------------------------------------
 ## Tick
 ## -------------------------------------------------------------------------
@@ -293,6 +323,14 @@ func on_tick() -> void:
 		unit["xp_boost"] = 0.0
 		unit["decoy_field"] = false
 	_relief_this_tick = 0.0
+
+	# Contract v4: replay every purchased rank AFTER the per-tick reset. The
+	# ledger is authoritative, so buffs/heal_rate and all six durable scalars
+	# survive every 10 Hz cycle. Building auras run later this tick and add
+	# their contributions on top of the replayed values.
+	for unit in _units:
+		UnitUpgradeEffects.replay(unit)
+	_recompute_upkeep()
 
 	var deltas: Dictionary = {}
 	for key in RESOURCE_KEYS:
@@ -333,6 +371,27 @@ func on_tick() -> void:
 			if int(ability_entry.get("placed_index", -1)) != i:
 				continue
 			_apply_ability(ability_entry, deltas)
+
+	# Contract v4 consumers. These read the replayed ledger every tick, which
+	# is what turns a purchased rank into a durable simulation change:
+	#   heal        -> regenerates the unit's HP toward its (boosted) cap
+	#   gather      -> scales that unit's per-tick resource deltas
+	for unit in _units:
+		var heal_rate: float = maxf(0.0, _num(unit.get("heal_rate", 0.0)))
+		if heal_rate > 0.0:
+			var stats_v: Variant = unit.get("stats", null)
+			if typeof(stats_v) == TYPE_DICTIONARY:
+				var stats: Dictionary = stats_v as Dictionary
+				var cap: float = maxf(_num(stats.get("max_hp", 0.0)), _num(stats.get("hp", 0.0)))
+				stats["hp"] = minf(cap, _num(stats.get("hp", 0.0)) + heal_rate)
+		var gather: Dictionary = _as_dict(unit.get("gather_multipliers", {}))
+		var unit_deltas_v: Variant = unit.get("deltas", null)
+		if not gather.is_empty() and typeof(unit_deltas_v) == TYPE_DICTIONARY:
+			var unit_deltas: Dictionary = unit_deltas_v as Dictionary
+			for key in unit_deltas.keys():
+				var resource: String = str(key)
+				if gather.has(resource):
+					unit_deltas[resource] = _num(unit_deltas[resource]) * _num(gather[resource])
 
 	# xp_boost scales the per-unit xp deltas routed by area prose this tick.
 	for unit in _units:
@@ -428,6 +487,18 @@ func get_tracked_units() -> Array[Dictionary]:
 			"healed": bool(unit.get("healed", false)),
 			"xp_boost": float(unit.get("xp_boost", 0.0)),
 			"is_decoy": bool(unit.get("is_decoy", false)) or bool(unit.get("decoy_field", false)),
+			# Contract v4: the replayed ledger and every derived scalar are part
+			# of the authoritative snapshot read by Combat, HUD and QA gates.
+			"unit_upgrade_level": int(unit.get("unit_upgrade_level", 0)),
+			"unit_upgrades": _as_array(unit.get("unit_upgrades", [])).duplicate(),
+			"unit_upgrade_effects": _as_dict(unit.get("unit_upgrade_effects", {})).duplicate(true),
+			"gather_multipliers": _as_dict(unit.get("gather_multipliers", {})).duplicate(true),
+			"build_speed_percent": _num(unit.get("build_speed_percent", 0.0)),
+			"repair_rate": _num(unit.get("repair_rate", 0.0)),
+			"vision_radius": _num(unit.get("vision_radius", 0.0)),
+			"transport_capacity": _num(unit.get("transport_capacity", 0.0)),
+			"morale": _num(unit.get("morale", 0.0)),
+			"unlocked_abilities": _as_array(unit.get("unlocked_abilities", [])).duplicate(),
 		})
 	return out
 
@@ -641,11 +712,23 @@ func get_enemy_debuffs() -> Array[Dictionary]:
 	return out
 
 
-## Reveal sources from applied `vision` upgrades.
+## Reveal sources from applied `vision` upgrades (buildings) plus every unit
+## whose v4 vision rank grants a radius. Units are replayed before this is read.
 func get_vision_sources() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for item in _vision_sources:
 		out.append(item.duplicate(true))
+	for unit in _units:
+		var radius: int = int(_num(unit.get("vision_radius", 0.0)))
+		if radius <= 0:
+			continue
+		out.append({
+			"id": str(unit.get("id", "")),
+			"building_id": "",
+			"hex": _hex_of(unit),
+			"radius": radius,
+			"name": "unit vision",
+		})
 	return out
 
 
@@ -976,9 +1059,18 @@ func _convene_mandatory_meeting() -> void:
 
 
 func _unlock_buildings() -> void:
+	# Contract v4: repair/build_speed ranks shorten procedural downtime. The
+	# sum is clamped so a stack of ranks cannot unlock a meeting in one tick.
+	var recovery: int = 0
+	for unit in _units:
+		recovery += int(_num(unit.get("repair_rate", 0.0))) + \
+			int(_num(unit.get("build_speed_percent", 0.0)))
+	recovery = mini(recovery, 20)
 	for record in _placed:
 		if bool(record.get("locked", false)):
-			record["lock_ticks_left"] = int(record.get("lock_ticks_left", 0)) - 1
+			record["lock_ticks_left"] = maxi(
+				0, int(record.get("lock_ticks_left", 0)) - 1 - recovery
+			)
 			if int(record["lock_ticks_left"]) <= 0:
 				record["locked"] = false
 				record["lock_ticks_left"] = 0

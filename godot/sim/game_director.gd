@@ -75,6 +75,8 @@ var mining_system: Node = null
 ## Contract v4 unit-role track. Public so the map can call it directly via
 ## `_sim.get("unit_upgrades")` without reaching through the Economy child.
 var unit_upgrades: Node = null
+## False when any v4 role file failed to index; map/HUD gate the Y hint on it.
+var unit_roles_ready: bool = false
 var _faction_id: String = ""
 var _pending_ids: Array[int] = []
 ## Setup-time spawns happen before a host can connect. Replay them on the first
@@ -173,7 +175,9 @@ func setup(faction: Dictionary) -> void:
 	unit_upgrades.name = "UnitUpgradeSystem"
 	add_child(unit_upgrades)
 	unit_upgrades.connect("unit_upgraded", Callable(self, "_on_unit_upgraded"))
-	unit_upgrades.call("configure")
+	unit_roles_ready = bool(unit_upgrades.call("configure"))
+	if not unit_roles_ready:
+		push_error("GameDirector: UnitUpgradeSystem role index incomplete; Y disabled")
 	unit_upgrades.call("set_economy", economy)
 
 	clock.connect("tick", Callable(self, "_on_tick"))
@@ -383,9 +387,43 @@ func update_unit_hex(id: String, hex: Vector2i) -> void:
 		economy.call("update_unit_hex", id, hex)
 
 
+## Pure resolution helper. Given the authoritative tracked-unit snapshots,
+## replace a caller-supplied stats dictionary with the replayed one. The caller
+## dict survives unchanged for identity/role data; unknown ids keep their stats.
+static func resolve_attacker(attacker: Dictionary, tracked: Array[Dictionary]) -> Dictionary:
+	var unit_id: String = str(attacker.get("id", "")).strip_edges()
+	if unit_id.is_empty():
+		return attacker.duplicate(true)
+	for unit in tracked:
+		if str(unit.get("id", "")) != unit_id:
+			continue
+		var resolved: Dictionary = attacker.duplicate(true)
+		var raw_stats: Variant = unit.get("stats", null)
+		if typeof(raw_stats) == TYPE_DICTIONARY:
+			resolved["stats"] = (raw_stats as Dictionary).duplicate(true)
+		return resolved
+	return attacker.duplicate(true)
+
+
+func _tracked_units() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if economy == null or not is_instance_valid(economy):
+		return out
+	var value: Variant = economy.call("get_tracked_units")
+	if typeof(value) != TYPE_ARRAY:
+		return out
+	for item in (value as Array):
+		if typeof(item) == TYPE_DICTIONARY:
+			out.append(item as Dictionary)
+	return out
+
+
 func queue_attack(attacker: Dictionary, target: Dictionary, alternatives: Array[Dictionary] = []) -> int:
 	if combat == null:
 		return -1
+	# Combat must never trust a caller's stale stats copy: resolve the attacker
+	# from the authoritative Economy snapshot so v4 ranks change real damage.
+	attacker = resolve_attacker(attacker, _tracked_units())
 	var pending_id: int = int(combat.call("queue_attack", attacker, target, alternatives))
 	if pending_id >= 0:
 		_pending_ids.append(pending_id)

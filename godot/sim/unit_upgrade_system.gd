@@ -20,6 +20,8 @@ const ROLE_ORDER: Array[String] = [
 
 const ROLES_REL: String = "data/unit_roles"
 const UPGRADES_PER_ROLE: int = 5
+## Pure v4 dispatcher — the same ledger replayed by Economy every tick.
+const UnitUpgradeEffects = preload("res://sim/unit_upgrade_effects.gd")
 
 var _roles: Dictionary = {}
 var _upgrades: Dictionary = {}
@@ -59,6 +61,10 @@ func configure() -> bool:
 	dir.list_dir_end()
 	names.sort()
 
+	# Index into staging dictionaries: a single bad/missing role must not leave
+	# the system half-initialised and silently disable every Y interaction.
+	var staged_roles: Dictionary = {}
+	var staged_upgrades: Dictionary = {}
 	for json_file in names:
 		var path: String = root.path_join(json_file)
 		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
@@ -81,14 +87,19 @@ func configure() -> bool:
 			if typeof(item) == TYPE_DICTIONARY:
 				authored.append(item as Dictionary)
 		authored.sort_custom(Callable(self, "_sort_by_level"))
-		_roles[role_id] = role_data
-		_upgrades[role_id] = authored
+		staged_roles[role_id] = role_data
+		staged_upgrades[role_id] = authored
 
 	for role_id in ROLE_ORDER:
-		if not _roles.has(role_id) or not _upgrades.has(role_id):
+		if not staged_roles.has(role_id) or not staged_upgrades.has(role_id):
+			clear()
 			return false
-		if (_upgrades[role_id] as Array[Dictionary]).size() != UPGRADES_PER_ROLE:
+		if (staged_upgrades[role_id] as Array[Dictionary]).size() != UPGRADES_PER_ROLE:
+			clear()
 			return false
+	# Atomic publish only after every track validates.
+	_roles = staged_roles
+	_upgrades = staged_upgrades
 	return true
 
 
@@ -133,9 +144,10 @@ func get_upgrades(role_id: String) -> Array[Dictionary]:
 	return out
 
 
-## Deterministic mandatory reclassification: sum the unit id's unicode
-## codepoints with a plain int accumulation and index ROLE_ORDER. This makes
-## all ten authored tracks reachable across the fifty units.
+## Deterministic mandatory reclassification: sum the unit id's UTF-8 bytes
+## with a plain int accumulation and index ROLE_ORDER. Authored ids are ASCII
+## snake_case, so byte and codepoint sums agree; UTF-8 keeps this identical on
+## Godot 4.3 and 4.7. This makes all ten authored tracks reachable.
 func get_role_id_for_unit(unit_id: String) -> String:
 	var total: int = 0
 	# `to_utf8_buffer()` exists on both 4.3 and 4.7; authored ids are ASCII
@@ -277,88 +289,16 @@ func _find_unit_record(unit_id: String) -> Dictionary:
 	return {}
 
 
-## Exact contract-v4 kind table. Every field is also mirrored into the readable
-## `unit_upgrade_effects` dictionary carried on the unit record.
+## Fold one purchase into the durable ledger, then replay immediately so the
+## HUD and nametag show the payoff on the same frame. Economy replays the very
+## same ledger after every tick, which is what makes the rank survive resets.
+## All ten kinds are dispatched by the shared pure helper — no second table.
 func _apply_ability(target: Dictionary, ability: Dictionary) -> void:
-	var kind: String = str(ability.get("kind", ""))
-	var params: Dictionary = _as_dict(ability.get("params", {}))
-	var effects: Dictionary = _as_dict(target.get("unit_upgrade_effects", {})).duplicate(true)
-	if typeof(effects.get("applied_abilities", null)) != TYPE_ARRAY:
-		effects["applied_abilities"] = []
-	var applied_abilities: Array = effects["applied_abilities"] as Array
-	applied_abilities.append(kind)
-
-	var buffs: Dictionary = _as_dict(target.get("buffs", {})).duplicate(true)
-	var stats: Dictionary = _as_dict(target.get("stats", {})).duplicate(true)
-	var gather: Dictionary = _as_dict(target.get("gather_multipliers", {})).duplicate(true)
-	# Hoist branch locals so the dispatcher has no cross-branch scope ambiguity.
-	var amount: float = _num(params.get("amount", 0.0))
-	var percent: float = _num(params.get("percent", 0.0))
-	var radius: float = _num(params.get("radius", 0.0))
-	var capacity: float = _num(params.get("capacity", 0.0))
-	var stat: String = str(params.get("stat", ""))
-	var resource: String = str(params.get("resource", ""))
-	var total: float = 0.0
-
-	match kind:
-		"stat_boost":
-			buffs[stat] = _num(buffs.get(stat, 0.0)) + amount
-			if stat == "hp":
-				stats["max_hp"] = _num(stats.get("max_hp", stats.get("hp", 0.0))) + amount
-			effects["buffs"] = buffs.duplicate(true)
-			target["stats"] = stats
-		"gather_boost":
-			gather[resource] = _num(gather.get(resource, 1.0)) * (1.0 + percent / 100.0)
-			effects["gather_multipliers"] = gather.duplicate(true)
-			target["gather_multipliers"] = gather
-		"build_speed":
-			total = _num(target.get("build_speed_percent", 0.0)) + percent
-			target["build_speed_percent"] = total
-			effects["build_speed_percent"] = total
-		"repair":
-			total = _num(target.get("repair_rate", 0.0)) + amount
-			target["repair_rate"] = total
-			effects["repair_rate"] = total
-		"heal":
-			total = _num(target.get("heal_rate", 0.0)) + amount
-			target["heal_rate"] = total
-			effects["heal_rate"] = total
-			var cap: float = _num(stats.get("max_hp", stats.get("hp", 0.0)))
-			if stats.has("hp"):
-				stats["hp"] = minf(_num(stats.get("hp", 0.0)), cap)
-				target["stats"] = stats
-		"vision":
-			total = maxf(_num(target.get("vision_radius", 0.0)), radius)
-			target["vision_radius"] = total
-			effects["vision_radius"] = total
-		"transport":
-			total = _num(target.get("transport_capacity", 0.0)) + capacity
-			target["transport_capacity"] = total
-			effects["transport_capacity"] = total
-		"upkeep_relief":
-			stats["upkeep"] = maxf(0.0, _num(stats.get("upkeep", 0.0)) - amount)
-			target["stats"] = stats
-			effects["upkeep_relief"] = _num(effects.get("upkeep_relief", 0.0)) + amount
-		"morale":
-			total = _num(target.get("morale", 0.0)) + amount
-			target["morale"] = total
-			effects["morale"] = total
-		"ability_unlock":
-			var unlocked: Array = []
-			var raw_unlocked: Variant = target.get("unlocked_abilities", null)
-			if typeof(raw_unlocked) == TYPE_ARRAY:
-				unlocked = raw_unlocked as Array
-			unlocked.append(str(params.get("name", "")).strip_edges())
-			target["unlocked_abilities"] = unlocked
-			effects["unlocked_abilities"] = unlocked.duplicate()
-		_:
-			pass
-
-	# `buffs` is maintained by Economy on tick; keep the applied ranks readable
-	# on the record as well, even between aura rebuilds.
-	target["buffs"] = buffs
-	effects["applied_abilities"] = applied_abilities
-	target["unit_upgrade_effects"] = effects
+	var ledger: Dictionary = UnitUpgradeEffects.accumulate(
+		_as_dict(target.get("unit_upgrade_effects", {})), ability
+	)
+	target["unit_upgrade_effects"] = ledger
+	UnitUpgradeEffects.replay(target)
 
 
 func _as_dict(value: Variant) -> Dictionary:

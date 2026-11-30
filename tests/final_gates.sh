@@ -27,7 +27,7 @@ for engine in godot-4 "$HOME/.local/bin/godot-4.3"; do
 done
 
 echo "== runtime gates =="
-for gate in check_glb check_mimicry check_absurdity check_wildlife check_animation check_replica_pick check_era_agenda_ai check_digging check_audio check_upgrades check_upgrade_e2e check_unit_upgrades check_visual_contract check_runtime_contract; do
+for gate in check_glb check_mimicry check_absurdity check_wildlife check_animation check_replica_pick check_era_agenda_ai check_digging check_audio check_upgrades check_upgrade_e2e check_unit_upgrades check_unit_behavior check_visual_contract check_runtime_contract; do
 	[ -f "godot/tools/$gate.gd" ] || fail "missing gate $gate"
 	printf '%-22s ' "$gate"
 	out=$(timeout 120 godot-4 --headless --path godot --script "res://tools/$gate.gd" 2>&1)
