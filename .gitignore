@@ -15,5 +15,8 @@ __pycache__/
 *.log
 *.swp
 .DS_Store
+*~
+Thumbs.db
+.scratch/
 
 # Keep Godot 4.4+ *.uid files TRACKED: scenes reference them via uid://.
