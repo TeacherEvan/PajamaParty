@@ -34,6 +34,8 @@ const KIT_SUBPATHS: Dictionary = {
 	"underground": "blender/exports/gltf/underground_kit",
 	## Faction rank ornaments for building upgrades (UPG_<faction>_rank_NN.glb).
 	"upgrade": "blender/exports/gltf/upgrade_kit",
+	## Contract v4: one distinct UPG_ROLE_<role>_01.glb per unit-role track.
+	"unit_role": "blender/exports/gltf/unit_role_kit",
 }
 
 ## Exported builds carry a copy under res://art/gltf/ (rebuilt by
@@ -50,6 +52,7 @@ const BUNDLED_KIT_DIRS: Dictionary = {
 	"animation": "animation_kit",
 	"underground": "underground_kit",
 	"upgrade": "upgrade_kit",
+	"unit_role": "unit_role_kit",
 }
 
 static var _kit_roots: Dictionary = {} ## token -> absolute kit dir

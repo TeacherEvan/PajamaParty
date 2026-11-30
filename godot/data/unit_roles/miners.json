@@ -1,0 +1,146 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_miners",
+  "role": "miners",
+  "name": "Subterranean Filing Crews",
+  "archetype": "Miner",
+  "research": {
+    "sources": [
+      {
+        "title": "Liquipedia — StarCraft II Harvester",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "Worker units gather resources, construct structures and sometimes repair, while attribute upgrades improve those workers retroactively rather than only newly trained ones."
+      },
+      {
+        "title": "Age of Empires Wiki — Upgrade (Age of Empires)",
+        "url": "https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires)",
+        "finding": "Unit upgrades turn gathering and working units into better versions with higher attributes, and the improvement is applied retroactively to units already in the field."
+      }
+    ],
+    "popular_features": [
+      "harvest strata resources",
+      "endurance underground",
+      "tunnel vision",
+      "salvage after digs",
+      "dedicated yield upgrades"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_miners_upgrade_01",
+      "level": 1,
+      "name": "Strata Yield Quota",
+      "ability": {
+        "kind": "gather_boost",
+        "name": "Core Sample Filing",
+        "description": "Extracts an additional 10 percent of paperwork from each shifted stratum, retroactively applied to every crew already underground.",
+        "params": {
+          "resource": "paperwork",
+          "percent": 10
+        }
+      },
+      "effects": [
+        "+10% paperwork gathered by every crew, including existing ones"
+      ],
+      "cost": {
+        "paperwork": 4,
+        "stamps": 1
+      },
+      "tone": "deadpan",
+      "lore": "Morale improved sharply after Management reclassified dirt as unfiled paperwork; the crew now digs with the resigned precision of employees who have been told the promotion track is lateral."
+    },
+    {
+      "id": "unitrole_miners_upgrade_02",
+      "level": 2,
+      "name": "Reinforced Shift Endurance",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Tunnel Stamina",
+        "description": "Raises crew maximum and current hp by 12 under a retroactive revision to the underground endurance clause.",
+        "params": {
+          "stat": "hp",
+          "amount": 12
+        }
+      },
+      "effects": [
+        "+12 hp and max_hp for every crew"
+      ],
+      "cost": {
+        "paperwork": 8,
+        "stamps": 2
+      },
+      "tone": "slapstick",
+      "lore": "The new hard hats were approved three pay grades above the crew, so the crew wears them everywhere except underground, where the ceiling keeps confiscating them."
+    },
+    {
+      "id": "unitrole_miners_upgrade_03",
+      "level": 3,
+      "name": "Tunnel Vision Compliance",
+      "ability": {
+        "kind": "vision",
+        "name": "Shaft Survey Lamps",
+        "description": "Sets crew vision radius to at least 7, so they spot unmapped corridors and the foreman's clipboard before either reaches them.",
+        "params": {
+          "radius": 7
+        }
+      },
+      "effects": [
+        "vision radius raised to at least 7"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 3,
+        "approvals": 1
+      },
+      "tone": "surreal",
+      "lore": "The lamps illuminate only what the current shift report mentions, so entire corridors remain invisible until somebody remembers to write them down."
+    },
+    {
+      "id": "unitrole_miners_upgrade_04",
+      "level": 4,
+      "name": "Post-Dig Salvage Detail",
+      "ability": {
+        "kind": "repair",
+        "name": "Retroactive Shoring",
+        "description": "Adds 3 to crew repair rate so support beams, and the occasional administrative monument, are patched after each dig.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "effects": [
+        "+3 repair rate for every crew"
+      ],
+      "cost": {
+        "paperwork": 18,
+        "stamps": 4,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "Salvaged bolts are logged, re-logged, and logged again to prove they were never missing, which is the company's preferred form of structural maintenance."
+    },
+    {
+      "id": "unitrole_miners_upgrade_05",
+      "level": 5,
+      "name": "Conditional Excavation Waiver",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Emergency Memo Collapse",
+        "description": "Unlocks Emergency Memo Collapse, folding an entire ongoing dig into a single memo so the crew can resurface before the quota is audited.",
+        "params": {
+          "name": "Emergency Memo Collapse"
+        }
+      },
+      "effects": [
+        "unlocks Emergency Memo Collapse"
+      ],
+      "cost": {
+        "paperwork": 25,
+        "stamps": 6,
+        "approvals": 3,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "The waiver exists because the ceiling, the quota, and the crew's sense of direction all turned out to be the same document filed in three different departments."
+    }
+  ]
+}

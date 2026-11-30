@@ -1,0 +1,150 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_boats",
+  "role": "boats",
+  "name": "Bureaucratic Barges",
+  "archetype": "Boat / Seacraft",
+  "research": {
+    "sources": [
+      {
+        "title": "GameSpot — Age of Empires Review",
+        "url": "https://gamespot.com/reviews/ageofempires-review/1900-2537895",
+        "finding": "The classic RTS archetype set includes fishing and naval units alongside transports and siege, which is why even a paperwork flotilla needs a designated boat role."
+      },
+      {
+        "title": "Gaming StackExchange — Elements of a basic RTS",
+        "url": "https://gaming.stackexchange.com/questions/4031/elements-of-a-basic-rts",
+        "finding": "Seacraft is listed as one of the canonical RTS unit categories, alongside infantry, vehicles and aircraft."
+      }
+    ],
+    "popular_features": [
+      "naval transport",
+      "bombardment",
+      "salvage/gather",
+      "hull repair",
+      "cargo capacity"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_boats_upgrade_01",
+      "level": 1,
+      "name": "Manifest Deck Barge",
+      "ability": {
+        "kind": "transport",
+        "name": "Compartmentalized Cargo",
+        "description": "Adds three transport slots, each requiring its own stamped boarding manifest before it can be filled.",
+        "params": {
+          "capacity": 3
+        }
+      },
+      "effects": [
+        "+3 cargo slots on every existing and future barge"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 2
+      },
+      "tone": "deadpan",
+      "lore": "The barge was retrofitted with three additional hold compartments after an audit proved that cargo stacked in the captain's cabin had technically been transported all along. Each new compartment comes with a clipboard, and the clipboard must be signed before the compartment is legally allowed to contain anything."
+    },
+    {
+      "id": "unitrole_boats_upgrade_02",
+      "level": 2,
+      "name": "Ordnance Requisition Battery",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Filing Broadside",
+        "description": "Raises attack by two by mounting a cannon that fires only pre-approved memoranda.",
+        "params": {
+          "stat": "attack",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 attack on every existing and future barge"
+      ],
+      "cost": {
+        "paperwork": 22,
+        "stamps": 4,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "The artillery office insisted that every projectile carry a completed requisition form, so the guns now fire paperwork with enough force to dent a hull. Gunners report that the recoil is manageable but that misses generate an enormous amount of filing work on the deck."
+    },
+    {
+      "id": "unitrole_boats_upgrade_03",
+      "level": 3,
+      "name": "Double-Bottomed Brief Hull",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Layered Memo Armor",
+        "description": "Raises defence by two through an extra hull layer made of bound committee findings.",
+        "params": {
+          "stat": "defense",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 defense on every existing and future barge"
+      ],
+      "cost": {
+        "paperwork": 36,
+        "stamps": 7,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "A second hull was bolted on using last quarter's archived findings, which turn out to be remarkably good at absorbing impacts and remarkably bad at staying shut. The vessel is now two points harder to damage and twice as difficult to board without a reading lamp."
+    },
+    {
+      "id": "unitrole_boats_upgrade_04",
+      "level": 4,
+      "name": "Drydock Notary",
+      "ability": {
+        "kind": "repair",
+        "name": "Certified Watertight",
+        "description": "Lets the barge repair itself at a rate of three by having a notary certify each leak as a planned feature.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "effects": [
+        "+3 repair rate on every existing and future barge"
+      ],
+      "cost": {
+        "paperwork": 54,
+        "stamps": 11,
+        "approvals": 4,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "A notary now travels in the bilge and declares every leak to be an intentional design choice, whereupon the hull seals itself at three points per signature. The notary has never seen the sea and maintains that water is a formatting error."
+    },
+    {
+      "id": "unitrole_boats_upgrade_05",
+      "level": 5,
+      "name": "Salvage Subcommittee",
+      "ability": {
+        "kind": "gather_boost",
+        "name": "Flotsam Accounting",
+        "description": "Increases paperwork gathered by 20 percent by recording floating debris as recoverable output before anyone can lose it.",
+        "params": {
+          "resource": "paperwork",
+          "percent": 20
+        }
+      },
+      "effects": [
+        "+20% paperwork gathered by every existing and future barge"
+      ],
+      "cost": {
+        "paperwork": 78,
+        "stamps": 16,
+        "approvals": 6,
+        "career_points": 2,
+        "patience": 1
+      },
+      "tone": "surreal",
+      "lore": "A standing subcommittee now rows alongside each barge and tallies every scrap of driftwood as paperwork the moment it is spotted, which raises recoverable output by a fifth. They have classified the ocean as an unstaffed satellite office and are currently drafting its filing procedure."
+    }
+  ]
+}

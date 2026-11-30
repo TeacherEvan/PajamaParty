@@ -32,6 +32,14 @@ var _building_panel_visible: bool = false
 var _building_panel_target_visible: bool = false
 var _building_panel_scale: float = 0.0
 var _building_panel_scale_vel: float = 0.0
+## Compact unit-reclassification inspector (contract v4). Built in code like
+## the BuildingInspector so authored HUDRoot children stay untouched.
+var _unit_upgrade_panel: PanelContainer = null
+var _unit_upgrade_line: Label = null
+var _unit_upgrade_panel_visible: bool = false
+var _unit_upgrade_panel_target_visible: bool = false
+var _unit_upgrade_panel_scale: float = 0.0
+var _unit_upgrade_panel_scale_vel: float = 0.0
 
 ## Toast animation state
 var _toast_queue: Array[Dictionary] = []
@@ -66,6 +74,9 @@ func _process(delta: float) -> void:
 
 	# Spring-animate BuildingInspector panel entrance/exit
 	_animate_building_panel(delta)
+
+	# Spring-animate the unit reclassification line alongside it
+	_animate_unit_upgrade_panel(delta)
 
 	# Staggered toast spawning
 	_process_toast_queue(delta)
@@ -143,6 +154,29 @@ func _build_live_overlays() -> void:
 	CodexThemeScript.apply(_building_panel)
 	host.add_child.call_deferred(_building_panel)
 
+	# Unit Reclassification (contract v4): one compact line under the building
+	# inspector. No extra children in the authored scene tree.
+	_unit_upgrade_panel = PanelContainer.new()
+	_unit_upgrade_panel.name = "UnitReclassification"
+	_unit_upgrade_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_unit_upgrade_panel.anchor_left = 0.5
+	_unit_upgrade_panel.anchor_right = 0.5
+	_unit_upgrade_panel.offset_left = -300.0
+	_unit_upgrade_panel.offset_right = 300.0
+	_unit_upgrade_panel.offset_top = 262.0
+	_unit_upgrade_panel.offset_bottom = 302.0
+	_unit_upgrade_panel.visible = false
+	_unit_upgrade_panel.scale = Vector2.ZERO
+	_unit_upgrade_line = Label.new()
+	_unit_upgrade_line.name = "Line"
+	_unit_upgrade_line.text = ""
+	_unit_upgrade_line.autowrap_mode = 3
+	_unit_upgrade_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_unit_upgrade_line.add_theme_font_size_override("font_size", 12)
+	_unit_upgrade_panel.add_child(_unit_upgrade_line)
+	CodexThemeScript.apply(_unit_upgrade_panel)
+	host.add_child.call_deferred(_unit_upgrade_panel)
+
 
 ## Spring-animate ledger digits toward target values.
 func _animate_ledger(delta: float) -> void:
@@ -192,6 +226,31 @@ func _animate_building_panel(delta: float) -> void:
 		_building_panel_scale_vel = 0.0
 		_building_panel.scale = Vector2(target_scale, target_scale)
 		_building_panel.visible = _building_panel_target_visible
+
+
+## Spring-animate the compact reclassification line (same spring/timings as the
+## building inspector so the two panels read as one system).
+func _animate_unit_upgrade_panel(delta: float) -> void:
+	if _unit_upgrade_panel == null or not is_instance_valid(_unit_upgrade_panel):
+		return
+	var target_scale: float = 1.0 if _unit_upgrade_panel_target_visible else 0.0
+	if CodexThemeScript.use_reduced_motion():
+		_unit_upgrade_panel_scale = target_scale
+		_unit_upgrade_panel_scale_vel = 0.0
+		_unit_upgrade_panel.scale = Vector2(target_scale, target_scale)
+		_unit_upgrade_panel.visible = _unit_upgrade_panel_target_visible
+		return
+	if abs(_unit_upgrade_panel_scale - target_scale) > 0.01:
+		var result := CodexThemeScript.spring_step(_unit_upgrade_panel_scale, target_scale, _unit_upgrade_panel_scale_vel, 220.0, 28.0, delta)
+		_unit_upgrade_panel_scale = result.x
+		_unit_upgrade_panel_scale_vel = result.y
+		_unit_upgrade_panel.scale = Vector2(_unit_upgrade_panel_scale, _unit_upgrade_panel_scale)
+		_unit_upgrade_panel.visible = _unit_upgrade_panel_scale > 0.01
+	else:
+		_unit_upgrade_panel_scale = target_scale
+		_unit_upgrade_panel_scale_vel = 0.0
+		_unit_upgrade_panel.scale = Vector2(target_scale, target_scale)
+		_unit_upgrade_panel.visible = _unit_upgrade_panel_target_visible
 
 
 ## Process staggered toast queue.
@@ -296,6 +355,7 @@ func setup(faction: Dictionary) -> void:
 	_faction_flavor.text = "Directive 4: select a unit or building to initiate a review. Review pending."
 	show_unit({})
 	show_building({})
+	show_unit_upgrade({})
 
 
 func show_unit(info: Dictionary) -> void:
@@ -367,6 +427,39 @@ func _set_building_text(key: String, text: String) -> void:
 	var label: Label = _building_labels.get(key, null) as Label
 	if label != null and is_instance_valid(label):
 		label.text = text
+
+
+## Unit reclassification inspector (contract v4). Pure presentation: map.gd
+## supplies the role track, rank, next upgrade name and effective cost. An
+## empty dictionary hides the line on deselection / faction swap.
+func show_unit_upgrade(info: Dictionary) -> void:
+	if _unit_upgrade_panel == null or not is_instance_valid(_unit_upgrade_panel):
+		return
+	if info.is_empty():
+		_unit_upgrade_panel_target_visible = false
+		return
+	_unit_upgrade_panel_target_visible = true
+	var track: String = str(info.get("role_track", "unknown")).to_upper()
+	var level: int = maxi(0, int(info.get("level", 0)))
+	var line: String = "UNIT RECLASSIFICATION | TRACK %s R%d/5" % [track, level]
+	var next_up: Dictionary = {}
+	var raw_next: Variant = info.get("next_upgrade", null)
+	if typeof(raw_next) == TYPE_DICTIONARY:
+		next_up = raw_next as Dictionary
+	if next_up.is_empty():
+		line += " | NEXT: maximum rank filed | COST: —"
+	else:
+		var ability: Dictionary = {}
+		var raw_ability: Variant = next_up.get("ability", null)
+		if typeof(raw_ability) == TYPE_DICTIONARY:
+			ability = raw_ability as Dictionary
+		var ability_name: String = str(ability.get("name", "unnamed directive"))
+		var up_name: String = str(next_up.get("name", str(next_up.get("id", "reclassification"))))
+		line += " | NEXT: %s (%s) | COST: %s" % [
+			up_name, ability_name, _format_cost(next_up.get("cost", {})),
+		]
+	if _unit_upgrade_line != null and is_instance_valid(_unit_upgrade_line):
+		_unit_upgrade_line.text = line
 
 
 func _format_cost(cost: Variant) -> String:

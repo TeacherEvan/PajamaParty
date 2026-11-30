@@ -1,0 +1,148 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_aircraft",
+  "role": "aircraft",
+  "name": "Overhead Pamphlet Droppers",
+  "archetype": "Aircraft",
+  "research": {
+    "sources": [
+      {
+        "title": "Gaming StackExchange — Elements of a basic RTS",
+        "url": "https://gaming.stackexchange.com/questions/4031/elements-of-a-basic-rts",
+        "finding": "The canonical RTS category list names Aircraft as its own track alongside Infantry, Vehicles and Seacraft, which is why flying units get a separate upgrade ladder rather than borrowing the ground vehicle one."
+      },
+      {
+        "title": "PC Gamer — From rocket trucks to spiderbots: our favourite RTS units",
+        "url": "https://www.pcgamer.com/from-rocket-trucks-to-spiderbots-our-favourite-rts-units/",
+        "finding": "The feature treats aircraft and vehicles as distinct upgrade tracks with their own flying-unit archetypes, from fast scouts to dedicated delivery platforms, rather than a single pooled technology tree."
+      }
+    ],
+    "popular_features": [
+      "reconnaissance and vision radius",
+      "high speed and evasion",
+      "payload delivery",
+      "overhead sightlines",
+      "special abort and escape ability"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_aircraft_upgrade_01",
+      "level": 1,
+      "name": "Elevated Observation Warrant",
+      "ability": {
+        "kind": "vision",
+        "name": "Overhead Survey",
+        "description": "Raises vision radius to eight by letting the aircraft report what it can see from above without first asking permission for each hex.",
+        "params": {
+          "radius": 8
+        }
+      },
+      "effects": [
+        "vision radius set to at least 8 for every aircraft, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 3
+      },
+      "tone": "deadpan",
+      "lore": "The Survey Office granted each aircraft a warrant to observe eight hexes from above, provided the observation is logged in triplicate afterwards. Pilots report that the log is longer than the flight, but the radius is real."
+    },
+    {
+      "id": "unitrole_aircraft_upgrade_02",
+      "level": 2,
+      "name": "Expedited Flight Lane",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Priority Air Corridor",
+        "description": "Raises move by three after a corridor was reserved for aircraft that have already filled in their own flight plan.",
+        "params": {
+          "stat": "move",
+          "amount": 3
+        }
+      },
+      "effects": [
+        "+3 move for every aircraft, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 22,
+        "stamps": 5,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "A priority corridor was painted across the entire sky so that paperwork droppers could bypass ground traffic. The corridor is exactly one aircraft wide, and the ground traffic has been told it is imaginary, which has not stopped it from queuing."
+    },
+    {
+      "id": "unitrole_aircraft_upgrade_03",
+      "level": 3,
+      "name": "Certified Payload Manifest",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Pamphlet Barrage",
+        "description": "Raises attack by two once every leaflet in the bay has been certified as a legitimate aerodynamic projectile.",
+        "params": {
+          "stat": "attack",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 attack for every aircraft, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 35,
+        "stamps": 8,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "The Audit Office ruled that a pamphlet released from altitude is a projectile provided it lands on an approved recipient. Damage rose two points, although the recipient is still required to sign for the pamphlet before counting the bruise."
+    },
+    {
+      "id": "unitrole_aircraft_upgrade_04",
+      "level": 4,
+      "name": "Discretionary Abort Clause",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Discretionary Abort",
+        "description": "Unlocks Discretionary Abort, letting an aircraft abandon a run and leave the area whenever a supervisor would have had to approve continuing it.",
+        "params": {
+          "name": "Discretionary Abort"
+        }
+      },
+      "effects": [
+        "unlocks Discretionary Abort for every aircraft"
+      ],
+      "cost": {
+        "paperwork": 50,
+        "stamps": 12,
+        "approvals": 3,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "Pilots were issued a clause allowing them to abandon any mission the moment it required a signature, which is to say immediately and at all times. The aircraft now depart before take-off, a manoeuvre the handbook calls an early arrival at the exit."
+    },
+    {
+      "id": "unitrole_aircraft_upgrade_05",
+      "level": 5,
+      "name": "Quinquennial Flight Review",
+      "ability": {
+        "kind": "morale",
+        "name": "Cleared For The Next Cycle",
+        "description": "Raises morale by four once every aircraft has been told its review is complete and no further forms will be issued this cycle.",
+        "params": {
+          "amount": 4
+        }
+      },
+      "effects": [
+        "+4 morale for every aircraft, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 70,
+        "stamps": 16,
+        "approvals": 5,
+        "career_points": 2
+      },
+      "tone": "surreal",
+      "lore": "The five-year flight review concluded with a single stamp reading 'satisfactory, pending the next review'. Crews took this as excellent news and morale rose four points, because in the aviation bureau a deferred verdict is the closest thing to a holiday."
+    }
+  ]
+}

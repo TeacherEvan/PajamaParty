@@ -8,6 +8,8 @@ extends Node3D
 const GameDirector = preload("res://sim/game_director.gd")
 const GLBAssets = preload("res://render/glb_assets.gd")
 const BuildingVisual = preload("res://entities/building_visual.gd")
+## Contract v4: per-unit rank ornaments (distinct silhouette per role track).
+const UnitUpgradeVisual = preload("res://entities/unit_upgrade_visual.gd")
 const CodexThemeScript = preload("res://theme/codex_theme.gd")
 ## Preloaded hex types: class_name lookups depend on a global cache that Godot
 ## 4.7 and 4.3 rewrite incompatibly. These resolve on both versions.
@@ -181,6 +183,8 @@ class UnitActor:
 	## future art proportion change made in this file.
 	var visual_top: float = 0.6
 	var visual_width: float = 0.6
+	## Owns the stacked role ornaments; created once with the unit's art.
+	var upgrade_visual: Node3D = null
 
 
 	func configure(def: Dictionary, at: Vector3, grid_coord: Vector2i, tint: Color, art_token: String) -> void:
@@ -242,6 +246,13 @@ class UnitActor:
 		visual_top = top_y
 		visual_width = half_width * 2.0
 
+		# Contract v4: the rank visual is a long-lived child, rebuilt only when
+		# the unit's role track level actually changes (never every frame).
+		upgrade_visual = Node3D.new()
+		upgrade_visual.name = "UpgradeVisual"
+		upgrade_visual.set_script(UnitUpgradeVisual)
+		add_child(upgrade_visual)
+
 		var nametag := Label3D.new()
 		nametag.name = "NameTag"
 		nametag.text = display_name
@@ -264,6 +275,15 @@ class UnitActor:
 		ring_mat.albedo_color = Color(1.0, 0.92, 0.35)
 		ring.material_override = ring_mat
 		add_child(ring)
+
+
+	## Reflect the sim's current rank by rebuilding the stacked role ornaments.
+	func set_upgrade_rank(role: String, level: int) -> void:
+		if upgrade_visual == null or not is_instance_valid(upgrade_visual):
+			return
+		if not upgrade_visual.has_method("set_rank"):
+			return
+		upgrade_visual.call("set_rank", role, level, visual_top)
 
 
 	func _build_collider() -> void:
@@ -408,6 +428,7 @@ func _ready() -> void:
 	print("MAP: radius=%d tiles=%d" % [MASSIVE_RADIUS, _grid.get_tile_count()])
 	_bounds = _grid.get_xz_bounds().grow(3.0)
 	_spawn_units()
+	_refresh_all_unit_ranks()
 	_spawn_buildings()
 	# Hero/boss/prop helpers are owned by another stream. Dynamic calls keep
 	# this file parseable if that stream has only landed the spawn skeleton.
@@ -542,6 +563,10 @@ func _create_sim() -> void:
 	# every upgrade path (including one driven by a faction swap) updates art.
 	if _sim.has_signal("building_upgraded"):
 		_sim.connect("building_upgraded", Callable(self, "_on_building_upgraded"))
+	# Contract v4: unit reclassification is a director relay, so every path
+	# (Y key, dashboard or a test harness) refreshes the live inspector/art.
+	if _sim.has_signal("unit_upgraded"):
+		_sim.connect("unit_upgraded", Callable(self, "_on_unit_upgraded"))
 	# The starting season is authored at setup time, before any signal can be
 	# received; apply the palette once so the sun/overlay are never stale.
 	var initial: Variant = _sim.call("get_season")
@@ -571,7 +596,7 @@ func _refresh_hint() -> void:
 	_hint.text = (
 		"WASD / screen edges: pan   |   middle-drag: pan   |   wheel: zoom\n"
 		+ "LMB: select   |   RMB: move / attack   |   SPACE: stamp   |   C: facsimile\n"
-		+ "U: upgrade selected building   |   2: swap faction\n"
+		+ "U: upgrade selected building   |   Y: reclassify selected unit   |   2: swap faction\n"
 		+ "X: excavation view (LMB digs)   |   Z: depth %d (%s)\n"
 		+ "Tab: Codex   |   Esc: close"
 	) % [_dig_depth, _dig_layer_name(_dig_depth)]
@@ -603,6 +628,7 @@ func _set_faction(next_id: String) -> void:
 
 	_clear_visual_nodes()
 	_spawn_units()
+	_refresh_all_unit_ranks()
 	_spawn_buildings()
 	# Hero/boss/prop helpers are owned by another stream. Dynamic calls keep
 	# this file parseable if that stream has only landed the spawn skeleton.
@@ -829,6 +855,10 @@ func _input(event: InputEvent) -> void:
 				_upgrade_selected()
 				get_viewport().set_input_as_handled()
 				return
+			if key.keycode == KEY_Y and not _codex_visible:
+				_upgrade_selected_unit()
+				get_viewport().set_input_as_handled()
+				return
 	if _codex_visible:
 		return
 
@@ -991,8 +1021,11 @@ func _select(actor: UnitActor) -> void:
 			"lore": actor.lore,
 		})
 		_hud.call("set_status", "%s selected. Awaiting a properly stamped destination." % actor.display_name)
+		_apply_unit_rank_label(actor)
+		_refresh_unit_upgrade_hud()
 	else:
 		_hud.call("show_unit", {})
+		_hud.call("show_unit_upgrade", {})
 		_hud.call("set_status", "Selection cleared. The backlog remains.")
 	if _minimap != null and is_instance_valid(_minimap):
 		_minimap.call("set_selected", actor)
@@ -1132,6 +1165,115 @@ func _on_building_upgraded(hex: Variant, _upgrade: Variant, level: Variant) -> v
 	_hud.call("set_status", "RANK FILED: %s now rank %d/5." % [
 		str(node.get_meta("building_name", "building")), new_level,
 	])
+
+
+# --------------------------------------------------------------------------
+# Unit reclassification (contract v4). Mirrors the building upgrade path but
+# reads/writes the director's UnitUpgradeSystem child instead of Economy.
+# --------------------------------------------------------------------------
+
+## Key `Y`: reclassify the selected unit to its next deterministic rank.
+func _upgrade_selected_unit() -> void:
+	if _selected == null or not is_instance_valid(_selected):
+		_hud.call("set_status", "No unit selected. Click an operative with LMB first.")
+		return
+	if _sim == null or not is_instance_valid(_sim):
+		_hud.call("set_status", "No reclassification desk on file. Please complete Form 0.")
+		return
+	var upgrades: Node = _sim.get("unit_upgrades") as Node
+	if upgrades == null or not is_instance_valid(upgrades) or not upgrades.has_method("upgrade_unit"):
+		_hud.call("set_status", "Unit reclassification is not on file. Form 0 pending.")
+		return
+	var unit_id: String = _selected.unit_id
+	if not bool(upgrades.call("can_upgrade", unit_id)):
+		_hud.call("set_status", "Reclassification denied: rank cap or insufficient resources.")
+		return
+	var next_v: Variant = upgrades.call("get_next_upgrade", unit_id)
+	if typeof(next_v) != TYPE_DICTIONARY:
+		return
+	var next_up: Dictionary = next_v as Dictionary
+	if not bool(upgrades.call("upgrade_unit", unit_id)):
+		_hud.call("set_status", "Reclassification denied. The paperwork was not stamped.")
+		return
+	var level: int = int(upgrades.call("get_level", unit_id))
+	var track: String = str(upgrades.call("get_role_id_for_unit", unit_id))
+	var up_name: String = str(next_up.get("name", next_up.get("id", "reclassification")))
+	_hud.call("set_status", "RECLASSIFIED: %s — track %s rank %d/5." % [up_name, track, level])
+	_hud.call("push_toast", "RECLASSIFIED: %s" % up_name)
+	_apply_unit_rank_label(_selected)
+	_refresh_unit_upgrade_hud()
+
+
+## Read-only inspector feed for the HUD's compact reclassification line.
+func _refresh_unit_upgrade_hud() -> void:
+	if _hud == null or not is_instance_valid(_hud):
+		return
+	var info: Dictionary = {}
+	if _selected != null and is_instance_valid(_selected) and _sim != null and is_instance_valid(_sim):
+		var upgrades: Node = _sim.get("unit_upgrades") as Node
+		if upgrades != null and is_instance_valid(upgrades) and upgrades.has_method("get_next_upgrade"):
+			var unit_id: String = _selected.unit_id
+			var next_v: Variant = upgrades.call("get_next_upgrade", unit_id)
+			if typeof(next_v) == TYPE_DICTIONARY:
+				var shown: Dictionary = (next_v as Dictionary).duplicate(true)
+				# Show the effective price, not the authored one: discounts must
+				# match the amount upgrade_unit() actually spends.
+				var cost_v: Variant = upgrades.call("get_effective_cost", unit_id)
+				if typeof(cost_v) == TYPE_DICTIONARY and not (cost_v as Dictionary).is_empty():
+					shown["cost"] = cost_v as Dictionary
+				info = {
+					"unit_name": _selected.display_name,
+					"role_track": str(upgrades.call("get_role_id_for_unit", unit_id)),
+					"level": int(upgrades.call("get_level", unit_id)),
+					"next_upgrade": shown,
+				}
+	_hud.call("show_unit_upgrade", info)
+
+
+## Any upgrade path (Y, dashboard or test harness) refreshes the live nametag.
+func _on_unit_upgraded(unit_id: String, _upgrade: Dictionary, _level: int) -> void:
+	for actor in _units:
+		if actor == null or not is_instance_valid(actor):
+			continue
+		if actor.unit_id != unit_id:
+			continue
+		_apply_unit_rank_label(actor)
+		if actor == _selected:
+			_refresh_unit_upgrade_hud()
+		break
+
+
+## Rank label is appended to the existing authored nametag, never replaced.
+func _apply_unit_rank_label(actor: UnitActor) -> void:
+	if actor == null or not is_instance_valid(actor):
+		return
+	var tag: Label3D = actor.get_node_or_null("NameTag") as Label3D
+	if tag == null or not is_instance_valid(tag):
+		return
+	var rank: int = 0
+	var track: String = ""
+	if _sim != null and is_instance_valid(_sim):
+		var upgrades: Node = _sim.get("unit_upgrades") as Node
+		if upgrades != null and is_instance_valid(upgrades):
+			if upgrades.has_method("get_level"):
+				rank = int(upgrades.call("get_level", actor.unit_id))
+			if upgrades.has_method("get_role_id_for_unit"):
+				track = str(upgrades.call("get_role_id_for_unit", actor.unit_id))
+	tag.text = actor.display_name + ("  [R%d]" % rank if rank > 0 else "")
+	# Distinct 3D ornament per earned rank, not just a text badge.
+	actor.set_upgrade_rank(track, rank)
+
+
+## Re-apply persisted ranks after (re)spawning actors — e.g. a faction swap.
+func _refresh_all_unit_ranks() -> void:
+	if _sim == null or not is_instance_valid(_sim):
+		return
+	var upgrades: Node = _sim.get("unit_upgrades") as Node
+	if upgrades == null or not is_instance_valid(upgrades) or not upgrades.has_method("get_level"):
+		return
+	for actor in _units:
+		if actor != null and is_instance_valid(actor):
+			_apply_unit_rank_label(actor)
 
 
 func _clear_wildlife_highlight() -> void:

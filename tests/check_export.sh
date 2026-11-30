@@ -18,6 +18,15 @@ for kit in kit cc_kit synergy_kit aesthetic_kit revisionist_kit upgrade_kit wild
 done
 echo "no drift"
 
+echo "== unit-role bundle presence =="
+for role in workers civilians miners foragers priests soldiers mercenaries vehicles aircraft boats; do
+	for side in data godot/data; do
+		test -f "$side/unit_roles/$role.json" || {
+			echo "MISSING: $side/unit_roles/$role.json"; exit 1; }
+	done
+done
+echo "all 10 unit-role JSON files present (authored + bundled)"
+
 echo "== variant boss/prop presence =="
 for kit in synergy_kit aesthetic_kit revisionist_kit; do
 	case "$kit" in
@@ -62,13 +71,18 @@ grep -q 'res://data/reference/underground.json' /tmp/opencode/export_log.txt || 
 	echo "EXPORT FAIL: underground data not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
 grep -q 'res://art/gltf/underground_kit/' /tmp/opencode/export_log.txt || {
 	echo "EXPORT FAIL: underground props not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
+for role in workers civilians miners foragers priests soldiers mercenaries vehicles aircraft boats; do
+	grep -q "res://data/unit_roles/$role.json" /tmp/opencode/export_log.txt || {
+		echo "EXPORT FAIL: unit-role $role JSON not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
+done
+echo "PCK contains all 10 unit-role JSON files"
 grep -q 'res://audio/sfx/stamp.wav' /tmp/opencode/export_log.txt || {
 	echo "EXPORT FAIL: audio SFX not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
 grep -q 'stamp.wav-.*\.sample' /tmp/opencode/export_log.txt || {
 	echo "EXPORT FAIL: imported audio sample not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
 grep -q 'res://audio/music/deep_loop.ogg' /tmp/opencode/export_log.txt || {
 	echo "EXPORT FAIL: music bed not in PCK"; tail -20 /tmp/opencode/export_log.txt; exit 1; }
-echo "PCK contains bundled data + GLBs + underground + audio"
+echo "PCK contains bundled data + GLBs + underground + unit roles + audio"
 
 echo "== boot exported build =="
 cd build

@@ -1,0 +1,137 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_mercenaries",
+  "role": "mercenaries",
+  "name": "Contracted Enforcers",
+  "archetype": "Mercenary",
+  "research": {
+    "sources": [
+      {
+        "title": "PC Gamer — From rocket trucks to spiderbots, our favourite RTS units",
+        "url": "https://www.pcgamer.com/from-rocket-trucks-to-spiderbots-our-favourite-rts-units/",
+        "finding": "RTS rosters divide units into distinct tracks such as light vehicles, aircraft and spiderbots, each with its own mobility and firepower niche, so damage output and fielding cost advance along separate upgrade lines."
+      },
+      {
+        "title": "Liquipedia — Harvester (StarCraft II)",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "StarCraft II units are organised by role and supply cost, with weapon and armour upgrades improving damage on a classic ladder while abilities are unlocked through separate investments of time and resources."
+      }
+    ],
+    "popular_features": [
+      "hired damage",
+      "contract/upkeep cost",
+      "bonus versus specific targets",
+      "morale retention",
+      "signature ability"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_mercenaries_upgrade_01",
+      "level": 1,
+      "name": "Retainer Rate Adjustment",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Billing by the Hit",
+        "description": "Raises attack by two as the enforcer learns to bill each successful strike separately.",
+        "params": {
+          "stat": "attack",
+          "amount": 2
+        }
+      },
+      "cost": {
+        "paperwork": 12,
+        "stamps": 3
+      },
+      "tone": "deadpan",
+      "lore": "The enforcer's contract was rewritten so that every landed blow generates its own invoice. Attack output rose by two immediately, and Accounts Payable has requested a form to itemise the enthusiasm."
+    },
+    {
+      "id": "unitrole_mercenaries_upgrade_02",
+      "level": 2,
+      "name": "Expense Account Amnesty",
+      "ability": {
+        "kind": "upkeep_relief",
+        "name": "Waived Docking Fees",
+        "description": "Reduces upkeep by one once the enforcer stops being charged for the privilege of being on payroll.",
+        "params": {
+          "amount": 1
+        }
+      },
+      "cost": {
+        "paperwork": 20,
+        "stamps": 5,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "Finance discovered a clause waiving the daily fee for uniform storage, boot polish and existential dread. Upkeep fell by one, though the savings were immediately reclassified as a processing surcharge."
+    },
+    {
+      "id": "unitrole_mercenaries_upgrade_03",
+      "level": 3,
+      "name": "Bounty Filing Optimisation",
+      "ability": {
+        "kind": "gather_boost",
+        "name": "Double-Entry Bounty",
+        "description": "Increases paperwork gathering by twelve percent by recording each collected bounty twice in two different ledgers.",
+        "params": {
+          "resource": "paperwork",
+          "percent": 12
+        }
+      },
+      "cost": {
+        "paperwork": 32,
+        "stamps": 8,
+        "approvals": 3,
+        "patience": 2
+      },
+      "tone": "slapstick",
+      "lore": "Every bounty slip is now copied into a second ledger, which is then filed in a third ledger that exists solely to confirm the second. Paperwork intake rose twelve percent and the filing cabinet has begun to lean noticeably to the left."
+    },
+    {
+      "id": "unitrole_mercenaries_upgrade_04",
+      "level": 4,
+      "name": "Morale Retention Clause",
+      "ability": {
+        "kind": "morale",
+        "name": "Steady Retainer",
+        "description": "Raises morale by three through the promise that payment will continue even during the parts of the job nobody wants to describe.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "cost": {
+        "paperwork": 48,
+        "stamps": 12,
+        "approvals": 5,
+        "patience": 3,
+        "xp": 4
+      },
+      "tone": "surreal",
+      "lore": "Morale improved by three after the enforcers were assured their retainer continues in perpetuity, including during the quarterly meeting where nobody is allowed to leave and the chairs face a blank wall."
+    },
+    {
+      "id": "unitrole_mercenaries_upgrade_05",
+      "level": 5,
+      "name": "Signature Escape Clause",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Signature Contract Clause",
+        "description": "Unlocks the Signature Contract Clause, letting the enforcer invoke a clause nobody in management has ever read aloud.",
+        "params": {
+          "name": "Signature Contract Clause"
+        }
+      },
+      "cost": {
+        "paperwork": 70,
+        "stamps": 18,
+        "approvals": 8,
+        "patience": 5,
+        "xp": 8,
+        "career_points": 2
+      },
+      "tone": "surreal",
+      "lore": "The final signature grants the enforcer the right to quote an unread clause at any supervisor, and the clause turns out to be written in a font that causes meeting rooms to quietly rearrange themselves. Management has signed off, having been assured it says something entirely ordinary."
+    }
+  ]
+}

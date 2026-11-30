@@ -1,0 +1,133 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_vehicles",
+  "role": "vehicles",
+  "name": "Committee Transports",
+  "archetype": "Vehicle",
+  "research": {
+    "sources": [
+      {
+        "title": "PC Gamer — From rocket trucks to spiderbots, our favourite RTS units",
+        "url": "https://www.pcgamer.com/from-rocket-trucks-to-spiderbots-our-favourite-rts-units/",
+        "finding": "Light vehicles are valued chiefly for transport and mobility, sitting on their own upgrade track distinct from aircraft and infantry."
+      },
+      {
+        "title": "Gaming StackExchange — Elements of a basic RTS",
+        "url": "https://gaming.stackexchange.com/questions/4031/elements-of-a-basic-rts",
+        "finding": "Vehicles are one of the canonical RTS unit categories, alongside infantry, aircraft and seacraft."
+      }
+    ],
+    "popular_features": [
+      "transport capacity",
+      "armor",
+      "speed",
+      "self-repair",
+      "reconnaissance"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_vehicles_upgrade_01",
+      "level": 1,
+      "name": "Matching Fund Convoy",
+      "ability": {
+        "kind": "transport",
+        "name": "Approved Capacity",
+        "description": "Adds two transport slots, provided every passenger carries a completed boarding requisition.",
+        "params": {
+          "capacity": 2
+        }
+      },
+      "cost": {
+        "paperwork": 10,
+        "stamps": 2
+      },
+      "tone": "deadpan",
+      "lore": "The transport was certified for two additional passengers after the committee determined that standing room counted as seating as long as nobody filed a complaint. Boarding requisitions are still mandatory, and the two new passengers are mostly auditors checking the other passengers."
+    },
+    {
+      "id": "unitrole_vehicles_upgrade_02",
+      "level": 2,
+      "name": "Reinforced Memo Chassis",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Armored Filing",
+        "description": "Raises defence by two by bolting bound policy volumes to the outer hull.",
+        "params": {
+          "stat": "defense",
+          "amount": 2
+        }
+      },
+      "cost": {
+        "paperwork": 20,
+        "stamps": 4,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "The chassis was reinforced with the previous year's policy binders, which absorb impact beautifully until someone opens one mid-argument. Mechanics report the vehicle now survives two extra hits and deafens everyone inside whenever a volume swings shut."
+    },
+    {
+      "id": "unitrole_vehicles_upgrade_03",
+      "level": 3,
+      "name": "Express Lane Permit",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Priority Routing",
+        "description": "Raises movement by one through an expedited travel waiver that other units must read and respect.",
+        "params": {
+          "stat": "move",
+          "amount": 1
+        }
+      },
+      "cost": {
+        "paperwork": 34,
+        "stamps": 7,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "A signed waiver grants the transport permission to move one grid faster than traffic law ordinarily permits. The waiver does not specify a speed, only that the bearer is exempt from the rule asking it to slow down."
+    },
+    {
+      "id": "unitrole_vehicles_upgrade_04",
+      "level": 4,
+      "name": "Roadside Notarization Rig",
+      "ability": {
+        "kind": "repair",
+        "name": "Mobile Stamp Shop",
+        "description": "Lets the transport repair itself at a rate of two using an on-board notary and a fresh supply of ink.",
+        "params": {
+          "amount": 2
+        }
+      },
+      "cost": {
+        "paperwork": 50,
+        "stamps": 11,
+        "approvals": 4,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "A notary now rides inside every transport and certifies each dent as officially not there, which causes the hull to repair itself at two points per signature. The ink supply is classified as a structural component and is therefore impossible to purchase."
+    },
+    {
+      "id": "unitrole_vehicles_upgrade_05",
+      "level": 5,
+      "name": "Elevated Observation Deck",
+      "ability": {
+        "kind": "vision",
+        "name": "Committee Sightline",
+        "description": "Extends vision to a radius of three from a raised platform where the transport's passengers survey everything at once.",
+        "params": {
+          "radius": 3
+        }
+      },
+      "cost": {
+        "paperwork": 70,
+        "stamps": 16,
+        "approvals": 6,
+        "career_points": 2
+      },
+      "tone": "surreal",
+      "lore": "The transport now tows a raised observation deck from which its occupants can see three tiles in every direction and, more importantly, can see who is late. Reconnaissance reports are filed in triplicate because a single sighting is considered merely a rumour."
+    }
+  ]
+}

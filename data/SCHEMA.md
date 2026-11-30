@@ -168,6 +168,87 @@ number >= 1; every `amount` is numeric; `resource` is one of the seven
 allowed resource keys. These rules are enforced by `tests/validate_content.py`
 (`validate_upgrades` / `validate_ability`) alongside all v2 checks.
 
+## Contract v4 — unit-role upgrades (additive, `schema_version` 3)
+
+Contract v4 is **additive**. Nothing in the v2 or v3 wording above changes:
+faction files still use `schema_version: 2`, and building upgrades remain
+faction-owned. Only the new files below use `schema_version: 3`.
+
+There is a new directory `data/unit_roles/` with exactly **10** files, one per
+role: `workers.json`, `civilians.json`, `miners.json`, `foragers.json`,
+`priests.json`, `soldiers.json`, `mercenaries.json`, `vehicles.json`,
+`aircraft.json`, `boats.json`. Together they own 10 × 5 = **50** upgrades.
+
+```json
+{
+  "schema_version": 3,
+  "id": "unit_role_workers",
+  "role": "workers",
+  "name": "Clerk Processors",
+  "archetype": "Worker",
+  "research": {
+    "sources": [
+      { "title": "...", "url": "https://...", "finding": "..." }
+    ],
+    "popular_features": ["gather resources", "construct buildings", "repair"]
+  },
+  "upgrades": [ /* exactly 5, levels 1..5 */ ]
+}
+```
+
+### Unit-role field rules
+
+- Top level has exactly `schema_version`, `id`, `role`, `name`, `archetype`,
+  `research`, `upgrades`. `id` is `unit_role_<role>` and `role` equals the file
+  name stem. `name` and `archetype` are non-empty strings.
+- `research` has exactly `sources` and `popular_features`. `sources` is a
+  non-empty array of `{title, url, finding}` objects (URL is http/https);
+  `popular_features` has at least 3 non-empty, unique strings.
+- Each role has exactly 5 upgrades whose `level` values are the set `{1,2,3,4,5}`.
+- Upgrade object keys are `id`, `level`, `name`, `ability`, `cost`, `tone`,
+  `lore`; the optional `effects` prose array may be present (and then must be
+  non-empty strings without the v3 banned verdict phrases). No other key is
+  allowed.
+- `id` is `unitrole_<role>_upgrade_0N` (`N` = level), snake_case and globally
+  unique across **all** sections — faction id, traits, buildings, units,
+  heroes, cards, events, v3 building upgrades, other roles and the role ids
+  themselves.
+- `name` and `lore` are non-empty and unique across all role files. All prose
+  still obeys the fictional-bureaucracies rule: no real peoples, religions or
+  ethnic groups.
+- `cost` uses only the seven allowed resource keys, every amount is >= 1, and
+  the summed total rises strictly with level.
+- `tone` is one of `deadpan`, `slapstick`, `surreal`, with at least two values
+  per role.
+
+### Unit ability object
+
+`ability` has exactly `kind`, `name`, `description`, `params`; `name` and
+`description` are non-empty. `kind` is a **closed enum of 10** values and
+`params` must contain exactly the keys listed below. The rightmost column is
+the documented field the runtime applies to the tracked unit record, which the
+headless gate `godot/tools/check_unit_upgrades.gd` asserts through the real
+`UnitUpgradeSystem` API.
+
+| `kind` | exact `params` keys | value rules | runtime effect on the unit |
+|---|---|---|---|
+| `stat_boost` | `stat`, `amount` | stat ∈ {hp, attack, defense, move}; amount > 0 | `buffs[stat] += amount` (hp also raises `max_hp`) |
+| `gather_boost` | `resource`, `percent` | resource ∈ seven keys; percent > 0 | `gather_multipliers[resource] *= 1 + percent/100` |
+| `build_speed` | `percent` | percent > 0 | `build_speed_percent += percent` |
+| `repair` | `amount` | amount > 0 | `repair_rate += amount` |
+| `heal` | `amount`, `radius` | amount > 0; radius >= 0 | `heal_rate += amount`; own hp clamped to `max_hp` |
+| `vision` | `radius` | radius >= 0 | `vision_radius = max(existing, radius)` |
+| `transport` | `capacity` | capacity > 0 | `transport_capacity += capacity` |
+| `upkeep_relief` | `amount` | amount > 0 | `stats.upkeep = max(0, upkeep - amount)` |
+| `morale` | `amount` | amount > 0 | `morale += amount` |
+| `ability_unlock` | `name` | non-empty string | `unlocked_abilities.append(name)` |
+
+No other kind or param key is legal. These rules are enforced by
+`tests/validate_content.py` (contract v4 additions) and by the headless
+`CHECK_UNIT_UPGRADES` gate. The ten files are bundled into
+`godot/data/unit_roles/` by `godot/tools/sync_bundle.sh` and asserted present
+in the exported PCK by `tests/check_export.sh`.
+
 ## Shared reference files
 
 - `data/reference/eras.json` — 4 eras: Internship, Middle Management, Bureaucratic Maturity, Eternal Review.

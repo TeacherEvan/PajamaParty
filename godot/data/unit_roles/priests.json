@@ -1,0 +1,154 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_priests",
+  "role": "priests",
+  "name": "Ritual Auditors",
+  "archetype": "Support / Healer",
+  "research": {
+    "sources": [
+      {
+        "title": "GameSpot — Age of Empires Review",
+        "url": "https://gamespot.com/reviews/ageofempires-review/1900-2537895",
+        "finding": "The classic archetype set pairs combat and economic units with a support unit that heals wounded allies and converts enemy units."
+      },
+      {
+        "title": "Age of Empires Wiki — Unit type (Age of Empires)",
+        "url": "https://ageofempires.fandom.com/wiki/Unit_type_(Age_of_Empires)",
+        "finding": "Unit-type classification sets the converter apart as a support category defined by healing and conversion rather than direct damage."
+      }
+    ],
+    "popular_features": [
+      "heal friendly units",
+      "convert/dispute enemy units",
+      "support aura",
+      "ranged spellcaster",
+      "morale/resistance"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_priests_upgrade_01",
+      "level": 1,
+      "name": "Form 12-B: Wound Reconciliation",
+      "ability": {
+        "kind": "heal",
+        "name": "Reconciliatory Stamping",
+        "description": "Restores 2 hp per tick to friendly units within 2 hexes by stamping their incident reports as retroactively uneventful.",
+        "params": {
+          "amount": 2,
+          "radius": 2
+        }
+      },
+      "effects": [
+        "Heals 2 hp per tick to friendly units within 2 hexes by reclassifying their injuries as clerical errors",
+        "The stamp reads RECONCILED; the wound remains, but the paperwork insists otherwise"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 2
+      },
+      "tone": "deadpan",
+      "lore": "Auditors discovered that a wound entered on Form 12-B ceases to count once the same wound is entered again on Form 12-B, Appendix A, with a stamp. The injured unit is not less hurt, but it is now fully compliant, which the department considers the same thing."
+    },
+    {
+      "id": "unitrole_priests_upgrade_02",
+      "level": 2,
+      "name": "Elevated Clipboard Perch",
+      "ability": {
+        "kind": "vision",
+        "name": "Sightline Addendum",
+        "description": "Extends vision radius to 4 hexes using a clipboard held at exactly the regulation angle.",
+        "params": {
+          "radius": 4
+        }
+      },
+      "effects": [
+        "Vision radius becomes 4 hexes for the auditor and its auditing party",
+        "The clipboard casts a shadow exactly the shape of the blind spot it was issued to remove"
+      ],
+      "cost": {
+        "paperwork": 20,
+        "stamps": 4,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "The auditor now sees four hexes by standing on a stack of approved minutes. The stack is not quite stable, but the minutes are binding, and the auditor has filed a request that gravity be reviewed at the next committee meeting."
+    },
+    {
+      "id": "unitrole_priests_upgrade_03",
+      "level": 3,
+      "name": "Mandatory Reverence Interval",
+      "ability": {
+        "kind": "morale",
+        "name": "Procedure Reverence",
+        "description": "Raises morale by 3 while nearby units stand for the compulsory reading of the Procedure Manual.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "effects": [
+        "Morale rises by 3 for the auditor's formation during the standing interval",
+        "Units found seated are issued a seating violation and a second copy of the standing rule"
+      ],
+      "cost": {
+        "paperwork": 32,
+        "stamps": 7,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "At the start of every shift, all units must stand for the compulsory reading of the Procedure Manual. Morale improves by three points, mostly from the shared relief that the reading is only one page long, printed on both sides."
+    },
+    {
+      "id": "unitrole_priests_upgrade_04",
+      "level": 4,
+      "name": "Laminated Audit Armour",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Paper Bulwark",
+        "description": "Raises hp by 5 by binding the auditor's incident log into a laminated breastplate no objection can pierce.",
+        "params": {
+          "stat": "hp",
+          "amount": 5
+        }
+      },
+      "effects": [
+        "Adds five points of resilience drawn from a fully laminated incident log",
+        "The log is so thoroughly indexed that no complaint can find the page it needs"
+      ],
+      "cost": {
+        "paperwork": 46,
+        "stamps": 11,
+        "approvals": 4,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "The auditor bound its entire incident log into a laminated breastplate. It now has five more hit points, and whenever it is struck it hands the attacker a case number. The attacker usually stops to read the number, which the department records as a successful defence."
+    },
+    {
+      "id": "unitrole_priests_upgrade_05",
+      "level": 5,
+      "name": "Final Signatory Authority",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Compulsory Reverence Procedure",
+        "description": "Unlocks a procedure that disputes an enemy unit's standing by filing a reference question only the auditor is qualified to answer.",
+        "params": {
+          "name": "Compulsory Reverence Procedure"
+        }
+      },
+      "effects": [
+        "Unlocks the Compulsory Reverence Procedure, which disputes enemy unit standing through a filed reference question",
+        "The disputed unit stays where it is, unsure whether it is still addressed, while the auditor completes the form in triplicate"
+      ],
+      "cost": {
+        "paperwork": 64,
+        "stamps": 16,
+        "approvals": 6,
+        "career_points": 2,
+        "patience": 1
+      },
+      "tone": "surreal",
+      "lore": "With final signatory authority, the auditor may dispute an enemy unit's standing by asking it to state its reference number. No unit has ever supplied one, but all of them stop moving to search their pockets, which the department records as a successful conversion of attention."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_foragers",
+  "role": "foragers",
+  "name": "Commissary Scavengers",
+  "archetype": "Forager",
+  "research": {
+    "sources": [
+      {
+        "title": "Age of Empires Wiki — Civilization bonus",
+        "url": "https://ageofempires.fandom.com/wiki/Civilization_bonus",
+        "finding": "Civilization bonuses in Age of Empires commonly grant gathering units faster resource collection and quicker movement, rewarding role-specialized upgrades that make foragers both quicker to fill a basket and quicker to reach the next one."
+      },
+      {
+        "title": "Liquipedia StarCraft II — Harvester",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "StarCraft II Harvester units gather resources and construct structures, and the classic worker upgrades improve gathering speed and mobility so the unit spends less time walking and more time collecting."
+      }
+    ],
+    "popular_features": [
+      "gather food and patience",
+      "high mobility between forage sites",
+      "wide vision for finds",
+      "low upkeep",
+      "evade threats"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_foragers_upgrade_01",
+      "level": 1,
+      "name": "Field Ration Requisition",
+      "ability": {
+        "kind": "gather_boost",
+        "name": "Foraging Directive",
+        "description": "Commissary Scavengers extract 10% more patience from every forage run, provided the correct requisition form was filed before the run began.",
+        "params": {
+          "resource": "patience",
+          "percent": 10
+        }
+      },
+      "effects": [
+        "+10% patience gathered per forage run"
+      ],
+      "cost": {
+        "paperwork": 10
+      },
+      "tone": "deadpan",
+      "lore": "The quartermaster noticed that a scavenger carrying a clipboard returns with more rations than one carrying a basket. Nobody has explained why, and nobody has asked."
+    },
+    {
+      "id": "unitrole_foragers_upgrade_02",
+      "level": 2,
+      "name": "Expedited March Permit",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Quickstep Authorization",
+        "description": "+2 move: the scavengers relocate between sites with the brisk urgency of employees clocking out five minutes early.",
+        "params": {
+          "stat": "move",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 move speed for Commissary Scavengers"
+      ],
+      "cost": {
+        "paperwork": 20,
+        "patience": 5
+      },
+      "tone": "slapstick",
+      "lore": "A memo titled 'Optimizing Inter-Camp Traversal' officially reclassified loitering as forward momentum. The scavengers stopped questioning the memos sometime around the third one."
+    },
+    {
+      "id": "unitrole_foragers_upgrade_03",
+      "level": 3,
+      "name": "Circulated Attaboy",
+      "ability": {
+        "kind": "morale",
+        "name": "Commendation Circular",
+        "description": "+3 morale: a department-wide commendation keeps the scavengers cheerful about being underpaid in paperwork.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "effects": [
+        "+3 morale for Commissary Scavengers"
+      ],
+      "cost": {
+        "paperwork": 35,
+        "patience": 10,
+        "approvals": 2
+      },
+      "tone": "surreal",
+      "lore": "Every scavenger received a certificate of appreciation printed on the back of a rejection notice. Morale improved inexplicably, and the certificates were immediately requisitioned back."
+    },
+    {
+      "id": "unitrole_foragers_upgrade_04",
+      "level": 4,
+      "name": "Senior Vista Observer",
+      "ability": {
+        "kind": "vision",
+        "name": "Elevated Surveillance",
+        "description": "Vision radius 4: raised watch posts let the scavengers spot unattended rations before the competing departments do.",
+        "params": {
+          "radius": 4
+        }
+      },
+      "effects": [
+        "vision radius set to 4 for Commissary Scavengers"
+      ],
+      "cost": {
+        "paperwork": 50,
+        "patience": 15,
+        "approvals": 4,
+        "career_points": 2
+      },
+      "tone": "deadpan",
+      "lore": "A promotion to Senior Vista Observer carried no raise but a markedly better view of the neighboring pantry. The view was the entire compensation package and was listed as such on the contract."
+    },
+    {
+      "id": "unitrole_foragers_upgrade_05",
+      "level": 5,
+      "name": "Snack Budget Rationalization",
+      "ability": {
+        "kind": "upkeep_relief",
+        "name": "Foraging Exemption",
+        "description": "-1 upkeep: a narrowly passed amendment lets the scavengers forage on company time without filing an expense report for every biscuit.",
+        "params": {
+          "amount": 1
+        }
+      },
+      "effects": [
+        "-1 upkeep for Commissary Scavengers"
+      ],
+      "cost": {
+        "paperwork": 70,
+        "patience": 20,
+        "approvals": 6,
+        "career_points": 4,
+        "xp": 10
+      },
+      "tone": "slapstick",
+      "lore": "After six committees reviewed the snack budget, it was decided that snacks ought to be free. The meetings cost more than the snacks, which was itself the subject of a seventh meeting."
+    }
+  ]
+}

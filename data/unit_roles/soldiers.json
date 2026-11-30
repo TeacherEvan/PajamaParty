@@ -1,0 +1,149 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_soldiers",
+  "role": "soldiers",
+  "name": "Form-Up Infantry",
+  "archetype": "Infantry",
+  "research": {
+    "sources": [
+      {
+        "title": "Liquipedia — Units (StarCraft II)",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "StarCraft II units gain discrete weapon and armor upgrade levels that raise damage and reduce incoming damage per step, with most upgrades applied retroactively to units already in the field."
+      },
+      {
+        "title": "Age of Empires Wiki — Upgrade (Age of Empires)",
+        "url": "https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires)",
+        "finding": "Age of Empires upgrade ladders increase a unit's hit points, attack and armor in steps, converting an existing unit into a higher-attribute version of itself."
+      }
+    ],
+    "popular_features": [
+      "weapon damage levels",
+      "armor levels",
+      "hit points",
+      "formation bonuses",
+      "ability unlocks"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_soldiers_upgrade_01",
+      "level": 1,
+      "name": "Rationed Ammunition Addendum",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Firmly Worded Edge",
+        "description": "Raises attack by two after the handbook reclassifies a firmly worded memo as a cutting instrument.",
+        "params": {
+          "stat": "attack",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 attack for every soldier, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 3
+      },
+      "tone": "deadpan",
+      "lore": "Personnel discovered that a memo folded into a sufficiently narrow point qualifies as a weapon under section four. Attack rose two points the moment the word 'firmly' was reclassified as a physical state."
+    },
+    {
+      "id": "unitrole_soldiers_upgrade_02",
+      "level": 2,
+      "name": "Layered Policy Armour",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Laminated Standard",
+        "description": "Raises defence by two by stacking three copies of the safety regulations into a rigid barrier that attackers must read through.",
+        "params": {
+          "stat": "defense",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 defense for every soldier, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 22,
+        "stamps": 5,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "Every soldier now wears three copies of the safety regulations, one over the other. They cannot bend at the elbows, which Management calls an improvement in posture, and an attacker must finish all three documents before being allowed to strike."
+    },
+    {
+      "id": "unitrole_soldiers_upgrade_03",
+      "level": 3,
+      "name": "Extended Tenure Clause",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Hold The Line Extension",
+        "description": "Raises hp and maximum hp by fourteen under a retroactive ruling that a soldier on duty cannot be dismissed mid-form.",
+        "params": {
+          "stat": "hp",
+          "amount": 14
+        }
+      },
+      "effects": [
+        "+14 hp and max_hp for every soldier, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 35,
+        "stamps": 8,
+        "approvals": 2
+      },
+      "tone": "surreal",
+      "lore": "The Attendance Office ruled that no soldier may be dismissed while still holding a form. Nobody can identify the form, but every soldier is obliged to keep holding it, which has added fourteen hit points to the shift and a great deal of confusion to Tuesday."
+    },
+    {
+      "id": "unitrole_soldiers_upgrade_04",
+      "level": 4,
+      "name": "Formation Commendation",
+      "ability": {
+        "kind": "morale",
+        "name": "Certified Alignment",
+        "description": "Raises morale by three once every soldier has been certified as standing in exactly the right place.",
+        "params": {
+          "amount": 3
+        }
+      },
+      "effects": [
+        "+3 morale for every soldier, applied retroactively"
+      ],
+      "cost": {
+        "paperwork": 50,
+        "stamps": 12,
+        "approvals": 3,
+        "career_points": 1
+      },
+      "tone": "deadpan",
+      "lore": "A commendation was issued to every soldier who stood in precisely the right place. Since nobody had defined the right place beforehand, everyone qualified, and morale improved by three for reasons Personnel declines to put in writing."
+    },
+    {
+      "id": "unitrole_soldiers_upgrade_05",
+      "level": 5,
+      "name": "Volley Authorisation Form",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Synchronised Filing Volley",
+        "description": "Unlocks Synchronised Filing Volley, letting the whole formation file paperwork on the same tick so the opposing side stops to complete a form of its own.",
+        "params": {
+          "name": "Synchronised Filing Volley"
+        }
+      },
+      "effects": [
+        "unlocks Synchronised Filing Volley for every soldier"
+      ],
+      "cost": {
+        "paperwork": 70,
+        "stamps": 16,
+        "approvals": 5,
+        "career_points": 2
+      },
+      "tone": "surreal",
+      "lore": "After the tenth signature was collected, the entire formation learned to file at once, producing a volley so perfectly aligned that the enemy halts to fill out a matching document. The Audit Office has declined to classify this as combat, but has begun counting the paperwork."
+    }
+  ]
+}

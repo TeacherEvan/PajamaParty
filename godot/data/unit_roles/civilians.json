@@ -1,0 +1,153 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_civilians",
+  "role": "civilians",
+  "name": "Nonessential Attendees",
+  "archetype": "Civilian",
+  "research": {
+    "sources": [
+      {
+        "title": "Elements of a basic RTS — Gaming StackExchange",
+        "url": "https://gaming.stackexchange.com/questions/4031/elements-of-a-basic-rts",
+        "finding": "The canonical RTS unit categories (infantry, vehicles, aircraft, seacraft) leave room for non-combat support and population units whose value is utility rather than damage."
+      },
+      {
+        "title": "Harvester — Liquipedia StarCraft II",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "StarCraft II workers gather and construct while other units fill support roles, and most upgrades are retroactive stat improvements or newly unlocked abilities — a model for cheap population units that gain utility over time."
+      }
+    ],
+    "popular_features": [
+      "population contribution",
+      "morale/aura support",
+      "concealment",
+      "low upkeep",
+      "utility ability unlocks"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_civilians_upgrade_01",
+      "level": 1,
+      "name": "Complimentary Lanyard Upgrade",
+      "ability": {
+        "kind": "morale",
+        "name": "Standing Morale Bonus",
+        "description": "Raises morale by 2 while the lanyard is visible.",
+        "params": {
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 morale to the attendee while the lanyard is visible",
+        "Attendees stand slightly taller whenever the roster is counted"
+      ],
+      "cost": {
+        "paperwork": 12,
+        "stamps": 2
+      },
+      "tone": "deadpan",
+      "lore": "The lanyard is issued to every attendee who has ever been counted, and the count is what matters. Nobody has ever read the badge, but the badge has read everyone's morale and found it wanting."
+    },
+    {
+      "id": "unitrole_civilians_upgrade_02",
+      "level": 2,
+      "name": "Eyes-Only Meeting Minutes",
+      "ability": {
+        "kind": "vision",
+        "name": "Exit Sightline Clearance",
+        "description": "Extends vision radius to 4 hexes.",
+        "params": {
+          "radius": 4
+        }
+      },
+      "effects": [
+        "+4 vision radius for the attendee",
+        "The attendee can now see the exit before the meeting ends"
+      ],
+      "cost": {
+        "paperwork": 18,
+        "stamps": 3,
+        "patience": 2
+      },
+      "tone": "slapstick",
+      "lore": "The minutes are marked eyes-only, so attendees spend the entire meeting with their eyes closed and bump into each other in the hallway. The moderator calls this excellent engagement and writes it down twice."
+    },
+    {
+      "id": "unitrole_civilians_upgrade_03",
+      "level": 3,
+      "name": "Ergonomic Reinforcement Stipend",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Lumbar Reinforcement",
+        "description": "Increases defense by 2.",
+        "params": {
+          "stat": "defense",
+          "amount": 2
+        }
+      },
+      "effects": [
+        "+2 defense for the attendee",
+        "Chairs are rotated to face the speaker, deflecting the full force of the agenda"
+      ],
+      "cost": {
+        "paperwork": 26,
+        "stamps": 5,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "A stipend buys a chair with adequate lumbar support and, more importantly, the seated occupant's stubborn refusal to be moved. Facilities approves the purchase retroactively, once the occupant has already become impossible to evict."
+    },
+    {
+      "id": "unitrole_civilians_upgrade_04",
+      "level": 4,
+      "name": "Per Diem Reclassification",
+      "ability": {
+        "kind": "upkeep_relief",
+        "name": "Budget Line Vanishing",
+        "description": "Reduces upkeep by 2.",
+        "params": {
+          "amount": 2
+        }
+      },
+      "effects": [
+        "Upkeep reduced by 2",
+        "The attendee is now funded by a budget line that audits itself out of existence"
+      ],
+      "cost": {
+        "paperwork": 35,
+        "stamps": 7,
+        "approvals": 3,
+        "patience": 2
+      },
+      "tone": "surreal",
+      "lore": "The per diem is reclassified as a non-event, so the attendee's upkeep is paid by a department that does not exist in any org chart. Payroll processes this without comment, because the form has a checkbox for departments that do not exist."
+    },
+    {
+      "id": "unitrole_civilians_upgrade_05",
+      "level": 5,
+      "name": "Optional Attendance Privilege",
+      "ability": {
+        "kind": "ability_unlock",
+        "name": "Declare Attendance Optional",
+        "description": "Unlocks the Optional Attendance utility ability.",
+        "params": {
+          "name": "Declare Attendance Optional"
+        }
+      },
+      "effects": [
+        "Unlocks the Optional Attendance utility ability",
+        "The attendee may leave early after completing the mandatory departure paperwork"
+      ],
+      "cost": {
+        "paperwork": 48,
+        "stamps": 10,
+        "approvals": 5,
+        "patience": 3,
+        "career_points": 2
+      },
+      "tone": "slapstick",
+      "lore": "Attendees may now declare a meeting optional and leave, provided they first file a form explaining why the meeting was optional all along. The form is longer than the meeting, which is the point."
+    }
+  ]
+}

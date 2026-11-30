@@ -21,6 +21,9 @@ signal building_locked(building_id: String, seconds: float)
 ## Contract v3: re-emitted verbatim from Economy so map/HUD can update the
 ## building's rank on the same frame the upgrade is bought.
 signal building_upgraded(hex: Vector2i, upgrade: Dictionary, level: int)
+## Contract v4: unit-role reclassification. Relay of UnitUpgradeSystem so the
+## map/HUD can refresh the selected unit's rank on the purchase frame.
+signal unit_upgraded(unit_id: String, upgrade: Dictionary, level: int)
 signal attack_queued(from_hex, to_hex)
 signal attack_released(from_hex, to_hex, damage: float)
 signal pending_changed(count: int)
@@ -58,6 +61,7 @@ const EraSystem = preload("res://sim/era_system.gd")
 const AgendaSystem = preload("res://sim/agenda_system.gd")
 const EnemyAI = preload("res://sim/enemy_ai.gd")
 const MiningSystem = preload("res://sim/mining_system.gd")
+const UnitUpgradeSystem = preload("res://sim/unit_upgrade_system.gd")
 
 var clock: Node = null
 var economy: Node = null
@@ -68,6 +72,9 @@ var era_system: Node = null
 var agenda_system: Node = null
 var enemy_ai: Node = null
 var mining_system: Node = null
+## Contract v4 unit-role track. Public so the map can call it directly via
+## `_sim.get("unit_upgrades")` without reaching through the Economy child.
+var unit_upgrades: Node = null
 var _faction_id: String = ""
 var _pending_ids: Array[int] = []
 ## Setup-time spawns happen before a host can connect. Replay them on the first
@@ -160,6 +167,15 @@ func setup(faction: Dictionary) -> void:
 	mining_system.call("set_era_callable", Callable(self, "get_current_era"))
 	mining_system.call("configure", faction)
 
+	# Contract v4 unit roles: faction-agnostic, so it loads its own JSON index
+	# and only needs the Economy reference for spending / tracked unit records.
+	unit_upgrades = UnitUpgradeSystem.new()
+	unit_upgrades.name = "UnitUpgradeSystem"
+	add_child(unit_upgrades)
+	unit_upgrades.connect("unit_upgraded", Callable(self, "_on_unit_upgraded"))
+	unit_upgrades.call("configure")
+	unit_upgrades.call("set_economy", economy)
+
 	clock.connect("tick", Callable(self, "_on_tick"))
 	clock.connect("tick", Callable(mimicry, "on_tick"))
 	# Agenda and AI are driven from _on_tick() together with economy/combat.
@@ -181,9 +197,11 @@ func setup(faction: Dictionary) -> void:
 
 
 func _clear_sim_children() -> void:
-	for child in [clock, economy, combat, mimicry, world_systems, era_system, agenda_system, enemy_ai, mining_system]:
+	for child in [clock, economy, combat, mimicry, world_systems, era_system, agenda_system, enemy_ai, mining_system, unit_upgrades]:
 		if child == null or not is_instance_valid(child):
 			continue
+		if child == unit_upgrades and unit_upgrades.has_method("clear"):
+			unit_upgrades.call("clear")
 		if child.get_parent() == self:
 			remove_child(child)
 		child.free()
@@ -196,6 +214,7 @@ func _clear_sim_children() -> void:
 	agenda_system = null
 	enemy_ai = null
 	mining_system = null
+	unit_upgrades = null
 	_pending_ids.clear()
 	_deferred_wildlife.clear()
 
@@ -252,6 +271,10 @@ func _on_building_locked(building_id: String, seconds: float) -> void:
 
 func _on_building_upgraded(hex: Vector2i, upgrade: Dictionary, level: int) -> void:
 	building_upgraded.emit(hex, upgrade, level)
+
+
+func _on_unit_upgraded(unit_id: String, upgrade: Dictionary, level: int) -> void:
+	unit_upgraded.emit(unit_id, upgrade, level)
 
 
 func _on_attack_queued(from_hex, to_hex) -> void:

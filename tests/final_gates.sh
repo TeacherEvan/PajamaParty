@@ -27,7 +27,7 @@ for engine in godot-4 "$HOME/.local/bin/godot-4.3"; do
 done
 
 echo "== runtime gates =="
-for gate in check_glb check_mimicry check_absurdity check_wildlife check_animation check_replica_pick check_era_agenda_ai check_digging check_audio check_upgrades check_upgrade_e2e check_visual_contract check_runtime_contract; do
+for gate in check_glb check_mimicry check_absurdity check_wildlife check_animation check_replica_pick check_era_agenda_ai check_digging check_audio check_upgrades check_upgrade_e2e check_unit_upgrades check_visual_contract check_runtime_contract; do
 	[ -f "godot/tools/$gate.gd" ] || fail "missing gate $gate"
 	printf '%-22s ' "$gate"
 	out=$(timeout 120 godot-4 --headless --path godot --script "res://tools/$gate.gd" 2>&1)
@@ -37,7 +37,7 @@ for gate in check_glb check_mimicry check_absurdity check_wildlife check_animati
 done
 
 echo "== rendered frames =="
-for tool in capture_screenshot capture_closeup capture_animation_showcase capture_cargo_playtest capture_absurdity capture_digging capture_faction_showcase capture_upgrade_showcase; do
+for tool in capture_screenshot capture_closeup capture_animation_showcase capture_cargo_playtest capture_absurdity capture_digging capture_faction_showcase capture_upgrade_showcase capture_unit_upgrades; do
 	printf '%-28s ' "$tool"
 	out=$(DISPLAY=:0 timeout 120 godot-4 --path godot --script "res://tools/$tool.gd" 2>&1)
 	printf '%s\n' "$out" | grep -E 'saved|CAPTURE_[A-Z_]+: PASS|SCRIPT ERROR' | tail -3 || fail "render $tool"
@@ -46,7 +46,7 @@ for tool in capture_screenshot capture_closeup capture_animation_showcase captur
 		fail "render errors in $tool"
 	fi
 done
-for png in game_render.png game_closeup.png animation_showcase.png cargo_playtest.png absurdity_render.png digging_render.png faction_paperwork_hegemony.png faction_cargo_cult_confederacy.png faction_synergy_syndicate.png faction_aesthetic_imperium.png faction_revisionist_collective.png upgrade_paperwork_hegemony.png upgrade_cargo_cult_confederacy.png upgrade_synergy_syndicate.png upgrade_aesthetic_imperium.png upgrade_revisionist_collective.png upgrade_live.png; do
+for png in game_render.png game_closeup.png animation_showcase.png cargo_playtest.png absurdity_render.png digging_render.png faction_paperwork_hegemony.png faction_cargo_cult_confederacy.png faction_synergy_syndicate.png faction_aesthetic_imperium.png faction_revisionist_collective.png upgrade_paperwork_hegemony.png upgrade_cargo_cult_confederacy.png upgrade_synergy_syndicate.png upgrade_aesthetic_imperium.png upgrade_revisionist_collective.png upgrade_live.png unit_upgrades.png; do
 	[ -s "$user_dir/$png" ] || fail "missing frame $png"
 done
 echo "frames present in $user_dir"

@@ -11,7 +11,8 @@ The original concept pitch and art-direction screenshots are preserved in [`READ
 | Document | What it is |
 |---|---|
 | `docs/design/prince-parody-gdd.md` | Game design: the WC3 + AoE3 + StarCraft + Factorio + Terraria fusion, hex continent, tone system, 7-phase roadmap |
-| `data/SCHEMA.md` | Content contract v2 — how to author factions and reference data |
+| `data/SCHEMA.md` | Content contracts v2/v3 + **v4 unit-role upgrades** — how to author all data |
+| `docs/plans/unit_roles_upgrade_plan.md` | Approved v4 plan: RTS research, exact 10-kind ability enum, role assignments |
 | `docs/README.md` | Repo guide |
 | `blender/ASSET_MANIFEST.md` | 3D assets to model, dimensions, budgets, build order |
 | `blender/README.md` | How to run the Blender export/LOD scripts |
@@ -37,19 +38,20 @@ godot-4 --headless --path godot --quit-after 120
 # Real rendered proof frames (saved to Godot user://) — inspect the PNGs after each run
 DISPLAY=:0 godot-4 --path godot --script res://tools/capture_screenshot.gd
 DISPLAY=:0 godot-4 --path godot --script res://tools/capture_faction_showcase.gd
+DISPLAY=:0 godot-4 --path godot --script res://tools/capture_unit_upgrades.gd
 bash tests/final_gates.sh   # full sweep: content, engines, runtime gates, frames, export
 
 # Play: Godot 4.2+ → open the `godot/` folder as a project → F5
 #   WASD/edges/middle-drag: camera   wheel: zoom
 #   LMB: select   RMB: move (or attack the Audit Target)   SPACE: stamp
-#   TAB: codex
+#   U: upgrade selected building   Y: reclassify selected unit   TAB: codex
 ```
 
 > The Godot codex reads JSON from the sibling `data/` folder via an absolute path helper in `godot/autoload/faction_database.gd`. Exported builds need that data bundled — see the comment in that file.
 
 ## Status
 
-**Ready for review.** Phases 1 and 2, the massive-expansion, acceptance and Terraria/audio waves are all implemented and verified. One 817-hex continent with no map switching; all five factions selectable from the dashboard (two with GLB art, three with procedural stand-ins); both art-backed factions spawn their full 10 units + 10 buildings. Live world systems: 4 eras with gates, 10 playable agenda cards per faction, real-time enemy AI, 4 seasons, 12 technologies, 12 missions, 5 elements, 15 wildlife. Cargo Cult facsimiles are clickable/copyable; construction, upgrade and active-mine visuals animate; loading screens run.
+**Ready for review.** Phases 1 and 2, the massive-expansion, acceptance and Terraria/audio waves are all implemented and verified. One 817-hex continent with no map switching; all five factions selectable from the dashboard, all with GLB art, each spawning its full 10 units + 10 buildings. Live world systems: 4 eras with gates, 10 playable agenda cards per faction, real-time enemy AI, 4 seasons, 12 technologies, 12 missions, 5 elements, 15 wildlife. Cargo Cult facsimiles are clickable/copyable; construction, upgrade and active-mine visuals animate; loading screens run.
 
 **Terraria layer:** two diggable strata beneath the surface — The Archives (depth 1) and The Deep Filing (depth 2) — with real-time site progress at 10 Hz, era gates, depth-2 access only after a completed dig on the same hex, authored resource yields, and four embedded node types. `X` toggles a reversible cutaway excavation view, `Z` cycles depth, and LMB starts a dig; active shafts show filling discs, completed tunnels a rimmed mouth and yield label. **Audio:** seven procedural WAV cues decoded at runtime and bound to live GameDirector signals, with rate limiting and graceful silence in headless/exported builds. A three-bed adaptive soundtrack (surface, Archives, Deep Filing) is synthesized with ffmpeg (`aecho` + EQ + `loudnorm` → Ogg Vorbis), loops seamlessly, and crossfades on era changes and when `X`/`Z` change the excavation context. Rebuild with `bash godot/tools/build_music.sh`.
 
@@ -57,7 +59,7 @@ Underground cells carry six small Blender-authored GLB props (shelves, cabinets,
 
 **Visual skin:** HUD, codex, dashboard and tabs share one manila-folder theme (`godot/theme/codex_theme.gd`) with ink-on-paper contrast (12:1), tactile edges, a full button-state set and a readable type hierarchy. The HUD and department panel no longer overlap.
 
-Content validator green; editor scans and 120-tick runs clean on Godot 4.7.2 and 4.3; all nine runtime QA gates pass. `bash tests/final_gates.sh` → `FINAL GATES: PASS`, including six real rendered frames and an exported Linux binary that boots with bundled `data/`, 107 GLBs, underground data and audio (`Factions: 5 | Reference sets: 12 | Validation: OK | MAP: radius=16 tiles=817`, `AudioDirector cues=7`). Real rendered frames live in Godot `user://`; `FINAL GATES` re-renders them all. See `HANDOFF.md` for detail.
+Content validator green; editor scans and 120-tick runs clean on Godot 4.7.2 and 4.3; all 14 runtime QA gates pass. `bash tests/final_gates.sh` → `FINAL GATES: PASS`, including the real rendered frames and an exported Linux binary that boots with bundled `data/` (including all 10 unit-role files), every art kit, underground data and audio (`Factions: 5 | Reference sets: 12 | Validation: OK | MAP: radius=16 tiles=817`, `AudioDirector cues=7`). Real rendered frames live in Godot `user://`; `FINAL GATES` re-renders them all. See `HANDOFF.md` for detail.
 
 ## Upgrade system
 
@@ -95,6 +97,55 @@ checked by `tests/check_export.sh` (drift, presence and PCK membership).
 `CHECK_UPGRADES: PASS (upgrades=250, kinds=14, levels=5)`,
 `CHECK_UPGRADE_E2E: PASS signals=5`, all six upgrade frames, clean editor scans
 on Godot 4.7.2 and 4.3, and `CHECK_EXPORT: PASS` with `upgrade_kit` in the PCK.
+
+## Unit roles (contract v4)
+
+A parallel, faction-agnostic upgrade track now applies to **units**, not just
+buildings: `data/unit_roles/` holds exactly **10 role files × 5 sequential
+ranks = 50 upgrades**. Every rank is one typed ability from a closed
+**10-kind enum** — `stat_boost`, `gather_boost`, `build_speed`, `repair`,
+`heal`, `vision`, `transport`, `upkeep_relief`, `morale`, `ability_unlock` —
+with exact params and a strictly rising cost. The RTS "priest" archetype is
+deliberately the fictional **Ritual Auditors**: forms, stamps and compulsory
+procedure, never a real faith.
+
+| Track | Dossier name | Sample ladder |
+|---|---|---|
+| workers | Clerk Processors | gather → build speed → repair → stats → upkeep relief |
+| civilians | Nonessential Attendees | morale → vision → stats → upkeep → ability unlock |
+| miners | Subterranean Filing Crews | gather → stats → vision → repair → ability unlock |
+| foragers | Commissary Scavengers | gather → stats → morale → vision → upkeep relief |
+| priests | Ritual Auditors | heal → vision → morale → stats → ability unlock |
+| soldiers | Form-Up Infantry | attack → armor → hp → morale → ability unlock |
+| mercenaries | Contracted Enforcers | stats → upkeep relief → gather → morale → ability unlock |
+| vehicles | Committee Transports | transport → armor → speed → repair → vision |
+| aircraft | Overhead Pamphlet Droppers | vision → speed → attack → ability unlock → morale |
+| boats | Bureaucratic Barges | transport → attack → armor → repair → gather |
+
+In play, **select a unit and press `Y`** to file its next reclassification.
+A deterministic "mandatory reclassification" rule maps each unit id to one of
+the ten tracks (sum of its character codes mod 10), so all 50 upgrades are
+reachable across the authored units. The HUD's `UNIT RECLASSIFICATION` line
+shows the track, rank `n/5`, next upgrade name and the effective cost;
+already-placed units receive the effect immediately (retroactive, like classic
+RTS weapon/armor levels). The nametag gains `[Rn]` and the unit stacks one
+distinct 3D ornament per earned rank.
+
+Art lives in `blender/exports/gltf/unit_role_kit/` as ten low-poly GLBs
+(`UPG_ROLE_<role>_01.glb`) — clipboard halo, lanyard badge, drill rig, basket,
+minutes stack, shoulder plate, contract scroll, cargo crate, propeller disc
+and rudder fin. Missing art degrades to a procedural token, so gates and dev
+runs never crash.
+
+**Proof gates:** `godot/tools/check_unit_upgrades.gd` drives the real
+`UnitUpgradeSystem` and `Economy` through 10 units × 5 ranks and prints
+`CHECK_UNIT_UPGRADES: PASS (roles=10, upgrades=50, kinds=10, signals=50)`.
+`godot/tools/capture_unit_upgrades.gd` renders `user://unit_upgrades.png`: a
+plain R0 baseline beside ten R5 units, each with its distinct ornament stack,
+captioned with the live sim result. Both are wired into `tests/final_gates.sh`;
+the role files and ornaments are bundled by `godot/tools/sync_bundle.sh` and
+asserted in the PCK by `tests/check_export.sh`. The content validator now
+reports 27 files / 24,603 checks across contracts v2, v3 and v4.
 
 ## Second-round improvements
 

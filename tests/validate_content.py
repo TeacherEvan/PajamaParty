@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
 """Headless content validator for Prince Parody (content contract v2, plus the
-additive contract v3 building-upgrade checks; ``schema_version`` stays 2).
+additive contract v3 building-upgrade checks and contract v4 unit-role
+upgrades; ``schema_version`` stays 2 for v2/v3 and is 3 only inside the new
+``data/unit_roles/`` files).
 
 Run from the workspace root:
 
     python3 tests/validate_content.py
 
-This script discovers every JSON file under ``data/factions/`` and
-``data/reference/`` and checks it against ``data/SCHEMA.md``. It is designed
-to run with no Godot installation and with no third-party packages: missing
-directories, missing files, unreadable files and malformed JSON are all
-reported clearly instead of raising an uncaught exception.
+This script discovers every JSON file under ``data/factions/``,
+``data/reference/`` and ``data/unit_roles/`` and checks it against
+``data/SCHEMA.md``. It is designed to run with no Godot installation and with
+no third-party packages: missing directories, missing files, unreadable files
+and malformed JSON are all reported clearly instead of raising an uncaught
+exception.
 
 Exit status is 0 only when every discovered file passes and every expected
-Phase 1 file is present and valid.
+Phase 1 file (17 faction/reference files) and unit-role file (10 files) is
+present and valid.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 FACTION_DIR = ROOT / "data" / "factions"
 REFERENCE_DIR = ROOT / "data" / "reference"
+UNIT_ROLE_DIR = ROOT / "data" / "unit_roles"
 
 SCHEMA_VERSION = 2
 
@@ -186,6 +191,79 @@ EXPECTED_REFERENCES = {
     "underground": 6,
 }
 REFERENCE_KEYS = ("id", "name", "entries")
+
+# --- Contract v4: unit-role upgrades (additive; only these files use v3) ---
+UNIT_ROLE_SCHEMA_VERSION = 3
+
+# Closed file set: filename stem -> authored upgrade count. A role file that is
+# not in this table is refused, just like an uncontracted reference file.
+EXPECTED_UNIT_ROLES: dict[str, int] = {
+    "workers": UPGRADE_COUNT,
+    "civilians": UPGRADE_COUNT,
+    "miners": UPGRADE_COUNT,
+    "foragers": UPGRADE_COUNT,
+    "priests": UPGRADE_COUNT,
+    "soldiers": UPGRADE_COUNT,
+    "mercenaries": UPGRADE_COUNT,
+    "vehicles": UPGRADE_COUNT,
+    "aircraft": UPGRADE_COUNT,
+    "boats": UPGRADE_COUNT,
+}
+UNIT_ROLE_KEYS = (
+    "schema_version",
+    "id",
+    "role",
+    "name",
+    "archetype",
+    "research",
+    "upgrades",
+)
+UNIT_RESEARCH_KEYS = ("sources", "popular_features")
+UNIT_SOURCE_KEYS = ("title", "url", "finding")
+# `effects` is optional in v4: the ability params carry the mechanics and some
+# authored roles omit the prose array. No other extra key is permitted.
+UNIT_UPGRADE_KEYS = ("id", "level", "name", "ability", "cost", "tone", "lore")
+UNIT_UPGRADE_OPTIONAL_KEYS = ("effects",)
+UNIT_ABILITY_PARAMS: dict[str, tuple[str, ...]] = {
+    "stat_boost": ("stat", "amount"),
+    "gather_boost": ("resource", "percent"),
+    "build_speed": ("percent",),
+    "repair": ("amount",),
+    "heal": ("amount", "radius"),
+    "vision": ("radius",),
+    "transport": ("capacity",),
+    "upkeep_relief": ("amount",),
+    "morale": ("amount",),
+    "ability_unlock": ("name",),
+}
+UNIT_ABILITY_STATS = frozenset({"hp", "attack", "defense", "move"})
+MIN_POPULAR_FEATURES = 3
+BANNED_REAL_GROUP_TERMS = (
+    "christian",
+    "muslim",
+    "jewish",
+    "jews",
+    "islam",
+    "hindu",
+    "buddhist",
+    "sikh",
+    "atheist",
+    "ethnic",
+    "religious",
+    "tribal",
+    "tribe",
+    "clan",
+    "crusade",
+    "jihad",
+    "holy war",
+    "genocide",
+)
+BANNED_REAL_GROUP_RE = re.compile(
+    r"\b(?:"
+    + "|".join(re.escape(term) for term in BANNED_REAL_GROUP_TERMS)
+    + r")\b",
+    re.IGNORECASE,
+)
 
 ID_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 LINE = "=" * 72
@@ -886,6 +964,384 @@ def validate_reference(data: Any, checker: Checker, expected_count: int) -> None
 
 
 # ---------------------------------------------------------------------------
+# Unit-role validation (contract v4, additive; schema_version == 3)
+# ---------------------------------------------------------------------------
+
+
+def collect_all_ids(value: Any, found: set[str]) -> None:
+    """Collect every authored `id` string, including nested upgrade ids.
+
+    Used to seed the global namespace check for v4: a unit-role upgrade id may
+    not collide with a faction id, any v2 section id or any v3 building
+    upgrade id in any faction or reference file.
+    """
+    if isinstance(value, dict):
+        ident = value.get("id")
+        if is_text(ident):
+            found.add(ident)
+        for item in value.values():
+            collect_all_ids(item, found)
+    elif isinstance(value, list):
+        for item in value:
+            collect_all_ids(item, found)
+
+
+def check_no_real_groups(checker: Checker, text: Any, ctx: str) -> None:
+    """Enforce the fictional-bureaucracies-only rule on v4 prose."""
+    if not is_text(text):
+        return
+    match = BANNED_REAL_GROUP_RE.search(text)
+    ok = match is None
+    checker.require(
+        ok,
+        ""
+        if ok
+        else f"{ctx}: real-world people/religion reference "
+        f"'{match.group(0)}' is not allowed",
+    )
+
+
+def validate_unit_research(checker: Checker, research: Any, ctx: str) -> None:
+    if not checker.require(
+        isinstance(research, dict),
+        f"{ctx}: expected an object, got {type(research).__name__}",
+    ):
+        return
+    keys = set(research)
+    checker.require(
+        keys == set(UNIT_RESEARCH_KEYS),
+        f"{ctx}: exact keys must be {list(UNIT_RESEARCH_KEYS)}, got {sorted(keys)}",
+    )
+
+    sources = required_list(checker, research, "sources", ctx)
+    if sources is not None:
+        checker.require(len(sources) > 0, f"{ctx}.sources: must contain at least one source")
+        for index, source in enumerate(sources):
+            s_ctx = f"{ctx}.sources[{index}]"
+            if not checker.require(
+                isinstance(source, dict),
+                f"{s_ctx}: expected an object, got {type(source).__name__}",
+            ):
+                continue
+            source_keys = set(source)
+            checker.require(
+                source_keys == set(UNIT_SOURCE_KEYS),
+                f"{s_ctx}: exact keys must be {list(UNIT_SOURCE_KEYS)}, "
+                f"got {sorted(source_keys)}",
+            )
+            for key in UNIT_SOURCE_KEYS:
+                required_text(checker, source, key, s_ctx)
+            url = source.get("url")
+            if is_text(url):
+                checker.require(
+                    url.startswith(("http://", "https://")),
+                    f"{s_ctx}.url: must be an http(s) URL, got {url!r}",
+                )
+            check_no_real_groups(checker, source.get("title"), f"{s_ctx}.title")
+            check_no_real_groups(checker, source.get("finding"), f"{s_ctx}.finding")
+
+    features = required_list(checker, research, "popular_features", ctx)
+    if features is not None:
+        checker.require(
+            len(features) >= MIN_POPULAR_FEATURES,
+            f"{ctx}.popular_features: expected at least {MIN_POPULAR_FEATURES} "
+            f"features, got {len(features)}",
+        )
+        all_text = all(is_text(feature) for feature in features)
+        checker.require(
+            all_text, f"{ctx}.popular_features: every feature must be a non-empty string"
+        )
+        if all_text:
+            checker.require(
+                len(set(features)) == len(features),
+                f"{ctx}.popular_features: features must be unique",
+            )
+        for index, feature in enumerate(features):
+            check_no_real_groups(checker, feature, f"{ctx}.popular_features[{index}]")
+
+
+def validate_unit_param(checker: Checker, key: str, value: Any, ctx: str) -> None:
+    if key == "stat":
+        checker.require(
+            value in UNIT_ABILITY_STATS,
+            f"{ctx}: must be one of {sorted(UNIT_ABILITY_STATS)}, got {value!r}",
+        )
+    elif key == "resource":
+        checker.require(
+            value in ALLOWED_RESOURCES,
+            f"{ctx}: unknown resource key '{value}' "
+            f"(allowed: {', '.join(sorted(ALLOWED_RESOURCES))})",
+        )
+    elif key == "name":
+        checker.require(is_text(value), f"{ctx}: must be a non-empty string")
+        check_no_real_groups(checker, value, ctx)
+    elif key in ("percent", "amount", "capacity", "radius"):
+        checker.require(
+            is_number(value),
+            f"{ctx}: must be a number, got {type(value).__name__}",
+        )
+        if is_number(value):
+            ok = value >= 0 if key == "radius" else value > 0
+            checker.require(ok, f"{ctx}: must be {'>= 0' if key == 'radius' else '> 0'}")
+
+
+def validate_unit_ability(checker: Checker, ability: Any, ctx: str) -> str:
+    """Validate a v4 ability object; returns its kind ('' when invalid)."""
+    if not checker.require(
+        isinstance(ability, dict),
+        f"{ctx}: expected an object, got {type(ability).__name__}",
+    ):
+        return ""
+    checker.require(
+        set(ability) == set(ABILITY_KEYS),
+        f"{ctx}: exact keys must be {list(ABILITY_KEYS)}, got {sorted(ability.keys())}",
+    )
+    for key in ("name", "description"):
+        required_text(checker, ability, key, ctx)
+        check_no_real_groups(checker, ability.get(key), f"{ctx}.{key}")
+
+    kind = ability.get("kind")
+    if kind not in UNIT_ABILITY_PARAMS:
+        checker.require(
+            False,
+            f"{ctx}.kind: unknown v4 ability kind '{kind}' "
+            f"(allowed: {', '.join(sorted(UNIT_ABILITY_PARAMS))})",
+        )
+        return ""
+    params = ability.get("params")
+    if not checker.require(
+        isinstance(params, dict),
+        f"{ctx}.params: expected an object, got {type(params).__name__}",
+    ):
+        return str(kind)
+    expected = set(UNIT_ABILITY_PARAMS[kind])
+    actual = set(params.keys())
+    checker.require(
+        actual == expected,
+        f"{ctx}.params: kind '{kind}' requires exactly {sorted(expected)}, "
+        f"got {sorted(actual)}",
+    )
+    for key in expected & actual:
+        validate_unit_param(checker, key, params[key], f"{ctx}.params.{key}")
+    return str(kind)
+
+
+def validate_unit_role_upgrade(
+    checker: Checker,
+    upgrade: Any,
+    role: str,
+    index: int,
+    global_ids: dict[str, str],
+    seen_names: dict[str, str],
+    seen_lores: dict[str, str],
+    kinds: set[str],
+    levels: set[int],
+    totals: dict[int, float],
+    tones: set[str],
+) -> None:
+    ctx = f"unit_role_{role}.upgrades[{index}]"
+    if not checker.require(
+        isinstance(upgrade, dict),
+        f"{ctx}: expected an object, got {type(upgrade).__name__}",
+    ):
+        return
+    allowed_keys = set(UNIT_UPGRADE_KEYS) | set(UNIT_UPGRADE_OPTIONAL_KEYS)
+    missing = sorted(set(UNIT_UPGRADE_KEYS) - set(upgrade))
+    extra = sorted(set(upgrade) - allowed_keys)
+    checker.require(
+        not missing and not extra,
+        f"{ctx}: required keys {list(UNIT_UPGRADE_KEYS)}, optional "
+        f"{list(UNIT_UPGRADE_OPTIONAL_KEYS)}; missing {missing}, unexpected {extra}",
+    )
+
+    level = upgrade.get("level")
+    valid_level = type(level) is int and 1 <= level <= UPGRADE_COUNT
+    checker.require(
+        valid_level,
+        f"{ctx}.level: must be an integer 1..{UPGRADE_COUNT}, got {level!r}",
+    )
+    if valid_level:
+        levels.add(level)
+
+    ident = upgrade.get("id")
+    check_id(checker, ident, f"{ctx}.id")
+    if is_text(ident):
+        if valid_level:
+            expected_id = f"unitrole_{role}_upgrade_0{level}"
+            checker.require(
+                ident == expected_id,
+                f"{ctx}.id: '{ident}' must equal '{expected_id}' "
+                "(pattern unitrole_<role>_upgrade_0<level>)",
+            )
+        if ident in global_ids:
+            checker.require(
+                False,
+                f"{ctx}.id: duplicate id '{ident}' across all sections "
+                f"(also in '{global_ids[ident]}')",
+            )
+        else:
+            global_ids[ident] = ctx
+
+    for key, seen in (("name", seen_names), ("lore", seen_lores)):
+        value = upgrade.get(key)
+        required_text(checker, upgrade, key, ctx)
+        if is_text(value):
+            check_no_real_groups(checker, value, f"{ctx}.{key}")
+            if value in seen:
+                checker.require(
+                    False, f"{ctx}.{key}: duplicate {key} '{value}' (also in '{seen[value]}')"
+                )
+            else:
+                seen[value] = ctx
+
+    tone = upgrade.get("tone")
+    checker.require(
+        tone in ALLOWED_TONES,
+        f"{ctx}.tone: tone '{tone}' is not one of {sorted(ALLOWED_TONES)}",
+    )
+    if tone in ALLOWED_TONES:
+        tones.add(tone)
+
+    cost = upgrade.get("cost")
+    check_resource_dict(checker, cost, f"{ctx}.cost")
+    if isinstance(cost, dict):
+        for resource, amount in cost.items():
+            if is_number(amount):
+                checker.require(
+                    amount >= 1,
+                    f"{ctx}.cost.{resource}: amount must be >= 1, got {amount!r}",
+                )
+        if valid_level:
+            totals[level] = sum(
+                amount for amount in cost.values() if is_number(amount)
+            )
+
+    if "effects" in upgrade:
+        effects = required_list(checker, upgrade, "effects", ctx)
+        if effects is not None:
+            all_text = all(is_text(tag) for tag in effects)
+            checker.require(
+                all_text, f"{ctx}.effects: every effect must be a non-empty string"
+            )
+            for e_index, tag in enumerate(effects):
+                if not is_text(tag):
+                    continue
+                lowered = tag.lower()
+                for phrase in BANNED_UPGRADE_PHRASES:
+                    checker.require(
+                        phrase not in lowered,
+                        f"{ctx}.effects[{e_index}]: banned phrase '{phrase}'",
+                    )
+                check_no_real_groups(checker, tag, f"{ctx}.effects[{e_index}]")
+
+    if "ability" in upgrade:
+        kind = validate_unit_ability(checker, upgrade["ability"], f"{ctx}.ability")
+        if kind:
+            kinds.add(kind)
+
+
+def validate_unit_role(
+    data: Any,
+    checker: Checker,
+    role: str,
+    global_ids: dict[str, str],
+    seen_names: dict[str, str],
+    seen_lores: dict[str, str],
+    kinds: set[str],
+) -> None:
+    ctx = f"unit_role_{role}"
+    if not checker.require(
+        isinstance(data, dict),
+        f"{ctx}: top-level JSON value must be an object, got {type(data).__name__}",
+    ):
+        return
+    keys = set(data)
+    checker.require(
+        keys == set(UNIT_ROLE_KEYS),
+        f"{ctx}: exact keys must be {list(UNIT_ROLE_KEYS)}, got {sorted(keys)}",
+    )
+
+    version = data.get("schema_version")
+    checker.require(
+        type(version) is int and version == UNIT_ROLE_SCHEMA_VERSION,
+        f"{ctx}.schema_version: must be the integer {UNIT_ROLE_SCHEMA_VERSION}, "
+        f"got {version!r}",
+    )
+
+    ident = data.get("id")
+    check_id(checker, ident, f"{ctx}.id")
+    expected_id = f"unit_role_{role}"
+    if is_text(ident):
+        checker.require(
+            ident == expected_id,
+            f"{ctx}.id: '{ident}' must equal '{expected_id}'",
+        )
+        if ident in global_ids:
+            checker.require(
+                False,
+                f"{ctx}.id: duplicate id '{ident}' across all sections "
+                f"(also in '{global_ids[ident]}')",
+            )
+        else:
+            global_ids[ident] = ctx
+
+    checker.require(
+        data.get("role") == role,
+        f"{ctx}.role: must equal the filename stem '{role}', got {data.get('role')!r}",
+    )
+    for key in ("name", "archetype"):
+        required_text(checker, data, key, ctx)
+        check_no_real_groups(checker, data.get(key), f"{ctx}.{key}")
+
+    validate_unit_research(checker, data.get("research"), f"{ctx}.research")
+
+    upgrades = required_list(checker, data, "upgrades", ctx)
+    if upgrades is None:
+        checker.details = "upgrades=0"
+        return
+    checker.require(
+        len(upgrades) == UPGRADE_COUNT,
+        f"{ctx}.upgrades: expected exactly {UPGRADE_COUNT} upgrades, "
+        f"got {len(upgrades)}",
+    )
+
+    # Names and lore are unique across *all* role files, not just this one.
+    levels: set[int] = set()
+    totals: dict[int, float] = {}
+    tones: set[str] = set()
+    role_kinds: set[str] = set()
+    for index, upgrade in enumerate(upgrades):
+        validate_unit_role_upgrade(
+            checker, upgrade, role, index, global_ids, seen_names, seen_lores,
+            role_kinds, levels, totals, tones,
+        )
+    kinds.update(role_kinds)
+
+    checker.require(
+        levels == set(range(1, UPGRADE_COUNT + 1)),
+        f"{ctx}.upgrades: levels must be exactly "
+        f"{list(range(1, UPGRADE_COUNT + 1))}, got {sorted(levels)}",
+    )
+    for level in range(2, UPGRADE_COUNT + 1):
+        if level in totals and (level - 1) in totals:
+            checker.require(
+                totals[level] > totals[level - 1],
+                f"{ctx}.upgrades: total cost must rise with level "
+                f"(level {level} total {totals[level]} must exceed "
+                f"level {level - 1} total {totals[level - 1]})",
+            )
+    checker.require(
+        len(tones) >= 2,
+        f"{ctx}.upgrades: tone must cover at least 2 of "
+        f"{sorted(ALLOWED_TONES)}, got {sorted(tones)}",
+    )
+    checker.details = (
+        f"upgrades={len(upgrades)} levels={len(levels)} "
+        f"tones={len(tones)} kinds={len(role_kinds)}"
+    )
+
+
+# ---------------------------------------------------------------------------
 # Discovery + reporting
 # ---------------------------------------------------------------------------
 
@@ -933,22 +1389,34 @@ def print_result(checker: Checker, path: Path | None, status: str) -> None:
 
 def main() -> int:
     print(LINE)
-    print("Prince Parody — Content Validation (content contract v2)")
+    print(
+        "Prince Parody — Content Validation "
+        "(contract v2 + v3 building upgrades + v4 unit roles)"
+    )
     print(LINE)
     print(f"Workspace root: {ROOT}")
-    print(f"Schema: schema_version == {SCHEMA_VERSION}")
+    print(
+        f"Schema: schema_version == {SCHEMA_VERSION} "
+        f"(v4 unit-role files use {UNIT_ROLE_SCHEMA_VERSION})"
+    )
     print(f"Faction dir:    {relative(FACTION_DIR)}")
     print(f"Reference dir:  {relative(REFERENCE_DIR)}")
+    print(f"Unit-role dir:  {relative(UNIT_ROLE_DIR)}")
     print()
 
     faction_files = discover(FACTION_DIR)
     reference_files = discover(REFERENCE_DIR)
+    unit_role_files = discover(UNIT_ROLE_DIR)
     expected_faction_paths = {
         FACTION_DIR / f"{name}.json": name for name in EXPECTED_FACTIONS
     }
     expected_reference_paths = {
         REFERENCE_DIR / f"{name}.json": count
         for name, count in EXPECTED_REFERENCES.items()
+    }
+    expected_unit_role_paths = {
+        UNIT_ROLE_DIR / f"{name}.json": count
+        for name, count in EXPECTED_UNIT_ROLES.items()
     }
 
     print("Discovery")
@@ -960,7 +1428,11 @@ def main() -> int:
         print(f"  Reference JSON files found: {len(reference_files)}")
     else:
         print(f"  Reference directory missing: {relative(REFERENCE_DIR)}")
-    if not faction_files and not reference_files:
+    if UNIT_ROLE_DIR.is_dir():
+        print(f"  Unit-role JSON files found: {len(unit_role_files)}")
+    else:
+        print(f"  Unit-role directory missing: {relative(UNIT_ROLE_DIR)}")
+    if not faction_files and not reference_files and not unit_role_files:
         print()
         print("  NOTE: No content JSON found. Phase 1 faction/reference files are")
         print("  authored by other agents; this validator reports what is present.")
@@ -974,6 +1446,8 @@ def main() -> int:
     total_checks = 0
     total_errors = 0
     total_warnings = 0
+    # Global namespace seed for v4: every authored id from every v2/v3 file.
+    all_ids: set[str] = set()
 
     def record(checker: Checker, path: Path | None, status: str) -> None:
         nonlocal checked, passed, failed, missing, total_checks, total_errors
@@ -996,6 +1470,7 @@ def main() -> int:
         checker = Checker(relative(path))
         data = load_json(path, checker)
         if data is not None:
+            collect_all_ids(data, all_ids)
             validate_faction(data, checker)
         record(checker, path, "pass" if not checker.errors else "fail")
 
@@ -1004,6 +1479,7 @@ def main() -> int:
         checker = Checker(relative(path))
         data = load_json(path, checker)
         if data is not None:
+            collect_all_ids(data, all_ids)
             expected = expected_reference_paths.get(path)
             if expected is None:
                 checker.require(
@@ -1016,10 +1492,46 @@ def main() -> int:
                 validate_reference(data, checker, expected)
         record(checker, path, "pass" if not checker.errors else "fail")
 
-    # Expected Phase 1 files that were not discovered.
-    for path in faction_files + reference_files:
+    # Validate every discovered unit-role file (contract v4). The global id map
+    # is shared across roles so ids cannot collide between two role files.
+    global_ids: dict[str, str] = {ident: "v2/v3 content" for ident in all_ids}
+    seen_names: dict[str, str] = {}
+    seen_lores: dict[str, str] = {}
+    seen_kinds: set[str] = set()
+    unit_upgrades_seen = 0
+    for path in unit_role_files:
+        checker = Checker(relative(path))
+        data = load_json(path, checker)
+        if data is not None:
+            role = path.stem
+            if isinstance(data, dict) and isinstance(data.get("upgrades"), list):
+                unit_upgrades_seen += len(data["upgrades"])
+            if role not in EXPECTED_UNIT_ROLES:
+                checker.require(
+                    False,
+                    f"unexpected unit-role file — no contract entry for role "
+                    f"'{role}'; refusing to ship an uncontracted role set",
+                )
+            validate_unit_role(
+                data, checker, role, global_ids, seen_names, seen_lores, seen_kinds
+            )
+        record(checker, path, "pass" if not checker.errors else "fail")
+
+    # The ten roles must together exercise the closed ten-kind enum.
+    if seen_kinds != set(UNIT_ABILITY_PARAMS):
+        checker = Checker("data/unit_roles (cross-file)")
+        checker.require(
+            False,
+            f"unit roles must cover all {len(UNIT_ABILITY_PARAMS)} ability kinds; "
+            f"missing {sorted(set(UNIT_ABILITY_PARAMS) - seen_kinds)}",
+        )
+        record(checker, None, "fail")
+
+    # Expected files that were not discovered.
+    for path in faction_files + reference_files + unit_role_files:
         expected_faction_paths.pop(path, None)
         expected_reference_paths.pop(path, None)
+        expected_unit_role_paths.pop(path, None)
     for path in sorted(expected_faction_paths):
         checker = Checker(relative(path))
         checker.require(False, "expected Phase 1 faction file is missing")
@@ -1027,6 +1539,10 @@ def main() -> int:
     for path in sorted(expected_reference_paths):
         checker = Checker(relative(path))
         checker.require(False, "expected Phase 1 reference file is missing")
+        record(checker, None, "miss")
+    for path in sorted(expected_unit_role_paths):
+        checker = Checker(relative(path))
+        checker.require(False, "expected unit-role file is missing")
         record(checker, None, "miss")
 
     print(DASH)
@@ -1040,6 +1556,20 @@ def main() -> int:
         f"{len(EXPECTED_REFERENCES)} expected"
     )
     print(
+        f"  Phase 1 files (factions + references): "
+        f"{len(faction_files) + len(reference_files)} found / "
+        f"{len(EXPECTED_FACTIONS) + len(EXPECTED_REFERENCES)} expected"
+    )
+    print(
+        f"  Unit-role files: {len(unit_role_files)} found / "
+        f"{len(EXPECTED_UNIT_ROLES)} expected"
+    )
+    print(
+        f"  Unit-role upgrades: {unit_upgrades_seen} found / "
+        f"{len(EXPECTED_UNIT_ROLES) * UPGRADE_COUNT} expected "
+        f"({len(seen_kinds)} kinds)"
+    )
+    print(
         f"  Files validated: {checked} "
         f"({passed} passed, {failed} failed, {missing} missing)"
     )
@@ -1050,7 +1580,7 @@ def main() -> int:
     ok = total_errors == 0
     print()
     if ok:
-        print("RESULT: PASS — all content satisfies contract v2")
+        print("RESULT: PASS — all content satisfies contracts v2, v3 and v4")
         return 0
     print(f"RESULT: FAIL — {total_errors} error(s) found")
     return 1

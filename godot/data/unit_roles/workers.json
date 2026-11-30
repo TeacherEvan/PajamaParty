@@ -1,0 +1,133 @@
+{
+  "schema_version": 3,
+  "id": "unit_role_workers",
+  "role": "workers",
+  "name": "Clerk Processors",
+  "archetype": "Worker",
+  "research": {
+    "sources": [
+      {
+        "title": "Liquipedia — Harvester (StarCraft II)",
+        "url": "https://liquipedia.net/starcraft2/Harvester",
+        "finding": "Workers gather resources and construct buildings, with repair as a role-specific addition, and their upgrades are retroactive stat or ability improvements purchased with time and resources."
+      },
+      {
+        "title": "Age of Empires Wiki — Upgrade",
+        "url": "https://ageofempires.fandom.com/wiki/Upgrade_(Age_of_Empires)",
+        "finding": "Unit upgrades transform a worker into a higher-attribute version of itself, with role-targeted bonuses such as faster gathering."
+      }
+    ],
+    "popular_features": [
+      "gather resources",
+      "construct buildings",
+      "repair structures",
+      "weak self-defence",
+      "upgradeable gather rate"
+    ]
+  },
+  "upgrades": [
+    {
+      "id": "unitrole_workers_upgrade_01",
+      "level": 1,
+      "name": "Form Duplication Addendum",
+      "ability": {
+        "kind": "gather_boost",
+        "name": "Double Filing",
+        "description": "Increases paperwork gathering by ten percent through the simple expedient of filing the same form twice.",
+        "params": {
+          "resource": "paperwork",
+          "percent": 10
+        }
+      },
+      "cost": {
+        "paperwork": 10,
+        "stamps": 2
+      },
+      "tone": "deadpan",
+      "lore": "The clerk discovered that one form can be filed twice if nobody reads the number in the corner. Output rose ten percent, and the Audit Office declined to comment on the second copy."
+    },
+    {
+      "id": "unitrole_workers_upgrade_02",
+      "level": 2,
+      "name": "Standing Desk Mandate",
+      "ability": {
+        "kind": "build_speed",
+        "name": "Chair-Free Construction",
+        "description": "Boosts construction speed by fifteen percent now that nobody is permitted to sit down on the job.",
+        "params": {
+          "percent": 15
+        }
+      },
+      "cost": {
+        "paperwork": 18,
+        "stamps": 4,
+        "approvals": 1
+      },
+      "tone": "slapstick",
+      "lore": "Every chair was removed from every worksite so that foundations could be stamped while standing, which the handbook calls fifteen percent more productive despite there being no record that anyone ever sat down in the first place."
+    },
+    {
+      "id": "unitrole_workers_upgrade_03",
+      "level": 3,
+      "name": "Approved Patch Protocol",
+      "ability": {
+        "kind": "repair",
+        "name": "Sanctioned Filler",
+        "description": "Lets the clerk repair structures at a rate of two points per break using only pre-approved filler.",
+        "params": {
+          "amount": 2
+        }
+      },
+      "cost": {
+        "paperwork": 28,
+        "stamps": 6,
+        "approvals": 2
+      },
+      "tone": "deadpan",
+      "lore": "Damaged structures are now patched with officially sanctioned filler applied at two units per coffee break. The filler is exactly the colour of the paperwork, so no one can tell where the wall ends and the memo begins."
+    },
+    {
+      "id": "unitrole_workers_upgrade_04",
+      "level": 4,
+      "name": "Ergonomic Riot Shield",
+      "ability": {
+        "kind": "stat_boost",
+        "name": "Laminated Policy",
+        "description": "Raises defence by two by folding the workplace safety policy into a shield that attackers must read before striking.",
+        "params": {
+          "stat": "defense",
+          "amount": 2
+        }
+      },
+      "cost": {
+        "paperwork": 40,
+        "stamps": 9,
+        "approvals": 3,
+        "career_points": 1
+      },
+      "tone": "surreal",
+      "lore": "Each clerk now carries a laminated copy of the workplace safety policy folded into a defensive shape. It stops nothing physical, but an attacker must first complete a hazard report before being permitted to continue."
+    },
+    {
+      "id": "unitrole_workers_upgrade_05",
+      "level": 5,
+      "name": "Perpetual Internship Exemption",
+      "ability": {
+        "kind": "upkeep_relief",
+        "name": "Training Exemption",
+        "description": "Reduces upkeep by one because an indefinite intern cannot legally be billed for rent, docking fees, or their own stamps.",
+        "params": {
+          "amount": 1
+        }
+      },
+      "cost": {
+        "paperwork": 55,
+        "stamps": 12,
+        "approvals": 5,
+        "career_points": 2
+      },
+      "tone": "surreal",
+      "lore": "The clerks successfully argued that they are still in training and therefore cannot be charged for their own upkeep. Finance has stopped asking questions, largely because the clerks now own Finance."
+    }
+  ]
+}
