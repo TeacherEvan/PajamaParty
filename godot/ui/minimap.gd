@@ -39,34 +39,37 @@ func setup(grid: HexGrid, units_root: Node3D, camera: Camera3D) -> void:
 
 
 ## Request a redraw only when visible state actually changed.
-## map.gd calls this every frame, so it must be idempotent while idle.
+## map.gd calls this every frame, so it only marks dirty; _process() samples
+## transform, footprint and unit positions once on its throttled tick.
 func invalidate() -> void:
-	_compute_transform()
-	if not _footprint_close(_compute_footprint_target(), _footprint_target):
-		_dirty = true
-	var units_now: PackedVector3Array = _collect_unit_positions()
-	if not _units_close(units_now, _units_signature_cache):
-		_units_signature_cache = units_now
-		_dirty = true
+	_dirty = true
 
 
 func _process(delta: float) -> void:
-	# Keep the map transform current so footprint targets use fresh scale/offset.
-	_compute_transform()
-	var target_poly: PackedVector2Array = _compute_footprint_target()
-	if not _footprint_close(target_poly, _footprint_target):
-		_init_footprint_springs(target_poly)
-		_dirty = true
-
-	_animate_footprint_springs(delta)
-
 	# Throttle redraws to ~30 Hz; skip entirely when nothing changed.
 	_redraw_accum += delta
-	if _redraw_accum >= 1.0 / 30.0:
+	var sample: bool = _redraw_accum >= 1.0 / 30.0
+	if sample:
 		_redraw_accum = 0.0
-		if _dirty or not _footprint_close(_footprint_vertices, _footprint_target):
-			_dirty = false
-			queue_redraw()
+		# Sample once per tick instead of once per invalidate() plus once per
+		# frame: the four camera raycasts and the unit scan are the costly part.
+		_compute_transform()
+		var target_poly: PackedVector2Array = _compute_footprint_target()
+		if not _footprint_close(target_poly, _footprint_target):
+			_init_footprint_springs(target_poly)
+			_dirty = true
+		var units_now: PackedVector3Array = _collect_unit_positions()
+		if not _units_close(units_now, _units_signature_cache):
+			_units_signature_cache = units_now
+			_dirty = true
+
+	# Springs still advance every real frame; a new target is installed before
+	# the step so reduced-motion snapping sees it on the same tick.
+	_animate_footprint_springs(delta)
+
+	if sample and (_dirty or not _footprint_close(_footprint_vertices, _footprint_target)):
+		_dirty = false
+		queue_redraw()
 
 
 ## Ground-plane camera footprint in map space, closed back to its first vertex.

@@ -42,6 +42,25 @@ Status: implemented by 7 disjoint workers and independently verified.
 - Health score recomputed: **94/100 LOW** (was 77 HIGH / 55 CRITICAL), M_kill
   87.5% (was 62.5% / 25.8%), silent catches 0.
 
+## r3 audit + orchestration (2026-11-30)
+
+- Full 10-lens audit (72 files / 22,115 LOC) found 21 defects (4 P1, 11 P2, 6
+  P3); five disjoint workers fixed all and each diff was independently checked.
+- P1: stale combat pending queue blocked live stamps; wildlife never moved
+  (missing `set_hex_grid` injection); `wildlife_moved` not relayed; dashboard
+  wiped every agenda draw by sniffing Dictionary payloads for a name.
+- P2/P3: mimicry per-tick deep copy, audio crossfade cut at t=0, editor content
+  shadowed by bundled snapshot, unchecked export exit, partial save merge,
+  tautological reference validation, stale faction focus after refresh,
+  reduced-motion gaps, dead loading timer, several unbounded state arrays.
+- Two invalid Godot 4 APIs from worker edits (`Callable.get_bound_args`,
+  `Viewport.get_focus_owner`) were caught by the release gate and replaced.
+- New gate `check_runtime_contract.gd` drives the real map to prove the P1
+  fixes; wired into `final_gates.sh`. `FINAL GATES: PASS` on 4.7.2 + 4.3 with
+  13 gates. Score 97/100 LOW, M_kill 94.4%, silent catches 0.
+- Project renamed to **Pajama Party**; full game pushed to
+  `TeacherEvan/PajamaParty` `main`, concept doc kept as `README.concept.md`.
+
 ## [Deep Building Upgrades] — 2026-11-30
 
 ### Added

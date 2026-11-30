@@ -56,6 +56,10 @@ var _next_ruling_id: int = 1
 var _mimicry_hook: Dictionary = {}
 var _blank_ruling_hook: Dictionary = {}
 var _shrine_ids: Array[String] = []
+## Shrine hex positions derived from a single placed-buildings read per tick.
+## Reused by every replica (and any replica created this tick) so fidelity
+## recomputation never deep-copies the placed array per replica.
+var _shrine_hexes: Array[Vector2i] = []
 var _fax_building_ids: Array[String] = []
 var _fax_trait_source: bool = false
 var _ruling_source_id: String = ""
@@ -85,6 +89,7 @@ func configure(faction: Dictionary) -> void:
 	_mimicry_hook.clear()
 	_blank_ruling_hook.clear()
 	_shrine_ids.clear()
+	_shrine_hexes.clear()
 	_fax_building_ids.clear()
 	_fax_trait_source = false
 	_ruling_source_id = ""
@@ -208,7 +213,10 @@ func stamp_copy(copy_id: int) -> Dictionary:
 		if int(order.get("id", -1)) != copy_id:
 			continue
 		order["stamped"] = true
-		return _complete_order(order)
+		# stamp_copy may run between clock ticks; refresh the shrine snapshot
+		# once here so _make_replica sees current placements.
+		_refresh_shrine_hexes()
+		return _complete_order(order, _shrine_hexes)
 	return {"ok": false, "replica": {}}
 
 
@@ -224,18 +232,23 @@ func on_tick(_tick_number: int) -> void:
 	if not _active:
 		return
 
+	# Exactly one placed-buildings read per tick. Derive the shrine hex list
+	# once and reuse it for due orders and every existing replica; replicas are
+	# append-only, so no per-replica economy scan/allocation is required.
+	_refresh_shrine_hexes()
+
 	var changed: bool = false
 	var snapshot: Array[Dictionary] = _queue.duplicate()
 	for order in snapshot:
 		if _tick >= int(order.get("due_tick", 0)):
-			_complete_order(order)
+			_complete_order(order, _shrine_hexes)
 			changed = true
 
 	# Shrine fidelity is recomputed from immutable base stats every tick. It is
 	# never compounded, so moving a shrine cannot permanently inflate a replica.
 	for replica in _replicas:
 		var base: Dictionary = _as_dict(replica.get("base_stats", {}))
-		var fidelity: float = _fidelity_at(_hex_of(replica))
+		var fidelity: float = _fidelity_at(_hex_of(replica), _shrine_hexes)
 		var stats: Dictionary = _scaled_stats(base, STAT_RATIO * fidelity, true)
 		if stats != _as_dict(replica.get("stats", {})):
 			replica["stats"] = stats
@@ -303,8 +316,8 @@ func get_fax_chance() -> float:
 ## Internals
 ## -------------------------------------------------------------------------
 
-func _complete_order(order: Dictionary) -> Dictionary:
-	var replica: Dictionary = _make_replica(order)
+func _complete_order(order: Dictionary, shrine_hexes: Array[Vector2i]) -> Dictionary:
+	var replica: Dictionary = _make_replica(order, shrine_hexes)
 	_replicas.append(replica)
 	# A replica is a real economic liability: charge its authored upkeep even
 	# though its combat stats are discounted. Register by sim id, never by node.
@@ -323,7 +336,7 @@ func _complete_order(order: Dictionary) -> Dictionary:
 	return {"ok": true, "replica": replica.duplicate(true)}
 
 
-func _make_replica(order: Dictionary) -> Dictionary:
+func _make_replica(order: Dictionary, shrine_hexes: Array[Vector2i]) -> Dictionary:
 	var source: Dictionary = _as_dict(order.get("target", {}))
 	var source_id: String = str(order.get("source_id", ""))
 	var stats: Dictionary = _as_dict(source.get("stats", {}))
@@ -335,7 +348,7 @@ func _make_replica(order: Dictionary) -> Dictionary:
 	# from them in one pass, so repeated ticks can never double-floor.
 	var base: Dictionary = stats.duplicate(true)
 	_ensure_core_stats(base)
-	var fidelity: float = _fidelity_at(_hex_of(source))
+	var fidelity: float = _fidelity_at(_hex_of(source), shrine_hexes)
 	var final_stats: Dictionary = _scaled_stats(base, STAT_RATIO * fidelity, true)
 
 	var produces_v: Variant = source.get("produces", {})
@@ -387,23 +400,32 @@ func _scaled_stats(source: Dictionary, ratio: float, preserve_upkeep: bool = fal
 	return out
 
 
-func _fidelity_at(hex: Vector2i) -> float:
+## Pure lookup against a precomputed shrine-hex list. No economy access, no
+## allocation; safe to call once per replica every tick.
+func _fidelity_at(hex: Vector2i, shrine_hexes: Array[Vector2i]) -> float:
+	var multiplier: float = 1.0
+	for shrine_hex in shrine_hexes:
+		if _hex_distance(shrine_hex, hex) <= _shrine_area:
+			multiplier = maxf(multiplier, _fidelity_multiplier)
+	return multiplier
+
+
+## Single placed-buildings read for the tick: cache the hex of every placed
+## shrine so the per-replica fidelity pass is O(shrines) with no deep copies.
+func _refresh_shrine_hexes() -> void:
+	_shrine_hexes.clear()
 	if _shrine_ids.is_empty() or _economy == null or not is_instance_valid(_economy):
-		return 1.0
+		return
 	var placed_v: Variant = _economy.call("get_placed_buildings")
 	if typeof(placed_v) != TYPE_ARRAY:
-		return 1.0
-	var multiplier: float = 1.0
+		return
 	for item in (placed_v as Array):
 		if typeof(item) != TYPE_DICTIONARY:
 			continue
 		var building: Dictionary = item as Dictionary
 		if not _shrine_ids.has(str(building.get("id", ""))):
 			continue
-		if _hex_distance(_hex_of(building), hex) > _shrine_area:
-			continue
-		multiplier = maxf(multiplier, _fidelity_multiplier)
-	return multiplier
+		_shrine_hexes.append(_hex_of(building))
 
 
 func _has_fax_source() -> bool:

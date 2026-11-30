@@ -352,7 +352,12 @@ func _load() -> bool:
 			var val: int = int((data["era_progress"] as Dictionary)[key])
 			_era_progress[key] = clampi(val, 0, 3)
 	if data.has("match_stats") and typeof(data["match_stats"]) == TYPE_DICTIONARY:
-		_match_stats = (data["match_stats"] as Dictionary).duplicate(true)
+		# Merge into the canonical seven-key default: a save missing a key must
+		# keep its default rather than deleting it (callers index these keys).
+		var loaded_stats: Dictionary = data["match_stats"] as Dictionary
+		for key in _match_stats.keys():
+			if loaded_stats.has(key):
+				_match_stats[key] = int(loaded_stats[key])
 	# Migration from version 1
 	if version < 2:
 		_migrate_from_v1()

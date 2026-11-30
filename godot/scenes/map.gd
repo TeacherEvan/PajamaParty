@@ -510,6 +510,13 @@ func _create_sim() -> void:
 	_sim.name = "GameDirector"
 	add_child(_sim)
 	_sim.call("setup", _faction)
+	# WorldSystems silently skips all wildlife movement until it holds a HexGrid.
+	# Inject the host grid here; _create_sim() is also the faction-swap path, so
+	# fresh sims get the same reference without touching the grid's build cycle.
+	if _grid != null and is_instance_valid(_grid):
+		var ws: Node = _sim.get_node_or_null("WorldSystems")
+		if ws != null and is_instance_valid(ws) and ws.has_method("set_hex_grid"):
+			ws.call("set_hex_grid", _grid)
 	_sim.call("grant", STARTING_RESOURCES)
 	_sim.connect("resources_changed", Callable(self, "_on_resources_changed"))
 	_sim.connect("sim_tick", Callable(self, "_on_sim_tick"))

@@ -38,8 +38,34 @@ wildlife build driver discarded LOD/export return codes. The gate now probes
 the ImporterMesh API path, real-content heal shape, save-write failure shape,
 and tile wiring. Observed sweep after all revisions: `FINAL GATES: PASS` on
 Godot 4.7.2 and 4.3; a real `game_render.png` confirms dark backdrop +
-biome-coloured caps with seasonal tint active. Final score: 94/100 LOW,
-silent catches 0. Do not revert any of these compatibility fixes.
+biome-coloured caps with seasonal tint active. Do not revert any of these
+compatibility fixes.
+
+## r3 audit + orchestration — verified
+
+Full 10-lens audit of 72 files / 22,115 LOC found 21 more defects (4 P1, 11 P2,
+6 P3), all fixed by five disjoint workers and independently diff-verified.
+Highlights: stale `GameDirector._pending_ids` blocked live stamps; wildlife
+never moved (`set_hex_grid` had zero callers); `wildlife_moved` was never
+relayed; the dashboard wiped every agenda draw because it sniffed Dictionary
+payloads for a signal name. Also fixed: mimicry's per-tick deep copy, audio
+crossfade cutting at t=0, editor content shadowed by the bundled snapshot,
+unchecked export exit code, partial `match_stats` saves, tautological reference
+validation, stale faction selection/focus after refresh, reduced-motion gaps,
+dead loading-screen timer, and several state-growth leaks.
+
+New permanent gate: `godot/tools/check_runtime_contract.gd` drives the real
+`map.tscn` to prove wildlife movement, grid injection and pending-queue
+reconciliation (`wildlife_events=15`). Two worker APIs that do not exist on
+Godot 4.3/4.7.2 (`Callable.get_bound_args`, `Viewport.get_focus_owner`) were
+caught by the release gate and replaced. Final: `FINAL GATES: PASS` with all
+13 gates on both engines; score 97/100 LOW, silent catches 0. See
+`docs/audits/prince-parody-surgical-audit-2026-11-30-r3.md`.
+
+The project is now named **Pajama Party** (`config/name`, window title) and the
+full game is pushed to `https://github.com/TeacherEvan/PajamaParty` (`main`).
+The original concept doc is preserved as `README.concept.md` with screenshots
+in `docs/screenshots/`.
 
 ## Upgrade system — integrated and verified
 

@@ -141,6 +141,7 @@ func _verify_importer_mesh_path() -> void:
 	var authored: StandardMaterial3D = StandardMaterial3D.new()
 	authored.resource_name = "MAT_audit_importer"
 	authored.albedo_color = Color(0.2, 0.6, 0.3, 1.0)
+	authored.roughness = 0.0 # sentinel: the PBR pass must tune this to 0.88
 	var vertices := PackedVector3Array()
 	vertices.append(Vector3(0.0, 0.0, 0.0))
 	vertices.append(Vector3(1.0, 0.0, 0.0))
@@ -163,10 +164,17 @@ func _verify_importer_mesh_path() -> void:
 	var mat: Material = importer_mesh.get_surface_material(0)
 	_check(mat is StandardMaterial3D, "ImporterMesh lost its StandardMaterial3D surface")
 	if mat is StandardMaterial3D:
-		_check((mat as StandardMaterial3D).albedo_color != Color.WHITE,
+		var tuned: StandardMaterial3D = mat as StandardMaterial3D
+		_check(tuned.albedo_color != Color.WHITE,
 			"ImporterMesh surface turned white")
-		_check(str(mat.resource_name).begins_with("MAT_"),
-			"ImporterMesh lost authored material name '%s'" % str(mat.resource_name))
+		_check(str(tuned.resource_name).begins_with("MAT_"),
+			"ImporterMesh lost authored material name '%s'" % str(tuned.resource_name))
+		_check(is_equal_approx(tuned.roughness, 0.88),
+			"ImporterMesh surface roughness not tuned: %.3f" % tuned.roughness)
+		_check(is_equal_approx(tuned.metallic, 0.0),
+			"ImporterMesh surface metallic not tuned: %.3f" % tuned.metallic)
+		_check(tuned.ao_light_affected,
+			"ImporterMesh surface AO light affected disabled")
 	# ImporterMeshInstance3D has no material_override property, so the only
 	# valid place for the tuned material is the ImporterMesh surface itself.
 	_check(importer_mesh.get_surface_count() == 1,

@@ -36,6 +36,7 @@ signal season_changed(season: Dictionary)
 signal technology_researched(tech: Dictionary)
 signal mission_completed(mission: Dictionary)
 signal wildlife_spawned(creature: Dictionary)
+signal wildlife_moved(creature: Dictionary)
 ## Era gates / agenda deck / autonomous enemy. UI builds against these exact
 ## names; child signals are re-emitted verbatim through the _on_* relays below.
 signal era_changed(era: Dictionary)
@@ -128,6 +129,7 @@ func setup(faction: Dictionary) -> void:
 	world_systems.connect("technology_researched", Callable(self, "_on_technology_researched"))
 	world_systems.connect("mission_completed", Callable(self, "_on_mission_completed"))
 	world_systems.connect("wildlife_spawned", Callable(self, "_on_wildlife_spawned"))
+	world_systems.connect("wildlife_moved", Callable(self, "_on_wildlife_moved"))
 	world_systems.call("set_economy", economy)
 	world_systems.call("set_rng_callable", Callable(economy, "next_random"))
 	world_systems.call("configure", faction)
@@ -198,9 +200,31 @@ func _clear_sim_children() -> void:
 	_deferred_wildlife.clear()
 
 
+## Ids still live in Combat's pending queue. Combat auto-releases records inside
+## on_tick() (AUTO_RESOLVE_TICKS = 1), so the local id list must be reconciled
+## against this authoritative view before stamp()/defer() consume it.
+func _live_pending_ids() -> Dictionary:
+	var live: Dictionary = {}
+	if combat == null:
+		return live
+	var summaries: Variant = combat.call("get_pending_summaries")
+	if typeof(summaries) != TYPE_ARRAY:
+		return live
+	for entry in (summaries as Array):
+		if typeof(entry) == TYPE_DICTIONARY:
+			live[int((entry as Dictionary).get("id", -1))] = true
+	return live
+
+
 func _on_tick(tick_number: int) -> void:
 	economy.call("on_tick")
 	combat.call("on_tick")
+	var live_ids: Dictionary = _live_pending_ids()
+	var kept_ids: Array[int] = []
+	for pending_id: int in _pending_ids:
+		if live_ids.has(pending_id):
+			kept_ids.append(pending_id)
+	_pending_ids = kept_ids
 	if world_systems != null:
 		world_systems.call("on_tick", tick_number)
 	if agenda_system != null:
@@ -271,6 +295,10 @@ func _on_mission_completed(mission: Dictionary) -> void:
 
 func _on_wildlife_spawned(creature: Dictionary) -> void:
 	wildlife_spawned.emit(creature)
+
+
+func _on_wildlife_moved(creature: Dictionary) -> void:
+	wildlife_moved.emit(creature)
 
 
 func _on_era_changed(era: Dictionary) -> void:
@@ -345,8 +373,15 @@ func queue_attack(attacker: Dictionary, target: Dictionary, alternatives: Array[
 func stamp() -> Dictionary:
 	if combat == null or _pending_ids.is_empty():
 		return {}
-	var pending_id: int = _pending_ids.pop_front()
-	var result: Dictionary = combat.call("stamp", pending_id) as Dictionary
+	var result: Dictionary = {}
+	# Skip any id whose record was auto-released between queue and stamp; only a
+	# non-empty verdict from Combat counts as a real approval.
+	while not _pending_ids.is_empty():
+		var pending_id: int = _pending_ids.pop_front()
+		result = combat.call("stamp", pending_id) as Dictionary
+		if not result.is_empty():
+			break
+		result = {}
 	pending_changed.emit(int(combat.call("get_pending_count")))
 	return result
 
@@ -354,7 +389,12 @@ func stamp() -> Dictionary:
 func defer() -> bool:
 	if combat == null or _pending_ids.is_empty():
 		return false
-	return bool(combat.call("defer", _pending_ids[0]))
+	var live_ids: Dictionary = _live_pending_ids()
+	for pending_id: int in _pending_ids:
+		if not live_ids.has(pending_id):
+			continue
+		return bool(combat.call("defer", pending_id))
+	return false
 
 
 func grant(resources: Dictionary) -> void:

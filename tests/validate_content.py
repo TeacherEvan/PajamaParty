@@ -1006,11 +1006,12 @@ def main() -> int:
         if data is not None:
             expected = expected_reference_paths.get(path)
             if expected is None:
-                checker.warn(
+                checker.require(
+                    False,
                     "unexpected reference file — no expected entry count in the "
-                    "contract; only structural checks applied"
+                    "contract; refusing to ship an uncontracted reference set",
                 )
-                validate_reference(data, checker, len(data.get("entries", [])) if isinstance(data, dict) else 0)
+                validate_reference(data, checker, 1)
             else:
                 validate_reference(data, checker, expected)
         record(checker, path, "pass" if not checker.errors else "fail")

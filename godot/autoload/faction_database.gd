@@ -70,17 +70,17 @@ func _ready() -> void:
 ## exported builds fall back to the bundled res://data/ copy. Both work with
 ## FileAccess.open(), which accepts absolute and res:// paths alike.
 func _content_path(relative: String) -> String:
-	# Exported builds: content lives at res://data/... (bundled via sync_bundle.sh)
-	# Dev runs: content lives at <workspace>/data/... (sibling to godot/)
-	# Try bundled first for exported builds, then fallback to workspace for dev.
-	var bundled: String = "res://" + relative
-	if DirAccess.open(bundled) != null:
-		return bundled
+	# Mirror glb_assets.gd::kit_root(): in the editor the live authored workspace
+	# copy wins so a stale bundled copy cannot shadow fresh edits. Exported
+	# builds skip this branch and use bundled res://data/... as before.
 	var project_root: String = ProjectSettings.globalize_path("res://").rstrip("/\\")
 	var workspace_root: String = project_root.get_base_dir()
 	var authored: String = workspace_root.path_join(relative)
-	if DirAccess.dir_exists_absolute(authored):
+	if OS.has_feature("editor") and DirAccess.dir_exists_absolute(authored):
 		return authored
+	var bundled: String = "res://" + relative
+	if DirAccess.open(bundled) != null:
+		return bundled
 	return authored
 
 

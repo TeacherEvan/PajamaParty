@@ -96,7 +96,10 @@ var _faction_id: String = ""
 var _enabled: bool = true
 var _entries: Array[Dictionary] = []
 var _layers: Array[Dictionary] = []
+## Active digs only. Finished records are moved to _excavated so the 10 Hz
+## tick never walks historical sites.
 var _sites: Array[Dictionary] = []
+var _excavated: Array[Dictionary] = []
 var _ticks_done: Dictionary = {}
 
 
@@ -110,6 +113,7 @@ func configure(faction: Dictionary) -> void:
 		boxed = faction as Dictionary
 	_faction_id = str(boxed.get("id", ""))
 	_sites.clear()
+	_excavated.clear()
 	_ticks_done.clear()
 	_seed_own_rng(_faction_id)
 
@@ -160,19 +164,21 @@ func get_layers() -> Array[Dictionary]:
 
 
 ## Active and completed dig sites. progress/ticks_left are always recalculated
-## from the authoritative tick counter, so snapshots never go stale.
+## from the authoritative tick counter, so snapshots never go stale. Completed
+## records live in _excavated but are included here to preserve this snapshot.
 func get_sites() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for site in _sites:
+		out.append(_snapshot(site))
+	for site in _excavated:
 		out.append(_snapshot(site))
 	return out
 
 
 func get_excavated() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	for site in _sites:
-		if bool((site as Dictionary).get("complete", false)):
-			out.append(_snapshot(site))
+	for site in _excavated:
+		out.append(_snapshot(site))
 	return out
 
 
@@ -264,8 +270,11 @@ func start_dig(hex: Vector2i, depth: int) -> Dictionary:
 ## One tick of wall-clock digging per active site. Never instant. Yield is paid
 ## exactly once, on the tick that closes the site.
 func on_tick(_tick_number: int) -> void:
-	for site in _sites:
+	# Iterate a shallow array copy: completed records are removed from _sites
+	# below, which would otherwise skip the next site in a live iteration.
+	for site in _sites.duplicate():
 		var record: Dictionary = site as Dictionary
+		# Defensive only — completed records are archived on the tick they close.
 		if bool(record.get("complete", false)):
 			continue
 		var site_id: String = str(record.get("id", ""))
@@ -286,6 +295,11 @@ func on_tick(_tick_number: int) -> void:
 				layer["hex"] = record.get("hex", Vector2i.ZERO)
 				layer["entry_id"] = str(record.get("entry_id", ""))
 				strata_reached.emit(layer)
+			# Archive the finished record so future ticks never revisit it.
+			var index: int = _sites.find(record)
+			if index >= 0:
+				_sites.remove_at(index)
+			_excavated.append(record)
 		else:
 			dig_tick.emit(_snapshot(record))
 
@@ -387,6 +401,10 @@ func _site_id(hex: Vector2i, depth: int) -> String:
 func _find_site(hex: Vector2i, depth: int) -> Dictionary:
 	var wanted: String = _site_id(hex, depth)
 	for site in _sites:
+		if str((site as Dictionary).get("id", "")) == wanted:
+			return site as Dictionary
+	# Finished digs still gate depth 2 and report "already_dug"/progress.
+	for site in _excavated:
 		if str((site as Dictionary).get("id", "")) == wanted:
 			return site as Dictionary
 	return {}

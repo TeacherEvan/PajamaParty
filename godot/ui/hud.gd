@@ -7,6 +7,9 @@ extends PanelContainer
 
 const CodexThemeScript = preload("res://theme/codex_theme.gd")
 
+const MAX_VISIBLE_TOASTS: int = 4
+const MAX_QUEUED_TOASTS: int = 4
+
 @onready var _faction_name: Label = $HBox/FactionInfo/FactionName
 @onready var _faction_motto: Label = $HBox/FactionInfo/FactionMotto
 @onready var _faction_flavor: Label = $HBox/FactionInfo/Flavor
@@ -143,9 +146,19 @@ func _build_live_overlays() -> void:
 
 ## Spring-animate ledger digits toward target values.
 func _animate_ledger(delta: float) -> void:
+	var reduced_motion: bool = CodexThemeScript.use_reduced_motion()
 	for key in _ledger_values.keys():
 		var target: float = _ledger_targets.get(key, 0.0)
 		var current: float = _ledger_values[key]
+		if reduced_motion:
+			# Accessibility: snap straight to the target, no spring motion.
+			if abs(current - target) <= 0.5:
+				continue
+			_ledger_values[key] = target
+			var snap_label: Label = _ledger_labels.get(key, null) as Label
+			if snap_label != null and is_instance_valid(snap_label):
+				snap_label.text = "%s %d" % [str(_short_name(key)), roundi(target)]
+			continue
 		if abs(current - target) > 0.5:
 			# Spring with stiffness=180, damping=24 (critically damped-ish, snappy)
 			var result := CodexThemeScript.spring_step(current, target, 0.0, 180.0, 24.0, delta)
@@ -161,6 +174,13 @@ func _animate_building_panel(delta: float) -> void:
 		return
 
 	var target_scale: float = 1.0 if _building_panel_target_visible else 0.0
+	if CodexThemeScript.use_reduced_motion():
+		# Accessibility: jump to the final scale/visibility, skip the spring.
+		_building_panel_scale = target_scale
+		_building_panel_scale_vel = 0.0
+		_building_panel.scale = Vector2(target_scale, target_scale)
+		_building_panel.visible = _building_panel_target_visible
+		return
 	if abs(_building_panel_scale - target_scale) > 0.01:
 		var result := CodexThemeScript.spring_step(_building_panel_scale, target_scale, _building_panel_scale_vel, 220.0, 28.0, delta)
 		_building_panel_scale = result.x
@@ -220,25 +240,40 @@ func push_toast(message: String, color: Variant = null) -> void:
 	var toast_color: Color = color if color != null else CodexThemeScript.get_token("stamp_red")
 	_toast_queue.append({"message": message, "color": toast_color})
 
-	# Cap queue at 4 visible toasts
-	while _toast_box.get_child_count() >= 4:
-		var oldest: Node = _toast_box.get_child(0)
-		_toast_box.remove_child(oldest)
-		oldest.queue_free()
+	# Bound the pending burst. The visible cap must be enforced at spawn time:
+	# counting children here sees an empty box for a same-frame burst.
+	while _toast_queue.size() > MAX_QUEUED_TOASTS:
+		_toast_queue.pop_front()
 
 
 func _spawn_toast(message: String, color: Color) -> void:
 	if _toast_box == null or not is_instance_valid(_toast_box):
 		return
+	# Enforce the visible cap where nodes are actually added: keep at most 3
+	# children before adding, so the resulting count never exceeds 4.
+	while _toast_box.get_child_count() >= MAX_VISIBLE_TOASTS - 1:
+		var oldest: Node = _toast_box.get_child(0)
+		_toast_box.remove_child(oldest)
+		oldest.queue_free()
+
 	var label := Label.new()
 	label.text = message
 	label.autowrap_mode = 3
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size", 13)
 	label.add_theme_color_override("font_color", color)
+	_toast_box.add_child(label)
+
+	if CodexThemeScript.use_reduced_motion():
+		# Accessibility: final visible state immediately, no slide/fade tween.
+		label.modulate = Color(color.r, color.g, color.b, 1.0)
+		label.position.y = 0.0
+		# Still expire on the same 2.4s hold + 0.9s fade schedule, without motion.
+		get_tree().create_timer(3.3).timeout.connect(label.queue_free)
+		return
+
 	# Start invisible, spring in
 	label.modulate = Color(color.r, color.g, color.b, 0.0)
-	_toast_box.add_child(label)
 
 	# Spring entrance (opacity + slight vertical slide)
 	var tween := create_tween()

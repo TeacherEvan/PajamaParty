@@ -136,6 +136,9 @@ func setup(director: Node) -> void:
 		refresh()
 		return
 	_director = director
+	# Drop any faction selected under the previous director so the live faction
+	# is the only one marked ACTIVE/disabled after a rebind (e.g. key 2 swap).
+	_selected_faction_id = _get_current_faction_id()
 	_tick_tracked = 0
 	_season_id_tracked = ""
 	_ai_enabled = false
@@ -153,13 +156,25 @@ func setup(director: Node) -> void:
 		_director.connect("sim_tick", Callable(self, "_on_sim_tick"))
 	for sig in WORLD_SIGNALS + EXPANSION_SIGNALS:
 		if _director.has_signal(sig):
-			_director.connect(sig, Callable(self, "_on_world_signal"))
+			_director.connect(sig, _world_signal_callable(sig))
 	refresh()
 
 
 func refresh() -> void:
 	if not is_node_ready():
 		return
+	# The RefreshTimer rebuilds dynamic buttons ~2.5 times/s. Remember which
+	# button (identified by its bound id and parent container) had keyboard
+	# focus so the replacement can be re-focused after the rebuild.
+	var viewport: Viewport = get_viewport()
+	var focus_owner: Control = (viewport.gui_get_focus_owner() as Control) if viewport != null else null
+	var focus_id: String = ""
+	var focus_path: String = ""
+	if focus_owner is Button and is_instance_valid(focus_owner):
+		focus_id = _button_bound_id(focus_owner as Button)
+		if not focus_id.is_empty() and focus_owner.get_parent() != null:
+			focus_path = str(focus_owner.get_parent().get_path())
+
 	var online: bool = _has_director()
 	_status.text = ("LIVE — figures update on their own. No signature required." if online else OFFLINE_NOTE)
 	_status2.text = _status.text
@@ -175,6 +190,7 @@ func refresh() -> void:
 	_refresh_era_agenda_tab(online)
 	_refresh_faction_select_tab(online)
 	_refresh_meta_progress()
+	_restore_button_focus(focus_id, focus_path)
 
 	if online and _director.has_method("get_resources"):
 		var res_text: String = "Resources: " + _format_resources(_call_dict("get_resources"))
@@ -812,16 +828,13 @@ func _on_sim_tick(tick_number: int) -> void:
 	_tick_tracked = maxi(0, tick_number)
 
 
-func _on_world_signal(_a = null, _b = null, _c = null) -> void:
-	# Era change triggers a new agenda draw opportunity
-	var signal_name: String = ""
-	if _a is String:
-		signal_name = _a
-	elif _b is String:
-		signal_name = _b
+func _on_world_signal(signal_name: String) -> void:
+	# The name is bound per connection (signal payloads are Dictionaries, so
+	# sniffing arguments for a String never worked). Only an era change grants
+	# a fresh draw; other world signals must not wipe the pending draw.
 	if signal_name == "era_changed":
 		_drawn_this_era = false
-	_pending_draw.clear()
+		_pending_draw.clear()
 	call_deferred("refresh")
 
 
@@ -879,14 +892,23 @@ func _has_director() -> bool:
 	return _director != null and is_instance_valid(_director)
 
 
+## Binds the signal name and strips the emitted payload arguments, so the
+## handler receives just the bound name as its first (and only) argument.
+## `bind()` appends arguments; `unbind(n)` drops the first n payload args first.
+func _world_signal_callable(signal_name: String) -> Callable:
+	var payload_args: int = 2 if signal_name == "agenda_played" else 1
+	return Callable(self, "_on_world_signal").bind(signal_name).unbind(payload_args)
+
+
 func _disconnect_director() -> void:
 	if not _has_director():
 		return
 	if _director.has_signal("sim_tick") and _director.is_connected("sim_tick", Callable(self, "_on_sim_tick")):
 		_director.disconnect("sim_tick", Callable(self, "_on_sim_tick"))
 	for sig in WORLD_SIGNALS + EXPANSION_SIGNALS:
-		if _director.has_signal(sig) and _director.is_connected(sig, Callable(self, "_on_world_signal")):
-			_director.disconnect(sig, Callable(self, "_on_world_signal"))
+		var callback: Callable = _world_signal_callable(sig)
+		if _director.has_signal(sig) and _director.is_connected(sig, callback):
+			_director.disconnect(sig, callback)
 
 
 func _call_dict(method: String) -> Dictionary:
@@ -1034,7 +1056,14 @@ func _add_button(parent: Node, text: String, callback: Callable, id: String) -> 
 	var button := Button.new()
 	button.text = text
 	button.autowrap_mode = 3
-	button.custom_minimum_size = Vector2(0, 26)
+	# CodexThemeScript.apply() enforces 44px once at _ready(); dynamic buttons
+	# created later by the refresh timer need the same coarse-pointer minimum.
+	var min_height: int = 44 if OS.has_feature("touchscreen") else 26
+	button.custom_minimum_size = Vector2(0, min_height)
+	# Store the focus identity on the button itself. Callable has no portable
+	# get_bound_args() on Godot 4.3/4.7, so reading it back from the connection
+	# is not an option.
+	button.set_meta("pp_focus_id", id)
 	button.pressed.connect(callback.bind(id, button))
 	parent.add_child(button)
 	return button
@@ -1061,3 +1090,29 @@ func _clear_buttons(container: Node, buttons: Array[Button]) -> void:
 	for child in container.get_children():
 		container.remove_child(child)
 		child.queue_free()
+
+
+## Returns the focus id recorded by _add_button() (metadata, not bound args).
+func _button_bound_id(button: Button) -> String:
+	if not is_instance_valid(button) or not button.has_meta("pp_focus_id"):
+		return ""
+	return str(button.get_meta("pp_focus_id", ""))
+
+
+## Re-focuses the rebuilt button carrying the same bound id in the same
+## container; no-op when the focused control was not one of our dynamic buttons.
+func _restore_button_focus(focus_id: String, focus_path: String) -> void:
+	if focus_id.is_empty() or focus_path.is_empty():
+		return
+	var container: Node = get_node_or_null(focus_path)
+	if container == null:
+		return
+	for child in container.get_children():
+		if not (child is Button):
+			continue
+		var button: Button = child as Button
+		if not is_instance_valid(button) or button.disabled:
+			continue
+		if _button_bound_id(button) == focus_id:
+			button.grab_focus()
+			return

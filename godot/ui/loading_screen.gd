@@ -89,12 +89,16 @@ func _wire() -> void:
 	var timer: Timer = _timer_node()
 	if timer != null and not timer.timeout.is_connected(_on_message_timer):
 		timer.timeout.connect(_on_message_timer)
-	if timer != null and timer.timeout.get_connections().is_empty():
+	# The connection test was always false after connecting; start the timer
+	# unless it is already running (setup() may have started it pre-tree).
+	if timer != null and not timer.is_running():
 		timer.start()
 	_start_pulse()
 
 
 func _start_pulse() -> void:
+	if CodexThemeScript.use_reduced_motion():
+		return
 	var bar: ProgressBar = _bar_node()
 	if bar == null or not is_inside_tree():
 		return

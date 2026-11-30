@@ -50,6 +50,8 @@ const MUSIC := {
 }
 const MUSIC_VOLUME_DB: float = -6.0
 const MUSIC_SILENT_DB: float = -60.0
+## Re-scan cadence while no live GameDirector has been found yet.
+const BIND_RETRY_INTERVAL: float = 0.25
 
 var enabled: bool = true
 var _streams: Dictionary = {}
@@ -57,6 +59,8 @@ var _player: AudioStreamPlayer = null
 var _bound: Node = null
 var _last_played: Dictionary = {}
 var _elapsed: float = 0.0
+## Pre-filled so the first frame still binds immediately; later retries throttle.
+var _bind_retry_accum: float = BIND_RETRY_INTERVAL
 
 var _music_streams: Dictionary = {}
 var _music_players: Array[AudioStreamPlayer] = []
@@ -126,8 +130,9 @@ func set_music(track: String, fade: float = 1.2) -> void:
 		_music_tween.set_parallel(true)
 		_music_tween.tween_property(incoming, "volume_db", MUSIC_VOLUME_DB, fade)
 		_music_tween.tween_property(outgoing, "volume_db", MUSIC_SILENT_DB, fade)
-		_music_tween.tween_interval(fade)
-		_music_tween.tween_callback(func() -> void: outgoing.stop())
+		# chain() waits for both parallel fades, so outgoing stays audible for
+		# the whole crossfade instead of being stopped at the very first frame.
+		_music_tween.chain().tween_callback(func() -> void: outgoing.stop())
 	_music_index = 1 - _music_index
 	_current_track = track
 
@@ -219,7 +224,10 @@ func _process(delta: float) -> void:
 	if _bound != null and not is_instance_valid(_bound):
 		_bound = null
 	if _bound == null:
-		_bind_director()
+		_bind_retry_accum += delta
+		if _bind_retry_accum >= BIND_RETRY_INTERVAL:
+			_bind_retry_accum = 0.0
+			_bind_director()
 
 
 func _bind_director() -> void:

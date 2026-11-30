@@ -76,6 +76,11 @@ set +e
 out=$(timeout 90 ./prince-parody.x86_64 --headless --quit-after 60 2>&1)
 code=$?
 set -e
+if [ "$code" -ne 0 ]; then
+	echo "EXPORT FAIL: binary exit=$code"
+	tail -20 <<< "$out"
+	exit 1
+fi
 echo "$out" | grep -E 'Factions:|Validation:|MAP:|CHECK_' | head -10 || true
 case "$out" in
 	*'SCRIPT ERROR'*|*'Parse Error'*|*'Failed to load'*|*'missing kit GLB'*|*'Directory not found'*)

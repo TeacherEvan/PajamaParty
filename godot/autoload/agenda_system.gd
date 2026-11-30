@@ -308,12 +308,12 @@ func draw_cards(faction_id: String, era_index: int, count: int = DRAW_COUNT) -> 
 
 	pool.shuffle()
 	var drawn: Array[Dictionary] = []
-	var drawn_ids: Array[String] = []
 	for i in range(mini(count, pool.size())):
 		var card: Dictionary = pool[i]
 		var cid: String = str(card.get("id", ""))
 		drawn.append(card.duplicate(true))
-		drawn_ids.append(cid)
+		# Reserve the drawn ids so a second draw before picking cannot repeat
+		# them. pick_drawn_card() unmarks every id that is not actually played.
 		_played_this_match[faction_id].append(cid)
 
 	_pending_draw[faction_id] = drawn
@@ -340,12 +340,21 @@ func pick_drawn_card(faction_id: String, chosen_index: int) -> Dictionary:
 	var chosen: Dictionary = pending[chosen_index]
 	var cid: String = str(chosen.get("id", ""))
 
-	# Mark as played for this match (already in _played_this_match from draw)
+	# Only the chosen card is consumed. draw_cards() pre-marked every drawn id
+	# as played to reserve them; erase the ones we are discarding so they
+	# return to the deck and can be drawn again in a later era.
+	var played: Array[String] = _played_this_match.get(faction_id, [])
+	for pending_card in pending:
+		var pending_id: String = str(pending_card.get("id", ""))
+		if pending_id != cid:
+			played.erase(pending_id)
+	_played_this_match[faction_id] = played
+
 	# Apply persistent rewards (career_points, etc.)
 	var rewards: Dictionary = _apply_persistent_rewards(faction_id, chosen)
 	result["rewards"] = rewards
 
-	# Discard other drawn cards (they remain in deck for future draws)
+	# Clear the pending draw; discarded cards are back in the draw pool.
 	_pending_draw[faction_id].clear()
 	_save_persisted()
 
